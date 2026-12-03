@@ -1,0 +1,150 @@
+Topics
+SOP-01 Prescription acceptance
+SOP-02 Scheduled/controlled medicines
+SOP-03 Substitution
+SOP-04 Storage and cold chain
+SOP-05 Expiry management
+SOP-06 Customer returns
+SOP-07 Dispensing errors and near-misses
+SOP-08 When to hand over to the pharmacist
+SOP-09 Receiving and ordering stock
+SOP-10 Billing and discounts
+
+SOP-01: Prescription acceptance — draft for review
+§1 — Initial checks
+Junior staff check that the prescription contains the patient's name, age and gender; prescription date; and prescriber's name, signature and registration number. Check that medicine names, strengths, doses, frequency, treatment duration and quantity to be supplied are clear. Missing or unclear details must be referred to the senior pharmacist before dispensing.
+§2 — Prescriber registration number
+Under this shop's policy, the registration number must appear on each prescription. Do not dispense if it is missing, even when the prescriber is familiar. Refer the prescription to the senior pharmacist for resolution with the prescriber.
+§3 — Unclear or suspicious prescriptions
+Do not guess an unclear medicine name or dose from the patient's symptoms. Junior staff consult the senior pharmacist; unresolved questions require prescriber clarification before supplying the affected item.
+Staff check that identifying details are present; they do not routinely authenticate every prescription. If a prescription appears altered, inconsistent or suspicious, pause dispensing. The senior pharmacist seeks verification through independently verified prescriber contact details.
+§4 — Repeat prescriptions
+Follow the authorised quantity, duration and repeat instructions. Do not automatically supply additional medicine when repeat authorisation is missing or exhausted. Junior staff refer the request to the senior pharmacist, who seeks prescriber clarification or a renewed prescription. If the patient is about to run out, prioritise contact; staff must not independently approve further supply or advise stopping treatment.
+
+SOP-02: Scheduled/controlled medicines
+Status: Draft agreed for CounterDesk. Additional applicable NDPS requirements must be verified before operational finalisation.
+§1 — Scope and responsibility
+The shop stocks Schedule H/H1 medicines, including alprazolam, but does not stock Schedule X medicines. Designated junior staff assist with records under pharmacist supervision. The senior pharmacist resolves uncertainties and checks records. This SOP does not establish that all applicable NDPS obligations have been covered.
+§2 — Prescription requirements
+Supply prescription medicines only against a valid prescription and in accordance with its instructions. Apply SOP-01's checks, including prescriber registration number and repeat authorisation. Familiarity with the customer does not permit supply without a prescription. Explain the restriction respectfully and refer clinical concerns to the senior pharmacist or prescriber. Staff must not independently recommend treatment for anxiety or insomnia.
+§3 — Alprazolam approval
+Under this shop's policy, every alprazolam supply requires senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, junior staff must not independently approve supply.
+§4 — Schedule H1 register
+Maintain a separate H1 register alongside software billing. At dispensing, before handing over the medicine, designated staff record the prescriber's name and address, patient's name, medicine name and quantity supplied. Include the supply date and a serial number for traceability. Do not postpone entry until closing. Billing records or prescription photographs do not replace this entry.
+§5 — Review and retention
+Before closing, the senior pharmacist checks the day's entries for completeness and accuracy and signs them. Resolve discrepancies without concealing the original record. Retain H1 records for three years, restrict access to authorised personnel and make them available for inspection.
+§6 — Uncertainty and escalation
+If prescription validity, repeat permission, medicine classification or applicable controls are unclear, pause dispensing and refer to the senior pharmacist for verification.
+
+SOP-03: Requests for medicine substitution
+Status: Draft for CounterDesk. Requirements for authorising prescribed-brand changes remain subject to regulatory verification.
+§1 — Receiving a request
+When a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change.
+§2 — Comparing products
+The senior pharmacist checks all active ingredients, strength, dosage form and release type before considering an alternative. Immediate-release and modified-release products must not be treated as interchangeable merely because their ingredient names and strengths match. Matching these details does not, by itself, authorise substitution.
+§3 — Prescribed-brand changes
+For prescribed Schedule H/H1 preparations, do not assume that a cheaper-alternative request creates an exception to substitution restrictions. The senior pharmacist must establish the applicable authorisation requirements before proceeding. When the prescribed brand is unavailable, contact the prescriber to establish an authorised alternative and obtain appropriate prescription documentation. Record the clarification and decision.
+§4 — Senior pharmacist unavailable
+Contact the senior pharmacist by phone for review. Do not substitute while awaiting a decision. If they cannot be reached, offer to arrange the prescribed brand or ask the customer to return when the pharmacist is available. Telephone review does not replace applicable pharmacist-supervision or prescriber-authorisation requirements.
+§5 — Explaining an authorised change
+Before supplying an authorised alternative, explain its name, price and any relevant differences in appearance or packaging. Confirm that the customer understands and accepts the change. Answer generic-versus-brand questions when asked; do not claim that all products are interchangeable or that lower price means lower quality.
+
+SOP-04: Storage and cold chain
+Status: Agreed procedure; effective after monitoring equipment, staff instructions and backup storage are in place.
+§1 — Storage arrangements
+Follow each medicine's labelled storage requirements. Keep products requiring refrigeration at 2–8°C, protected from freezing, in original packaging with space for air circulation. Avoid fridge-door shelves and contact with freezing surfaces. Keep other medicines in clean, dry drawers or shelves away from sunlight; maintain their labelled conditions even when air conditioning is off.
+§2 — Temperature monitoring
+Use a suitable calibrated minimum/maximum thermometer or temperature logger. Opening staff record the current, minimum and maximum readings daily, with date, time and initials, then reset readings according to device instructions. Refer any out-of-range reading to the senior pharmacist immediately. Continue annual fridge maintenance.
+§3 — Power failure or malfunction
+Record the discovery time, notify the senior pharmacist and minimise door opening. Monitor temperature and arrange transfer to a verified backup fridge if required conditions cannot be maintained. Maintain suitable conditions during transfer. Do not use a fixed six-hour waiting period.
+§4 — Affected stock
+If temperatures exceed labelled limits, freezing is suspected or temperature history is uncertain, segregate stock under appropriate storage conditions and label "DO NOT SELL—AWAITING REVIEW." Record products, batches, quantities, temperatures and known exposure times; mark unknown details explicitly. The senior pharmacist uses product-specific manufacturer advice to document release, return or disposal. Re-cooling alone does not authorise sale.
+§5 — Cold-chain deliveries
+Check product, batch, expiry, packaging and available transport-temperature evidence. Ice packs alone do not establish acceptable storage. Promptly refrigerate acceptable deliveries. Segregate doubtful deliveries under appropriate conditions for senior pharmacist assessment before acceptance into sale stock.
+
+SOP-05: Expiry management — draft
+§1 — Responsibilities and routine checks
+Junior pharmacists or designated staff check every item's expiry date once each quarter and arrange stock properly. There is no fixed shelf-checking order. The head/senior pharmacist makes decisions and approves supplier returns or disposal. The owner may perform both checking and approval duties.
+§2 — Stock approaching the cutoff
+Products identified for closer expiry monitoring, but still more than three months from expiry, are grouped separately on a sale shelf. They remain available for sale until the removal cutoff. Staff check this group monthly while preparing expiry returns for distributors.
+§3 — Removal from sale
+The standard removal cutoff is three months before expiry, generally applicable to all products. At this cutoff, staff remove the product from sale and place it in the separate near-expiry return area, pending the head/senior pharmacist's decision.
+§4 — Expired items
+If an expired strip or other expired item is found on a sale shelf, staff remove it immediately and place it on the designated expired-items shelf. This is separate from the near-expiry return area. Junior pharmacists or designated staff record the item in the inventory and billing software.
+§5 — Returns, disposal and stock records
+The head/senior pharmacist approves distributor returns or disposal. Junior pharmacists or designated staff enter distributor returns in the inventory and billing software. Stock is deducted from the software balance when the distributor return is entered, rather than when items are physically moved out of the sale area. Until then, the displayed balance may include stock awaiting return that is unavailable for sale.
+
+SOP-06: Customer returns
+Status: Draft for CounterDesk. Return window and refund method are working assumptions pending owner confirmation.
+§1 — Accepting a return request
+When a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.
+§2 — Conditions for acceptance
+Under this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.
+§3 — Items that are never returned to sale stock
+Refrigerated products, opened liquids, eye drops, injections and any item whose storage after leaving the shop is unknown must not be put back into sale stock, even if the pack looks sealed. Place such items on the designated expired-items shelf and record them for disposal under SOP-05 §5. The senior pharmacist decides whether any refund is given.
+§4 — Schedule H1 and alprazolam returns
+Returns of Schedule H1 medicines, including alprazolam, are referred to the senior pharmacist. The original H1 register entry is never altered or deleted; any return is recorded as a separate dated note referencing the original serial number (SOP-02 §4).
+§5 — Returns caused by a dispensing error
+If the customer is returning an item because the wrong medicine, strength or quantity was supplied, handle it as a dispensing error under SOP-07, not as an ordinary return.
+§6 — Recording the return
+Enter accepted returns in the billing software against the original bill. Stock goes back into the software balance only when the senior pharmacist has approved the item for resale.
+
+SOP-07: Dispensing errors and near-misses
+Status: Draft for CounterDesk, based on owner answers.
+§1 — Definitions
+A dispensing error is a wrong medicine, strength, dosage form, quantity, label instruction or patient that reaches the customer. A near-miss is the same kind of mistake caught before the medicine is handed over.
+§2 — Error discovered while the customer is present
+Stop the handover, take the item back and inform the senior pharmacist. Supply the correct item after the pharmacist has checked it. Apologise plainly; do not blame a colleague in front of the customer.
+§3 — Error discovered after the customer has left
+Junior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.
+§4 — Recording errors and near-misses
+Record every dispensing error and every near-miss in the paper error register kept at the counter. Record the date, time, medicine intended, medicine picked or supplied, how it was found, who found it and the action taken. Write facts, not blame. The senior pharmacist reviews and signs each entry the same day.
+§5 — Learning from the register
+Once a month the senior pharmacist reviews the register for repeated patterns, such as look-alike packs, sound-alike names or similar strengths stored side by side. Agreed changes, such as separating shelf positions or adding a shelf warning label, are noted in the register.
+
+SOP-08: When to hand over to the pharmacist
+Status: Draft for CounterDesk. This SOP collects the hand-over triggers from the other SOPs; the individual SOP section remains the detailed instruction.
+§1 — Purpose
+Junior staff and CounterDesk must hand over to the senior pharmacist whenever a decision needs clinical judgement, authorisation or a record correction. When in doubt, hand over.
+§2 — Prescription triggers
+Hand over when a prescription has missing or unclear details, no registration number, an unclear medicine name or dose, signs of alteration, or missing or exhausted repeat authorisation (SOP-01 §1–§4).
+§3 — Medicine-type triggers
+Hand over for every alprazolam supply, any uncertainty about Schedule H/H1 classification or controls, and every substitution request, including cheaper-alternative requests (SOP-02 §3, §6; SOP-03 §1).
+§4 — Stock and storage triggers
+Hand over for out-of-range fridge readings, power failure affecting the fridge, doubtful cold-chain deliveries, expired items found on a sale shelf, and decisions on distributor returns or disposal (SOP-04 §2–§5; SOP-05 §4–§5).
+§5 — Customer and error triggers
+Hand over for returns without a bill, returns of refrigerated or H1 items, every dispensing error, and any customer asking for treatment advice for symptoms, anxiety, insomnia, pregnancy, a child under 12, or an elderly patient on several medicines.
+§6 — Red-flag symptoms
+If a customer describes chest pain, breathing difficulty, fainting, severe bleeding, signs of a severe allergic reaction, or confusion, staff do not suggest any medicine. Call the senior pharmacist at once and advise the customer to seek urgent medical care.
+§7 — How to hand over
+State the customer's request, what has been checked, and the exact reason for handing over. Ask the customer to wait or offer a callback. Do not give a provisional answer while waiting.
+
+SOP-09: Receiving and ordering stock
+Status: Draft for CounterDesk. Minimum acceptable expiry at receipt is a working assumption pending owner confirmation.
+§1 — Daily ordering
+Designated staff prepare the daily order list from shortages noted during billing and the software's low-stock report. The senior pharmacist or owner approves the list before orders are placed with distributors. Items not available from the first distributor are checked against the other distributors' stock lists before being marked as unavailable.
+§2 — Checking a delivery
+On arrival, compare each item against the distributor invoice: product name, strength, pack size, quantity, batch number, expiry date and rate. Check packs for damage, broken seals or leakage. Do not sign the delivery note as complete until the check is finished.
+§3 — Short expiry at receipt
+Under this shop's policy, do not accept stock with less than six months to expiry unless the senior pharmacist has approved it for a known fast-moving need. Return short-expiry items with the delivery person or note them on the invoice for return.
+§4 — Discrepancies
+Record any shortage, excess, wrong item, wrong batch or damaged pack on the invoice and inform the distributor the same day. Damaged or doubtful items are kept apart from sale stock until resolved.
+§5 — Cold-chain items
+Check and store refrigerated items first, following SOP-04 §5.
+§6 — Entering stock
+Enter the purchase invoice in the inventory and billing software, including batch and expiry for every line, before the stock is placed on sale shelves. Stock without a software entry must not be sold.
+
+SOP-10: Billing and discounts
+Status: Draft for CounterDesk. Discount levels are set by the owner and are not stated in this SOP.
+§1 — Billing every sale
+Every sale is billed in the software, including small OTC sales. Each prescription medicine line shows the batch number and expiry date. Give the customer a printed or digital bill.
+§2 — Price checks
+Never charge above the MRP printed on the pack. If the software price and the pack MRP differ, use the lower of the two for the sale and report the mismatch to the senior pharmacist for correction.
+§3 — Discounts
+Apply only the standard discount set by the owner. Junior staff must not give extra discounts on their own; requests for a higher discount are referred to the owner or senior pharmacist. Discounts do not change any prescription, H1 register or substitution requirement.
+§4 — Credit and pending payments
+Sales on credit require owner approval. Record the customer's name, phone number and amount in the software's credit ledger at the time of sale.
+§5 — Corrections and cancellations
+Do not delete a completed bill. Wrong bills are corrected by a cancellation or return entry with a reason, so the original stays traceable. Refunds for returned items follow SOP-06.
+§6 — Closing
+At closing, the cash and digital payment totals are matched with the software's day summary. Any difference is noted and reported to the owner.
