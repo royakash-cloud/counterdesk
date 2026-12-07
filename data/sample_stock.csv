@@ -1,0 +1,21 @@
+name,batch,expiry,qty,fridge,category
+Paracetamol 500 mg tablet,PCM2611A,2028-05,240,no,OTC
+Paracetamol 500 mg tablet,PCM2603B,2027-02,60,no,OTC
+Amoxicillin 500 mg capsule,AMX2607C,2027-11,90,no,Rx
+Azithromycin 500 mg tablet,AZT2602D,2027-01,30,no,Rx
+Alprazolam 0.25 mg tablet,ALP2609E,2028-02,45,no,H1
+Alprazolam 0.5 mg tablet,ALP2510F,2026-11,15,no,H1
+Insulin glargine 100 IU/ml pen,INS2608G,2027-08,12,yes,Rx
+Insulin regular 40 IU/ml vial,INR2604H,2027-03,6,yes,Rx
+Metformin 500 mg tablet,MET2609J,2028-08,300,no,Rx
+Amlodipine 5 mg tablet,AML2605K,2027-09,0,no,Rx
+Pantoprazole 40 mg tablet,PAN2612L,2028-11,150,no,Rx
+Cetirizine 10 mg tablet,CTZ2606M,2027-12,100,no,OTC
+Oral rehydration salts sachet,ORS2601N,2026-10,20,no,OTC
+Oral rehydration salts sachet,ORS2611P,2028-04,80,no,OTC
+Hepatitis B vaccine 1 ml vial,HBV2607Q,2027-06,5,yes,Rx
+Salbutamol 100 mcg inhaler,SAL2608R,2028-01,18,no,Rx
+Atorvastatin 10 mg tablet,ATV2604S,2027-04,40,no,Rx
+Diclofenac 50 mg tablet,DCF2605T,2027-05,70,no,Rx
+Ondansetron 4 mg tablet,OND2605U,2027-05,50,no,Rx
+Vitamin D3 60000 IU capsule,VTD2610V,2028-10,64,no,Rx

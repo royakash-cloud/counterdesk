@@ -55,3 +55,14 @@ Extended at the end of each milestone.
 - Strict JSON reliability: json_validate_failed even in strict mode; Groq requires reasoning_format parsed/hidden with JSON mode
 - Measured fix: hidden reasoning + 3 attempts; model_error 1/22, but 7/22 needed a retry (cost and latency, for 10b)
 - Record the exact error text and attempts so failures can be diagnosed (feeds tracing in Milestone 6)
+
+## Milestone 5 - MCP stock tool
+- MCP tool vs resource: action with arguments (check_stock) vs read-only content by URI (sop://SOP-05)
+- Business rules inside the server (SOP-05 section 3 expiry cutoff) so no client can skip them
+- Testing with FastMCP's in-memory client: list_tools, call_tool, read_resource, no network or subprocess
+- Clean errors to the client (ResourceError for an unknown SOP id)
+- Router node: strict-JSON classifier (route + medicine) after query rewrite; falls back to SOP retrieval on failure
+- Tool answers formatted in code, not by the LLM, so stock numbers cannot be invented
+- Matching details: whole-word plus plural, strength normalisation ("0.5mg" = "0.5 mg"), typo suggestions
+- Cost seen: router adds about 135 tokens to every question (for small-model routing in 10b)
+- Sync graph calling an async MCP client with asyncio.run (revisit when serving from async FastAPI)

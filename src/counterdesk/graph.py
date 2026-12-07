@@ -1,25 +1,31 @@
-"""The answer flow as a LangGraph graph, with conversation memory (Milestones 4 and 4b).
+"""The answer flow as a LangGraph graph, with memory and a stock tool (Milestones 4, 4b and 5).
 
-[rewrite_question] -> retrieve -> check_relevance -> generate -> deliver
-                                         |              |---> escalate     (SOP needs the pharmacist, or a check failed)
-                                         |              '---> not_covered  (model found no answer in the chunks)
-                                         '---> not_covered                 (best score below the relevance threshold)
+[rewrite_question] -> route_question -> check_stock (MCP tool)                       stock questions
+                                     '-> retrieve -> check_relevance -> generate -> deliver
+                                                            |              |---> escalate     (SOP needs the pharmacist, or a check failed)
+                                                            |              '---> not_covered  (model found no answer in the chunks)
+                                                            '---> not_covered                 (best score below the relevance threshold)
 
 Memory: every turn adds the staff message and the reply to `messages`. A checkpointer saves the
 state per thread_id, so each staff session keeps its own history. rewrite_question (optional)
 turns a follow-up like "and if it's alprazolam?" into a standalone question before retrieval.
+route_question sends stock questions to the MCP check_stock tool; everything else goes to retrieval.
 """
+import asyncio
 import re
 import uuid
 from functools import lru_cache
-from typing import Annotated, TypedDict
+from typing import Annotated, Literal, TypedDict
 
+from fastmcp import Client
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
+from pydantic import BaseModel, ConfigDict
 
-from counterdesk.answer import MODEL, generate_answer, get_client
+from counterdesk.answer import MODEL, call_structured, generate_answer, get_client
+from counterdesk.stock_server import mcp as stock_mcp
 from counterdesk.vectorstore import search
 
 TOP_K = 3
@@ -32,15 +38,30 @@ for searching the shop's SOPs.
 Use the earlier conversation only to fill in what the latest message refers to (the medicine, the situation).
 Do not answer it. Do not add facts. Return only the rewritten question, in English."""
 
+ROUTER_PROMPT = """Classify a pharmacy staff question.
+route = "stock" only if it asks whether a specific medicine is in our stock, how many we have,
+or which batches or expiry dates we hold for it.
+route = "sop" for everything else: procedures, rules, what to do, who to ask.
+medicine = the medicine name and strength as written (e.g. "alprazolam 0.5 mg"), or "" if none."""
+
+
+class Route(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    route: Literal["stock", "sop"]
+    medicine: str
+
 
 class State(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]  # whole conversation, kept per thread
     question: str           # this turn's staff message, as typed
     search_query: str       # standalone question used for retrieval and answering
+    route: str              # stock / sop
+    medicine: str           # medicine named in a stock question
+    stock: dict | None      # check_stock result
     chunks: list[dict]
     best_score: float
     relevant: bool
-    status: str             # ok / not_covered / invalid_citation / model_error
+    status: str             # ok / not_covered / invalid_citation / model_error / stock
     answer: dict | None     # Answer as a plain dict: answer, citations, needs_pharmacist
     bad_citations: list[str]
     tokens: int
@@ -56,6 +77,7 @@ def new_turn(question: str) -> dict:
     return {
         "messages": [HumanMessage(question)],
         "question": question, "search_query": question,
+        "route": "", "medicine": "", "stock": None,
         "chunks": [], "best_score": 0.0, "relevant": False,
         "status": "", "answer": None, "bad_citations": [], "tokens": 0, "attempts": 0, "error": "",
         "handover_reason": "", "reply": "", "path": [],
@@ -97,6 +119,52 @@ def rewrite_question(state: State) -> dict:
         "tokens": state.get("tokens", 0) + response.usage.total_tokens,
         "path": visited(state, "rewrite_question"),
     }
+
+
+def route_question(state: State) -> dict:
+    messages = [{"role": "system", "content": ROUTER_PROMPT},
+                {"role": "user", "content": state["search_query"]}]
+    try:
+        response, _ = call_structured(messages, Route, "route")
+        r = Route.model_validate_json(response.choices[0].message.content)
+        route, medicine, used = r.route, r.medicine.strip(), response.usage.total_tokens
+    except Exception as e:  # router failed: fall back to SOP retrieval, the safe default
+        return {"route": "sop", "medicine": "", "error": f"router: {str(e)[:300]}",
+                "path": visited(state, "route_question")}
+    if route == "stock" and not medicine:
+        route = "sop"  # nothing to look up
+    return {"route": route, "medicine": medicine, "tokens": state.get("tokens", 0) + used,
+            "path": visited(state, "route_question")}
+
+
+async def _call_stock_tool(name: str) -> dict:
+    async with Client(stock_mcp) as client:  # in-memory MCP client; the server applies SOP-05 §3
+        result = await client.call_tool("check_stock", {"name": name})
+        return result.data
+
+
+def format_stock(report: dict) -> str:
+    if not report["found"]:
+        lines = [f"{report['query']}: not in the sample stock list."]
+        if report["suggestions"]:
+            lines.append("Did you mean: " + ", ".join(report["suggestions"]) + "?")
+        return "\n".join(lines)
+    lines = []
+    for p in report["products"]:
+        lines.append(f"{p['name']}: {p['sellable_qty']} available for sale.")
+        for b in p["batches"]:
+            if b["status"] != "available":
+                lines.append(f"  {b['batch']} (exp {b['expiry']}, qty {b['qty']}): {b['status']}")
+        lines.extend(f"  Note: {n}" for n in p["notes"])
+    lines.append(f"Source: sample stock list, checked {report['checked_on']}. {report['rule']}")
+    return "\n".join(lines)
+
+
+def check_stock(state: State) -> dict:
+    report = asyncio.run(_call_stock_tool(state["medicine"]))
+    reply = format_stock(report)
+    return {"status": "stock", "stock": report, "reply": reply, "messages": [AIMessage(reply)],
+            "path": visited(state, "check_stock")}
 
 
 def retrieve(state: State) -> dict:
@@ -172,6 +240,10 @@ def not_covered(state: State) -> dict:
 
 # ---------- routing ----------
 
+def route_after_router(state: State) -> str:
+    return "check_stock" if state["route"] == "stock" else "retrieve"
+
+
 def route_after_check(state: State) -> str:
     return "generate" if state["relevant"] else "not_covered"
 
@@ -193,6 +265,8 @@ def get_graph(rewrite: bool = True):
     g = StateGraph(State)
     if rewrite:
         g.add_node("rewrite_question", rewrite_question)
+    g.add_node("route_question", route_question)
+    g.add_node("check_stock", check_stock)
     g.add_node("retrieve", retrieve)
     g.add_node("check_relevance", check_relevance)
     g.add_node("generate", generate)
@@ -202,9 +276,11 @@ def get_graph(rewrite: bool = True):
 
     if rewrite:
         g.add_edge(START, "rewrite_question")
-        g.add_edge("rewrite_question", "retrieve")
+        g.add_edge("rewrite_question", "route_question")
     else:
-        g.add_edge(START, "retrieve")
+        g.add_edge(START, "route_question")
+    g.add_conditional_edges("route_question", route_after_router, ["check_stock", "retrieve"])
+    g.add_edge("check_stock", END)
     g.add_edge("retrieve", "check_relevance")
     g.add_conditional_edges("check_relevance", route_after_check, ["generate", "not_covered"])
     g.add_conditional_edges("generate", route_after_generate, ["deliver", "escalate", "not_covered"])

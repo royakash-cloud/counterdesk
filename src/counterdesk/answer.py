@@ -50,8 +50,8 @@ def build_messages(question: str, hits: list[dict]) -> list[dict]:
     ]
 
 
-def call_model(messages: list[dict]):
-    """Ask for a strict-JSON answer, retrying if the model fails to produce valid JSON.
+def call_structured(messages: list[dict], schema: type[BaseModel], name: str):
+    """Strict-JSON call that must match `schema`, retrying on json_validate_failed.
 
     Returns (response, attempts). reasoning_format="hidden" because Groq requires parsed or hidden
     with JSON mode; in diag_model_error.py it cut json_validate_failed from 4/9 to 1/9.
@@ -64,7 +64,7 @@ def call_model(messages: list[dict]):
                 messages=messages,
                 response_format={
                     "type": "json_schema",
-                    "json_schema": {"name": "answer", "strict": True, "schema": Answer.model_json_schema()},
+                    "json_schema": {"name": name, "strict": True, "schema": schema.model_json_schema()},
                 },
                 temperature=temperature,
                 reasoning_format="hidden",
@@ -75,6 +75,11 @@ def call_model(messages: list[dict]):
                 raise  # a different problem (bad model name, bad request): don't hide it
             last_error = e
     raise last_error
+
+
+def call_model(messages: list[dict]):
+    """Strict-JSON Answer call. Returns (response, attempts)."""
+    return call_structured(messages, Answer, "answer")
 
 
 def generate_answer(question: str, hits: list[dict]) -> dict:

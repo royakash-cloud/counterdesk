@@ -6,6 +6,8 @@ config:
 graph TD;
 	__start__([<p>__start__</p>]):::first
 	rewrite_question(rewrite_question)
+	route_question(route_question)
+	check_stock(check_stock)
 	retrieve(retrieve)
 	check_relevance(check_relevance)
 	generate(generate)
@@ -20,7 +22,10 @@ graph TD;
 	generate -.-> escalate;
 	generate -.-> not_covered;
 	retrieve --> check_relevance;
-	rewrite_question --> retrieve;
+	rewrite_question --> route_question;
+	route_question -.-> check_stock;
+	route_question -.-> retrieve;
+	check_stock --> __end__;
 	deliver --> __end__;
 	escalate --> __end__;
 	not_covered --> __end__;
