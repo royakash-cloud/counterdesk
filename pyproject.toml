@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 dependencies = [
     "chromadb>=1.5.9",
     "groq>=1.7.0",
+    "langgraph>=1.2.25",
     "python-dotenv>=1.2.4",
     "sentence-transformers>=6.3.0",
 ]

@@ -1,0 +1,27 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	retrieve(retrieve)
+	check_relevance(check_relevance)
+	generate(generate)
+	deliver(deliver)
+	escalate(escalate)
+	not_covered(not_covered)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> retrieve;
+	check_relevance -.-> generate;
+	check_relevance -.-> not_covered;
+	generate -.-> deliver;
+	generate -.-> escalate;
+	generate -.-> not_covered;
+	retrieve --> check_relevance;
+	deliver --> __end__;
+	escalate --> __end__;
+	not_covered --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

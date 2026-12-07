@@ -33,3 +33,13 @@ Extended at the end of each milestone.
 - Relevance thresholds: picking one from score evidence (off-topic max vs answerable min) and re-checking it after changes
 - Per-category results (Bengali-English, exact terms, typos) to find weak spots
 - Baseline: hit@1 0.682, hit@3 0.818, MRR 0.769; threshold 0.25 (provisional)
+## Milestone 4 - LangGraph workflow
+- Why a graph instead of one long function: testable nodes, visible branches
+- State design: TypedDict, what belongs in state (data) vs outside (clients, models)
+- Reducers: Annotated[list, operator.add] to append (the path list) vs overwrite
+- Conditional edges and routing functions; START and END
+- Relevance gate before the LLM: off-topic questions cost 0 tokens
+- Safe failure routes: invalid citation or model error goes to hand-over, never shown to staff
+- Hand-over message built in code from SOP-08 section 7 (request, what was checked, reason)
+- Faithfulness slip seen: alprazolam answer used SOP-03 wording but cited only SOP-02 (for Milestone 10)
+- Printing the graph as Mermaid (docs/graph.mmd)

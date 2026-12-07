@@ -43,6 +43,13 @@ def format_context(hits: list[dict]) -> str:
     return "\n\n".join(f"[{h['id']}] {h['sop_title']} | {h['title']}\n{h['text']}" for h in hits)
 
 
+def build_messages(question: str, hits: list[dict]) -> list[dict]:
+    return [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"SOP sections:\n\n{format_context(hits)}\n\nQuestion: {question}"},
+    ]
+
+
 def call_model(messages: list[dict]):
     """Ask for a strict-JSON answer; retry once if the model fails to produce valid JSON."""
     last_error = None
@@ -64,17 +71,12 @@ def call_model(messages: list[dict]):
     raise last_error
 
 
-def answer_question(question: str, top_k: int = 3) -> dict:
-    """Retrieve, ask the model for a JSON answer, validate it, then check citations in code."""
-    hits = search(question, top_k)
+def generate_answer(question: str, hits: list[dict]) -> dict:
+    """Ask the model for a JSON answer from already-retrieved chunks, then check citations in code."""
     retrieved = [(h["id"], h["score"]) for h in hits]
-    messages = [
-        {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"SOP sections:\n\n{format_context(hits)}\n\nQuestion: {question}"},
-    ]
 
     try:
-        response = call_model(messages)
+        response = call_model(build_messages(question, hits))
     except BadRequestError:
         return {"status": "model_error", "answer": None, "bad_citations": [],
                 "retrieved": retrieved, "tokens": 0}
@@ -91,3 +93,8 @@ def answer_question(question: str, top_k: int = 3) -> dict:
 
     return {"status": status, "answer": result, "bad_citations": bad,
             "retrieved": retrieved, "tokens": response.usage.total_tokens}
+
+
+def answer_question(question: str, top_k: int = 3) -> dict:
+    """Retrieve, then generate a checked answer (Milestone 3 entry point, unchanged behaviour)."""
+    return generate_answer(question, search(question, top_k))
