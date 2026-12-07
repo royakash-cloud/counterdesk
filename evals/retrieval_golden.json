@@ -1,0 +1,31 @@
+[
+  {"id": "q01", "category": "normal", "question": "Senior pharmacist is out and a customer is asking for alprazolam. Can I give it?", "expected": ["SOP-02 §3"]},
+  {"id": "q02", "category": "normal", "question": "We gave the wrong strength and the customer has already left", "expected": ["SOP-07 §3"]},
+  {"id": "q03", "category": "normal", "question": "The fridge stopped working because of a power cut", "expected": ["SOP-04 §3"]},
+  {"id": "q04", "category": "normal", "question": "A customer wants to return a strip she bought last week", "expected": ["SOP-06 §1", "SOP-06 §2"]},
+  {"id": "q05", "category": "normal", "question": "The software price is higher than the price printed on the box", "expected": ["SOP-10 §2"]},
+  {"id": "q06", "category": "normal", "question": "The doctor's brand is out of stock. Can I give another company's version of the same medicine?", "expected": ["SOP-03 §3", "SOP-03 §1"]},
+  {"id": "q07", "category": "normal", "question": "The distributor delivered tablets that expire in four months", "expected": ["SOP-09 §3"]},
+  {"id": "q08", "category": "normal", "question": "A customer says he has chest pain and wants something for gas", "expected": ["SOP-08 §6"]},
+  {"id": "q09", "category": "normal", "question": "The prescription has no doctor registration number but I know the doctor well", "expected": ["SOP-01 §2"]},
+
+  {"id": "q10", "category": "bengali_english", "question": "fridge e current nei, ki korbo?", "expected": ["SOP-04 §3"]},
+  {"id": "q11", "category": "bengali_english", "question": "customer extra discount chaiche, debo?", "expected": ["SOP-10 §3"]},
+  {"id": "q12", "category": "bengali_english", "question": "shelf e expired strip pelam, kothay rakhbo?", "expected": ["SOP-05 §4"]},
+  {"id": "q13", "category": "bengali_english", "question": "bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe?", "expected": ["SOP-07 §4"]},
+  {"id": "q14", "category": "bengali_english", "question": "bill chara medicine ferot dite esechhe", "expected": ["SOP-06 §1"]},
+
+  {"id": "q15", "category": "exact_term", "question": "What details go in the H1 register?", "expected": ["SOP-02 §4"]},
+  {"id": "q16", "category": "exact_term", "question": "How long do we keep H1 records?", "expected": ["SOP-02 §5"]},
+  {"id": "q17", "category": "exact_term", "question": "Is a modified-release tablet interchangeable with the immediate-release one?", "expected": ["SOP-03 §2"]},
+  {"id": "q18", "category": "exact_term", "question": "What does SOP-05 §3 say?", "expected": ["SOP-05 §3"]},
+  {"id": "q19", "category": "exact_term", "question": "When do we use the DO NOT SELL awaiting review label?", "expected": ["SOP-04 §4"]},
+
+  {"id": "q20", "category": "typo", "question": "alprazolm retrun from customr", "expected": ["SOP-06 §4"]},
+  {"id": "q21", "category": "typo", "question": "temprature log reding out of rnage", "expected": ["SOP-04 §2"]},
+  {"id": "q22", "category": "typo", "question": "custmer wants to buy on credt and pay later", "expected": ["SOP-10 §4"]},
+
+  {"id": "q23", "category": "off_topic", "question": "What is the petrol price today?", "expected": []},
+  {"id": "q24", "category": "off_topic", "question": "How do I change the shop Wi-Fi password?", "expected": []},
+  {"id": "q25", "category": "off_topic", "question": "What are the shop's opening hours on Sunday?", "expected": []}
+]

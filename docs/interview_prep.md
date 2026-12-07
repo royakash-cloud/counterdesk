@@ -1,0 +1,35 @@
+# CounterDesk interview prep
+
+Topics to revise once the build is done. Practice bank: the pink interview cards in the CounterDesk Build Tracker.
+Extended at the end of each milestone.
+
+## Milestone 1 - Fresh setup
+- Why secrets live in .env and .gitignore; what to do if a key leaks (rotate it)
+- uv, uv.lock and reproducible installs vs requirements.txt
+- src layout and editable installs
+- Model IDs change: check the provider's current list
+
+## Milestone 2 - Knowledge base and retrieval
+- Chunking by § section vs fixed-size chunks; every chunk carries its own citation
+- Adding SOP and section titles before the text so short chunks keep their meaning
+- Embeddings: all-MiniLM-L6-v2, 384 dimensions, normalised vectors
+- Cosine similarity vs L2 distance; why they rank the same on normalised vectors
+- Why off-topic questions still return results (nearest neighbour always answers)
+
+## Milestone 3 - Vector store and structured answers
+- What a vector database adds over a NumPy array (persistence, metadata, scale)
+- Chroma distance vs similarity (score = 1 - distance); cosine space vs default L2
+- HNSW: approximate search, speed vs recall
+- Safe re-indexing: delete and rebuild the collection
+- Structured output: Pydantic model, strict JSON schema, retry on validation failure
+- Checking citations in code against retrieved ids; prompts are requests, not guarantees
+- Stopping the model from answering from its own knowledge
+- Finding: gpt-oss-20b answers from wrong chunks on a retrieval miss; Qwen says not covered
+
+## Milestone 3b - Retrieval golden set
+- Golden set: why hand-labelled ground truth, not model-made labels
+- hit@1, hit@3, MRR: what each measures and why you need more than one
+- Recall vs precision in retrieval; why recall comes first
+- Relevance thresholds: picking one from score evidence (off-topic max vs answerable min) and re-checking it after changes
+- Per-category results (Bengali-English, exact terms, typos) to find weak spots
+- Baseline: hit@1 0.682, hit@3 0.818, MRR 0.769; threshold 0.25 (provisional)
