@@ -5,6 +5,7 @@ config:
 ---
 graph TD;
 	__start__([<p>__start__</p>]):::first
+	rewrite_question(rewrite_question)
 	retrieve(retrieve)
 	check_relevance(check_relevance)
 	generate(generate)
@@ -12,13 +13,14 @@ graph TD;
 	escalate(escalate)
 	not_covered(not_covered)
 	__end__([<p>__end__</p>]):::last
-	__start__ --> retrieve;
+	__start__ --> rewrite_question;
 	check_relevance -.-> generate;
 	check_relevance -.-> not_covered;
 	generate -.-> deliver;
 	generate -.-> escalate;
 	generate -.-> not_covered;
 	retrieve --> check_relevance;
+	rewrite_question --> retrieve;
 	deliver --> __end__;
 	escalate --> __end__;
 	not_covered --> __end__;

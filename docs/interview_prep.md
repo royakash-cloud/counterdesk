@@ -43,3 +43,15 @@ Extended at the end of each milestone.
 - Hand-over message built in code from SOP-08 section 7 (request, what was checked, reason)
 - Faithfulness slip seen: alprazolam answer used SOP-03 wording but cited only SOP-02 (for Milestone 10)
 - Printing the graph as Mermaid (docs/graph.mmd)
+
+## Milestone 4b - Conversation memory
+- Chat memory = resending history every call; prompt tokens grow each turn (829 -> 1372 over 6 turns)
+- Trimming (system + last N messages): caps cost but forgets early turns (lost SOP-03 citations from turn 1)
+- Trimming vs summarising: free but forgetful vs extra call but keeps the gist
+- Why follow-ups break RAG: retrieval only sees "and if it's alprazolam?", so it found returns rules (SOP-06) instead of substitution (SOP-03)
+- Query rewriting into a standalone question before retrieval; top score 0.573 -> 0.728 on the follow-up
+- LangGraph memory: messages with add_messages reducer, MemorySaver checkpointer, thread_id per staff session
+- Per-turn state reset: with a checkpointer, old fields (answer, tokens, path) leak into the next turn unless reset
+- Strict JSON reliability: json_validate_failed even in strict mode; Groq requires reasoning_format parsed/hidden with JSON mode
+- Measured fix: hidden reasoning + 3 attempts; model_error 1/22, but 7/22 needed a retry (cost and latency, for 10b)
+- Record the exact error text and attempts so failures can be diagnosed (feeds tracing in Milestone 6)

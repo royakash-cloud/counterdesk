@@ -9,7 +9,7 @@ from counterdesk.vectorstore import search
 
 load_dotenv()
 MODEL = os.getenv("COUNTERDESK_MODEL", "qwen/qwen3.8-27b")
-RETRY_TEMPERATURES = (0.0, 0.3)  # second try adds a little randomness to escape loops
+RETRY_TEMPERATURES = (0.0, 0.3, 0.6)  # later tries add a little randomness to escape bad starts
 
 SYSTEM_PROMPT = """You are CounterDesk, an assistant for pharmacy counter staff.
 Answer ONLY from the SOP sections provided. Do not use outside medical knowledge.
@@ -51,11 +51,15 @@ def build_messages(question: str, hits: list[dict]) -> list[dict]:
 
 
 def call_model(messages: list[dict]):
-    """Ask for a strict-JSON answer; retry once if the model fails to produce valid JSON."""
+    """Ask for a strict-JSON answer, retrying if the model fails to produce valid JSON.
+
+    Returns (response, attempts). reasoning_format="hidden" because Groq requires parsed or hidden
+    with JSON mode; in diag_model_error.py it cut json_validate_failed from 4/9 to 1/9.
+    """
     last_error = None
-    for temperature in RETRY_TEMPERATURES:
+    for attempt, temperature in enumerate(RETRY_TEMPERATURES, start=1):
         try:
-            return get_client().chat.completions.create(
+            response = get_client().chat.completions.create(
                 model=MODEL,
                 messages=messages,
                 response_format={
@@ -63,7 +67,9 @@ def call_model(messages: list[dict]):
                     "json_schema": {"name": "answer", "strict": True, "schema": Answer.model_json_schema()},
                 },
                 temperature=temperature,
+                reasoning_format="hidden",
             )
+            return response, attempt
         except BadRequestError as e:
             if "json_validate_failed" not in str(e):
                 raise  # a different problem (bad model name, bad request): don't hide it
@@ -76,10 +82,13 @@ def generate_answer(question: str, hits: list[dict]) -> dict:
     retrieved = [(h["id"], h["score"]) for h in hits]
 
     try:
-        response = call_model(build_messages(question, hits))
-    except BadRequestError:
+        response, attempts = call_model(build_messages(question, hits))
+    except BadRequestError as e:
+        json_failure = "json_validate_failed" in str(e)
         return {"status": "model_error", "answer": None, "bad_citations": [],
-                "retrieved": retrieved, "tokens": 0}
+                "retrieved": retrieved, "tokens": 0,
+                "attempts": len(RETRY_TEMPERATURES) if json_failure else 1,
+                "error": str(e)[:500]}
 
     result = Answer.model_validate_json(response.choices[0].message.content)
     retrieved_ids = {h["id"] for h in hits}
@@ -92,7 +101,8 @@ def generate_answer(question: str, hits: list[dict]) -> dict:
         status = "ok"
 
     return {"status": status, "answer": result, "bad_citations": bad,
-            "retrieved": retrieved, "tokens": response.usage.total_tokens}
+            "retrieved": retrieved, "tokens": response.usage.total_tokens,
+            "attempts": attempts, "error": None}
 
 
 def answer_question(question: str, top_k: int = 3) -> dict:
