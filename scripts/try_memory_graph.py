@@ -1,9 +1,10 @@
 """Milestone 4b, part 2: follow-up questions in the graph, without and with rewrite_question.
 
 Thread staff-1 has a 3-turn conversation. Thread staff-2 asks the same follow-up with no history,
-to check that threads don't share memory.
+to check that threads don't share memory. Each turn is one Langfuse trace; each thread is one session.
 """
-from counterdesk.graph import get_graph, new_turn
+from counterdesk.graph import ask, get_graph
+from counterdesk.tracing import langfuse
 
 CONVERSATIONS = [
     ("staff-1", "A customer wants a cheaper brand instead of the one on the prescription. Can I swap it?"),
@@ -19,8 +20,8 @@ def run(rewrite: bool):
     print(f"rewrite_question: {'ON' if rewrite else 'OFF'}")
     print("#" * 90)
     for thread, question in CONVERSATIONS:
-        config = {"configurable": {"thread_id": thread}}
-        s = graph.invoke(new_turn(question), config)
+        s = ask(question, thread_id=f"{thread}-rewrite-{'on' if rewrite else 'off'}", rewrite=rewrite)
+        config = {"configurable": {"thread_id": f"{thread}-rewrite-{'on' if rewrite else 'off'}"}}
         n_msgs = len(graph.get_state(config).values["messages"])
         top = ", ".join(f"{c['id']} {c['score']:.3f}" for c in s["chunks"])
         print(f"\n[{thread}] STAFF: {question}")
@@ -37,6 +38,7 @@ def run(rewrite: bool):
 def main():
     run(rewrite=False)
     run(rewrite=True)
+    langfuse.flush()
 
 
 if __name__ == "__main__":

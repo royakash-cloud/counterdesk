@@ -66,3 +66,15 @@ Extended at the end of each milestone.
 - Matching details: whole-word plus plural, strength normalisation ("0.5mg" = "0.5 mg"), typo suggestions
 - Cost seen: router adds about 135 tokens to every question (for small-model routing in 10b)
 - Sync graph calling an async MCP client with asyncio.run (revisit when serving from async FastAPI)
+
+## Milestone 6 - Tracing with Langfuse
+- Trace vs span: one turn = one trace (counterdesk-turn); each node, LLM call and tool call = a span inside it
+- Sessions: thread_id passed as Langfuse session_id, so a staff conversation groups together
+- Generation spans record model, temperature, attempt and token usage; failed JSON attempts show as ERROR
+- capture_input=False on nodes: the input is the whole state, so record each node's output instead
+- Masking at the source (Langfuse mask hook, in-process before export): phones (10+ digits), emails, names after customer/patient/Mr/Mrs
+- Found by testing: the model repeated a name without "customer" in front; fix = remember names once seen and mask them everywhere
+- Limits: rule-based masking misses lowercase Banglish names; the LLM provider still sees the unmasked text
+- Tracing must never break answers: wrong keys gave 401 export errors in the log, answer still returned, flush 0.21s
+- Cold start seen in traces: first SOP question about 12-15s (embedding model load); warm answers about 1-2.5s
+- Debugging order from a trace: right chunks retrieved? If not, retrieval failure; if yes, generation failure

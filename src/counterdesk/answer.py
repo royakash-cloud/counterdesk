@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from groq import BadRequestError, Groq
 from pydantic import BaseModel, ConfigDict
 
+from counterdesk.tracing import langfuse
 from counterdesk.vectorstore import search
 
 load_dotenv()
@@ -58,22 +59,31 @@ def call_structured(messages: list[dict], schema: type[BaseModel], name: str):
     """
     last_error = None
     for attempt, temperature in enumerate(RETRY_TEMPERATURES, start=1):
-        try:
-            response = get_client().chat.completions.create(
-                model=MODEL,
-                messages=messages,
-                response_format={
-                    "type": "json_schema",
-                    "json_schema": {"name": name, "strict": True, "schema": schema.model_json_schema()},
-                },
-                temperature=temperature,
-                reasoning_format="hidden",
-            )
+        with langfuse.start_as_current_observation(
+            as_type="generation", name=f"llm.{name}", model=MODEL, input=messages,
+            model_parameters={"temperature": temperature}, metadata={"attempt": attempt},
+        ) as gen:
+            try:
+                response = get_client().chat.completions.create(
+                    model=MODEL,
+                    messages=messages,
+                    response_format={
+                        "type": "json_schema",
+                        "json_schema": {"name": name, "strict": True, "schema": schema.model_json_schema()},
+                    },
+                    temperature=temperature,
+                    reasoning_format="hidden",
+                )
+            except BadRequestError as e:
+                gen.update(level="ERROR", status_message=str(e)[:300])
+                if "json_validate_failed" not in str(e):
+                    raise  # a different problem (bad model name, bad request): don't hide it
+                last_error = e
+                continue
+            u = response.usage
+            gen.update(output=response.choices[0].message.content,
+                       usage_details={"input": u.prompt_tokens, "output": u.completion_tokens})
             return response, attempt
-        except BadRequestError as e:
-            if "json_validate_failed" not in str(e):
-                raise  # a different problem (bad model name, bad request): don't hide it
-            last_error = e
     raise last_error
 
 

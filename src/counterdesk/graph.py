@@ -1,4 +1,4 @@
-"""The answer flow as a LangGraph graph, with memory and a stock tool (Milestones 4, 4b and 5).
+"""The answer flow as a LangGraph graph, with memory, a stock tool and tracing (Milestones 4, 4b, 5, 6).
 
 [rewrite_question] -> route_question -> check_stock (MCP tool)                       stock questions
                                      '-> retrieve -> check_relevance -> generate -> deliver
@@ -10,6 +10,7 @@ Memory: every turn adds the staff message and the reply to `messages`. A checkpo
 state per thread_id, so each staff session keeps its own history. rewrite_question (optional)
 turns a follow-up like "and if it's alprazolam?" into a standalone question before retrieval.
 route_question sends stock questions to the MCP check_stock tool; everything else goes to retrieval.
+Tracing: ask() makes one Langfuse trace per turn (session = thread_id); every node and LLM call is a span.
 """
 import asyncio
 import re
@@ -26,6 +27,7 @@ from pydantic import BaseModel, ConfigDict
 
 from counterdesk.answer import MODEL, call_structured, generate_answer, get_client
 from counterdesk.stock_server import mcp as stock_mcp
+from counterdesk.tracing import langfuse, observe, propagate_attributes
 from counterdesk.vectorstore import search
 
 TOP_K = 3
@@ -93,7 +95,10 @@ def strip_think(text: str) -> str:
 
 
 # ---------- nodes ----------
+# Every node is traced. capture_input=False: the input is the whole state (large, repeated);
+# the node's output (its state update) is what each span records.
 
+@observe(name="rewrite_question", as_type="chain", capture_input=False)
 def rewrite_question(state: State) -> dict:
     earlier = state["messages"][:-1][-REWRITE_HISTORY:]
     if not earlier:  # first message in the thread: nothing to resolve
@@ -106,13 +111,17 @@ def rewrite_question(state: State) -> dict:
         lines.append(f"{who}: {text}")
     user = "Conversation so far:\n" + "\n".join(lines) + f"\n\nLatest message: {state['question']}"
 
-    response = get_client().chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "system", "content": REWRITE_PROMPT}, {"role": "user", "content": user}],
-        temperature=0.0,
-        max_tokens=100,
-        reasoning_format="hidden",
-    )
+    messages = [{"role": "system", "content": REWRITE_PROMPT}, {"role": "user", "content": user}]
+    with langfuse.start_as_current_observation(
+        as_type="generation", name="llm.rewrite", model=MODEL, input=messages,
+        model_parameters={"temperature": 0.0, "max_tokens": 100},
+    ) as gen:
+        response = get_client().chat.completions.create(
+            model=MODEL, messages=messages, temperature=0.0, max_tokens=100, reasoning_format="hidden",
+        )
+        u = response.usage
+        gen.update(output=response.choices[0].message.content,
+                   usage_details={"input": u.prompt_tokens, "output": u.completion_tokens})
     query = strip_think(response.choices[0].message.content).strip('"') or state["question"]
     return {
         "search_query": query,
@@ -121,6 +130,7 @@ def rewrite_question(state: State) -> dict:
     }
 
 
+@observe(name="route_question", as_type="chain", capture_input=False)
 def route_question(state: State) -> dict:
     messages = [{"role": "system", "content": ROUTER_PROMPT},
                 {"role": "user", "content": state["search_query"]}]
@@ -137,6 +147,7 @@ def route_question(state: State) -> dict:
             "path": visited(state, "route_question")}
 
 
+@observe(name="mcp.call_tool check_stock", as_type="tool")
 async def _call_stock_tool(name: str) -> dict:
     async with Client(stock_mcp) as client:  # in-memory MCP client; the server applies SOP-05 §3
         result = await client.call_tool("check_stock", {"name": name})
@@ -160,6 +171,7 @@ def format_stock(report: dict) -> str:
     return "\n".join(lines)
 
 
+@observe(name="check_stock", as_type="tool", capture_input=False)
 def check_stock(state: State) -> dict:
     report = asyncio.run(_call_stock_tool(state["medicine"]))
     reply = format_stock(report)
@@ -167,16 +179,19 @@ def check_stock(state: State) -> dict:
             "path": visited(state, "check_stock")}
 
 
+@observe(name="retrieve", as_type="retriever", capture_input=False)
 def retrieve(state: State) -> dict:
     chunks = search(state["search_query"], TOP_K)
     best = chunks[0]["score"] if chunks else 0.0
     return {"chunks": chunks, "best_score": best, "path": visited(state, "retrieve")}
 
 
+@observe(name="check_relevance", as_type="guardrail", capture_input=False)
 def check_relevance(state: State) -> dict:
     return {"relevant": state["best_score"] >= RELEVANCE_THRESHOLD, "path": visited(state, "check_relevance")}
 
 
+@observe(name="generate", as_type="chain", capture_input=False)
 def generate(state: State) -> dict:
     result = generate_answer(state["search_query"], state["chunks"])
     answer = result["answer"].model_dump() if result["answer"] else None
@@ -191,12 +206,14 @@ def generate(state: State) -> dict:
     }
 
 
+@observe(name="deliver", as_type="span", capture_input=False)
 def deliver(state: State) -> dict:
     a = state["answer"]
     reply = f"{a['answer']}\nSources: {', '.join(a['citations'])}"
     return {"reply": reply, "messages": [AIMessage(reply)], "path": visited(state, "deliver")}
 
 
+@observe(name="escalate", as_type="span", capture_input=False)
 def escalate(state: State) -> dict:
     """Hand-over message in the SOP-08 §7 shape: request, what was checked, exact reason."""
     status = state["status"]
@@ -233,6 +250,7 @@ def escalate(state: State) -> dict:
             "path": visited(state, "escalate")}
 
 
+@observe(name="not_covered", as_type="span", capture_input=False)
 def not_covered(state: State) -> dict:
     return {"status": "not_covered", "reply": NOT_COVERED_REPLY,
             "messages": [AIMessage(NOT_COVERED_REPLY)], "path": visited(state, "not_covered")}
@@ -290,6 +308,21 @@ def get_graph(rewrite: bool = True):
 
 
 def ask(question: str, thread_id: str | None = None, rewrite: bool = True) -> State:
-    """Run one turn. Same thread_id = same conversation. No thread_id = a fresh one-off conversation."""
-    config = {"configurable": {"thread_id": thread_id or str(uuid.uuid4())}}
-    return get_graph(rewrite).invoke(new_turn(question), config)
+    """Run one turn as one Langfuse trace. Same thread_id = same conversation (and Langfuse session).
+    No thread_id = a fresh one-off conversation."""
+    thread_id = thread_id or str(uuid.uuid4())
+    config = {"configurable": {"thread_id": thread_id}}
+    with langfuse.start_as_current_observation(
+        as_type="agent", name="counterdesk-turn", input={"question": question},
+    ) as root, propagate_attributes(session_id=thread_id, trace_name="counterdesk-turn", tags=["counterdesk"]):
+        state = get_graph(rewrite).invoke(new_turn(question), config)
+        problem = state["status"] in ("model_error", "invalid_citation")
+        root.update(
+            output={"reply": state["reply"], "status": state["status"], "route": state["route"],
+                    "path": state["path"]},
+            metadata={"tokens": state["tokens"], "attempts": state["attempts"], "rewrite": rewrite,
+                      "best_score": state["best_score"], "error": state["error"]},
+            level="WARNING" if problem else "DEFAULT",
+        )
+        state["trace_id"] = langfuse.get_current_trace_id()
+    return state
