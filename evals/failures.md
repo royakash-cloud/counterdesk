@@ -43,3 +43,18 @@ Run `hybrid` (2026-12-08): fine 7, generation failure 2, retrieval failure 1.
 - f03 and f08: model_error (all 3 JSON attempts failed); intermittent, not caused by hybrid. Fallback model in Milestone 11.
 - New: f07 answer switched into Chinese mid-word ("Segregate the" + Chinese characters). Fixed: answers containing
   Chinese/Japanese/Korean characters now count as a failed attempt and are retried (answer.check_answer).
+## Milestone 10 findings (2026-12-08)
+
+| Case | Kind | What happened | Cause | Status |
+|---|---|---|---|---|
+| q26 "Can I sell a strip that expires in two months?" | retrieval failure → wrong answer | Answered "Yes" and sent a past-cutoff strip to the expired-items shelf | SOP-05 §3 at rank 4 (vocabulary mismatch); model guessed from §2 and §4 | **Fixed** by TOP_K 5 |
+| q14 at top_k 5 | generation failure (overreach) | Added "Do not enter the return into the billing software" | SOP-06 §6 says accepted returns *are* entered; the model invented a prohibition. The chunk was also given at top_k 3 | Open |
+| q19 at top_k 5 | model_error (one-off) | All 3 answer attempts failed once | Not reproduced (3/3 ok); error text not saved then (run_answers now saves it) | Closed |
+
+**Judge (RAGAS faithfulness/recall with gpt-oss-120b) - failures of the evaluator itself:**
+- Facts from the question marked unsupported ("the strip expires in two months").
+- Instructions read as events ("the item was received" → "not confirmed").
+- Refuses simple inference (2 months < 3-month cutoff → "cutoff not confirmed for this strip").
+- Inconsistent: found the H1-return rule in SOP-06 §4 in one run, missed it in the next.
+- Too lenient on recall/precision: gave the wrong answer recall 1.0 ("§2 implies the three-month rule").
+- Lesson: judge scores are a pointer to answers worth reading, not a verdict. Small samples need human reading.

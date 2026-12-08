@@ -1,0 +1,11 @@
+{
+  "description": "Retrieval baseline for tests/test_eval_gate.py: hybrid search, no rewrite (no LLM), golden set (23 answerable), search depth 10. k = graph.TOP_K, the chunks the answer model sees.",
+  "retriever": "hybrid",
+  "rewrite": false,
+  "k": 5,
+  "hit@5": 0.957,
+  "mrr@10": 0.837,
+  "max_drop": 0.05,
+  "set_on": "2026-12-08",
+  "source": "evals/results/retrieval_2026-12-08_hybrid-k5-gate.json"
+}

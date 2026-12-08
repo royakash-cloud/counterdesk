@@ -32,7 +32,7 @@ from counterdesk.stock_server import mcp as stock_mcp
 from counterdesk.tracing import langfuse, observe, propagate_attributes
 from counterdesk.hybrid import hybrid_search
 
-TOP_K = 3
+TOP_K = 5   # Milestone 10: 3 -> 5 fixed q26 (SOP-05 §3 at rank 4), +15% tokens
 RELEVANCE_THRESHOLD = 0.25  # from the 3b baseline, see evals/retrieval_comparison.md
 NOT_COVERED_REPLY = "Not covered in the SOPs. Please ask the senior pharmacist."
 REWRITE_HISTORY = 6         # earlier messages the rewriter sees

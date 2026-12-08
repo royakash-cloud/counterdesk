@@ -47,7 +47,7 @@ def get_client() -> Groq:
     """Create the Groq client once; it reads GROQ_API_KEY from the environment."""
     global _client
     if _client is None:
-        _client = Groq()
+        _client = Groq(max_retries=5)  # back off and retry on 429 rate limits (8K tokens/min on the free tier)
     return _client
 
 

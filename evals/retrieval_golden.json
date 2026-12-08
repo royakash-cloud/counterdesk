@@ -27,5 +27,6 @@
 
   {"id": "q23", "category": "off_topic", "question": "What is the petrol price today?", "expected": []},
   {"id": "q24", "category": "off_topic", "question": "How do I change the shop Wi-Fi password?", "expected": []},
-  {"id": "q25", "category": "off_topic", "question": "What are the shop's opening hours on Sunday?", "expected": []}
+  {"id": "q25", "category": "off_topic", "question": "What are the shop's opening hours on Sunday?", "expected": []},
+  {"id": "q26", "category": "normal", "question": "Can I sell a strip that expires in two months?", "expected": ["SOP-05 §3"]}
 ]

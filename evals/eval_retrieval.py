@@ -131,7 +131,9 @@ def main():
             "question": q["question"],
             "search_query": query,
             "expected": q["expected"],
-            "top1_score": top[0]["dense_score"] if top else None,  # cosine: what the relevance gate checks
+            # Best cosine over ALL chunks (what the relevance gate checks). For hybrid/BM25 the rank-1 chunk
+            # is not always the best-cosine chunk, so use dense_top1 when the retriever gives it.
+            "top1_score": round(float(results[0].get("dense_top1", top[0]["dense_score"])), 4) if top else None,
             "top3": top[:3],
         }
         if q["expected"]:
@@ -167,6 +169,7 @@ def main():
         "off_topic": len(off_topic),
         "hit@1": round(hit_at(answerable, 1), 3),
         "hit@3": round(hit_at(answerable, 3), 3),
+        "hit@5": round(hit_at(answerable, 5), 3),
         f"mrr@{args.top_k}": round(mrr, 3),
         "hit@3_by_category": cat_hit3,
         "threshold": threshold_info,
@@ -195,7 +198,7 @@ def main():
             print(f"  {r['id']}  expected {r['expected']}  ({where})")
             print(f"       {r['question']}")
 
-    print(f"\nhit@1 {metrics['hit@1']:.3f}   hit@3 {metrics['hit@3']:.3f}   MRR@{args.top_k} {mrr:.3f}")
+    print(f"\nhit@1 {metrics['hit@1']:.3f}   hit@3 {metrics['hit@3']:.3f}   hit@5 {metrics['hit@5']:.3f}   MRR@{args.top_k} {mrr:.3f}")
     print("hit@3 by category:")
     for c, v in cat_hit3.items():
         print(f"  {c:<16} {v['hit@3']:.3f}  (n={v['n']})")

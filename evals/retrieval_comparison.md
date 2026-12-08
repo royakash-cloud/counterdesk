@@ -52,3 +52,36 @@ With hybrid search (and any filter) the gate still uses this cosine score over a
 - Margin is small and based on 3 off-topic questions: provisional. Re-check after every retrieval change.
   A reranker uses a different score scale, so pick a new threshold if the gate ever moves to reranker scores.
 - Failure lab: f10 (GST portal, off-topic) scored 0.324, above the threshold; the answer model refused it.
+## Milestone 10: golden set grows, top_k 3 → 5 (2026-12-08)
+
+- New question **q26** "Can I sell a strip that expires in two months?" → SOP-05 §3, from a thumbs-down in chat_cli
+  (CounterDesk answered "Yes"; the rule is "remove from sale three months before expiry").
+- Why it was missed: vocabulary mismatch. Question: sell / expires / two months. SOP-05 §3: sale / expiry / three months.
+  Only "months" is shared. Porter and Snowball stemmers do not merge expires/expiry or sell/sale, so stemming would not fix it.
+- Golden set now 23 answerable + 3 off-topic.
+
+| Run | hit@1 | hit@3 | hit@5 | MRR@10 | Note |
+|---|---|---|---|---|---|
+| hybrid + rewrite (q26 added) | 0.870 | 0.957 | 1.000 | 0.917 | q26 at rank 4 - only miss at 3 |
+| hybrid, no rewrite (gate) | 0.739 | 0.913 | 0.957 | 0.837 | q13 not in top 10, q26 rank 4 |
+
+**Answer-level test, 21 answer-golden questions:**
+
+| top_k | Status | Total tokens | Median time | q26 |
+|---|---|---|---|---|
+| 3 | ok 21 | 17,397 | 1.43 s | cites SOP-05 §2, §4 - wrong "Yes" |
+| 5 | ok 20, model_error 1 (q19) | 20,045 (+15%) | 1.75 s | cites SOP-05 §3 - correct "No" |
+
+- q19 model_error at top_k 5 did not repeat (3/3 ok on re-run): one-off, not caused by the extra chunks.
+- RAGAS (gpt-oss-120b) on the 5 questions whose citations changed: faithfulness 0.80 → 0.79, precision 0.833 → 0.781,
+  recall 1.0 → 1.0. Means could not separate the two: verdicts read by hand showed ~7 of 11 "unsupported" claims were
+  judge errors, and the wrong 3-chunk q26 answer still got recall 1.0.
+- **Decision: TOP_K = 5.** Fixes a wrong answer on an expiry rule for +15% tokens and +0.3 s. Decided by reading
+  answers and verdicts, not by the judge's means (only 5 questions judged).
+- Gate (tests/test_eval_gate.py) now checks hit@5 (= TOP_K) and fails if TOP_K and the baseline's k differ.
+  New baseline: hit@5 0.957, MRR@10 0.837.
+
+**Threshold re-check (eval bug fixed):** the `top1` column used to show the cosine of the hybrid rank-1 chunk, not
+the best cosine over all chunks (`dense_top1`, what the gate uses). Corrected numbers, hybrid no rewrite:
+off-topic q23 0.213, q24 0.177, **q25 0.248**; lowest correct rank-1 0.298; lowest answerable in top 5 q14 0.261.
+Threshold stays 0.25. **Known risk:** q25 is 0.002 below it; more off-topic questions are needed to set it properly.

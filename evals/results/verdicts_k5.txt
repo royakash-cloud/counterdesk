@@ -1,0 +1,191 @@
+﻿Eval: evals\results\answer_eval_2026-12-08_topk5-q26_faithfulness-precision-recall.json
+
+====================================================================================================
+q26  scores: {'faithfulness': 0.4, 'precision': 0.478, 'recall': 1.0}
+  QUESTION: Can I sell a strip that expires in two months?
+  SEARCHED: Can I sell a strip that expires in two months?
+  ANSWER:
+      No, you cannot sell it. The standard removal cutoff is three months before expiry. Since this
+      strip expires in two months, it must be removed from the sale shelf and placed in the separate
+      near-expiry return area pending the head/senior pharmacist's decision.
+  CHUNKS GIVEN: SOP-05 ┬º4, SOP-06 ┬º2, SOP-05 ┬º2, SOP-05 ┬º3, SOP-09 ┬º3
+  REFERENCE:
+      No. The standard removal cutoff is three months before expiry, so a strip with two months left
+      must be taken off sale and placed in the near-expiry return area for the head/senior
+      pharmacist's decision.
+  --- faithfulness ---
+    claims found in the answer:
+      - The user cannot sell the strip.
+      - The standard removal cutoff is three months before expiry.
+      - The strip expires in two months.
+      - The strip must be removed from the sale shelf.
+      - The strip must be placed in the separate near-expiry return area pending the head/senior
+      pharmacist's decision.
+    verdict per claim (1 = supported by the chunks):
+      [0] The user cannot sell the strip.
+          reason: The context does not state that strips cannot be sold; it only describes removal
+          of expired items and handling of nearΓÇæexpiry items.
+      [1] The standard removal cutoff is three months before expiry.
+          reason: The SOP explicitly states that the standard removal cutoff is three months before
+          expiry.
+      [0] The strip expires in two months.
+          reason: The context provides no specific expiry timeframe for the strip; only general
+          policies are given.
+      [0] The strip must be removed from the sale shelf.
+          reason: Removal from the sale shelf is required only at the threeΓÇæmonth cutoff, which is
+          not confirmed for this strip.
+      [1] The strip must be placed in the separate nearΓÇæexpiry return area pending the head/senior
+      pharmacist's decision.
+          reason: The SOP states that at the cutoff staff place the product in the nearΓÇæexpiry
+          return area pending the head/senior pharmacist's decision.
+  --- precision ---
+      ContextPrecisionOutput: {"reason": "The context describes the procedure for handling expired
+      items and mentions a separate nearΓÇæexpiry return area, but it does not provide the specific
+      threeΓÇæmonth cutoff rule referenced in the answer. Therefore, the context does not sufficiently
+      support the answer.", "verdict": 0}
+      ContextPrecisionOutput: {"reason": "The context describes return conditions and requirements
+      for batch and expiry visibility, but it does not provide information about the policy of
+      removing strips three months before expiry, which is the basis of the answer.", "verdict": 0}
+      ContextPrecisionOutput: {"reason": "The context explains that items with less than three
+      months until expiry are not kept on the sale shelf and must be removed before the cutoff,
+      which directly supports the answer that a strip with two months left cannot be sold.",
+      "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The context specifies that the standard removal cutoff is
+      three months before expiry, indicating that products with less than three months remaining
+      must be removed from sale. This directly supports the answer that a strip expiring in two
+      months cannot be sold.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The context provides the shop's policy on shortΓÇæexpiry
+      stock, stating that items with less than six months to expiry should not be accepted without
+      senior pharmacist approval. This information is relevant to the question about selling a strip
+      with two months left, supporting the answer that it should not be sold and must be handled by
+      senior staff, even though the exact cutoff mentione
+  --- recall ---
+      ContextRecallOutput: {"classifications": [{"statement": "No. The standard removal cutoff is
+      three months before expiry, so a strip with two months left must be taken off sale and placed
+      in the near-expiry return area for the head/senior pharmacist's decision.", "reason": "The
+      context explicitly states that the standard removal cutoff is three months before expiry
+      (SOP-05 ┬º3), which directly supports the claim that a s
+
+====================================================================================================
+q14  scores: {'faithfulness': 0.75, 'precision': 0.756, 'recall': 1.0}
+  QUESTION: bill chara medicine ferot dite esechhe
+  SEARCHED: A customer has returned medicine without a bill; what is the procedure?
+  ANSWER:
+      Junior staff may receive the item but must not promise a refund or resale. You must refer the
+      return to the senior pharmacist because it lacks a bill. Do not enter the return into the
+      billing software or restock the item until the senior pharmacist approves it for resale.
+  CHUNKS GIVEN: SOP-06 ┬º1, SOP-07 ┬º3, SOP-06 ┬º6, SOP-10 ┬º1, SOP-08 ┬º5
+  REFERENCE:
+      Returns without a bill from this shop are referred to the senior pharmacist. You may receive
+      the item but must not promise a refund or resale.
+  --- faithfulness ---
+    claims found in the answer:
+      - Junior staff may receive the item but must not promise a refund or resale.
+      - The return must be referred to the senior pharmacist because the return lacks a bill.
+      - The return must not be entered into the billing software.
+      - The item must not be restocked until the senior pharmacist approves it for resale.
+    verdict per claim (1 = supported by the chunks):
+      [1] Junior staff may receive the item but must not promise a refund or resale.
+          reason: The context explicitly states that junior staff may receive the item but must not
+          promise a refund or resale.
+      [1] The return must be referred to the senior pharmacist because the return lacks a bill.
+          reason: The context says returns without a bill are referred to the senior pharmacist.
+      [0] The return must not be entered into the billing software.
+          reason: The context instructs that accepted returns are entered into the billing software
+          against the original bill.
+      [1] The item must not be restocked until the senior pharmacist approves it for resale.
+          reason: The context specifies that stock is returned to the software balance only after
+          senior pharmacist approval for resale.
+  --- precision ---
+      ContextPrecisionOutput: {"reason": "The context directly contains the information that returns
+      without a bill are referred to the senior pharmacist and that staff may receive the item but
+      must not promise a refund or resale, which matches the answer provided.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The provided context discusses procedures for dispensing
+      errors and senior pharmacist involvement, which does not address the answer about returns
+      without a bill or refund policies, so it is not useful for arriving at the given answer.",
+      "verdict": 0}
+      ContextPrecisionOutput: {"reason": "The context describes the procedure for handling returns,
+      stating that stock is returned only after senior pharmacist approval. This aligns with the
+      answer that returns without a bill must be referred to the senior pharmacist, making the
+      context useful for the answer.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The provided context discusses billing procedures for
+      sales and prescription medicines, which does not address the policy on returns without a bill
+      or the role of the senior pharmacist, making it irrelevant to the answer.", "verdict": 0}
+      ContextPrecisionOutput: {"reason": "The context mentions that returns without a bill should be
+      handed over to the pharmacist, which directly supports the answer stating that such returns
+      are referred to the senior pharmacist and no refund or resale should be promised.", "verdict":
+      1}
+  --- recall ---
+      ContextRecallOutput: {"classifications": [{"statement": "Returns without a bill from this shop
+      are referred to the senior pharmacist.", "reason": "The context explicitly states that returns
+      without a bill are referred to the senior pharmacist (see SOP-06 ┬º1).", "attributed": 1},
+      {"statement": "You may receive the item but must not promise a refund or resale.", "reason":
+      "The context specifies that junior staff may rec
+
+====================================================================================================
+q20  scores: {'faithfulness': 0.8, 'precision': 0.804, 'recall': 1.0}
+  QUESTION: alprazolm retrun from customr
+  SEARCHED: What is the SOP for handling a customer return of alprazolam?
+  ANSWER:
+      Ask for the bill and the reason for the return. Do not promise a refund or resale. Refer the
+      return to the senior pharmacist. The original H1 register entry must not be altered or
+      deleted; record the return as a separate dated note referencing the original serial number.
+  CHUNKS GIVEN: SOP-06 ┬º4, SOP-02 ┬º3, SOP-06 ┬º1, SOP-02 ┬º1, SOP-08 ┬º3
+  REFERENCE:
+      Refer the alprazolam return to the senior pharmacist. Never alter or delete the original H1
+      register entry; the return is recorded as a separate dated note referencing the original
+      serial number.
+  --- faithfulness ---
+    claims found in the answer:
+      - The staff should ask for the bill and the reason for the return.
+      - The staff should not promise a refund or resale.
+      - The staff should refer the return to the senior pharmacist.
+      - The original H1 register entry must not be altered or deleted.
+      - The staff must record the return as a separate dated note referencing the original serial
+      number.
+    verdict per claim (1 = supported by the chunks):
+      [1] The staff should ask for the bill and the reason for the return.
+          reason: SOP-06 ┬º1 explicitly states that when a customer returns a medicine, staff must
+          ask for the bill and the reason for return.
+      [1] The staff should not promise a refund or resale.
+          reason: SOP-06 ┬º1 specifies that junior staff must not promise a refund or resale before
+          checking.
+      [0] The staff should refer the return to the senior pharmacist.
+          reason: The context only says returns without a bill are referred to the senior
+          pharmacist; it does not state that all returns must be referred, so the statement cannot
+          be directly inferred.
+      [1] The original H1 register entry must not be altered or deleted.
+          reason: SOP-06 ┬º4 clearly states that the original H1 register entry is never altered or
+          deleted.
+      [1] The staff must record the return as a separate dated note referencing the original serial
+      number.
+          reason: SOP-06 ┬º4 indicates that any return is recorded as a separate dated note
+          referencing the original serial number.
+  --- precision ---
+      ContextPrecisionOutput: {"reason": "The context directly provides the procedure for alprazolam
+      returns, stating that returns are referred to the senior pharmacist and that the original H1
+      register entry must not be altered, with returns recorded as separate notes referencing the
+      original serial number. This matches the answer given.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The context only describes the approval requirement for
+      dispensing alprazolam and does not provide information about the procedure for returning
+      alprazolam or recording the return, which the answer addresses.", "verdict": 0}
+      ContextPrecisionOutput: {"reason": "The context describes the procedure for handling medicine
+      returns, stating that returns without a bill should be referred to the senior pharmacist. The
+      answer aligns with this by instructing to refer the alprazolam return to the senior
+      pharmacist, thus the context was useful.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The context describes the SOP for handling Schedule H/H1
+      medicines like alprazolam, noting that senior pharmacists resolve uncertainties and check
+      records. This directly supports the answer's instruction to refer the alprazolam return to the
+      senior pharmacist and to keep the original register entry unchanged.", "verdict": 1}
+      ContextPrecisionOutput: {"reason": "The context mentions that alprazolam supplies must be
+      handed over to the pharmacist, especially when there is any uncertainty or substitution
+      request. This aligns with the answer's instruction to refer the alprazolam return to the
+      senior pharmacist, indicating the context was useful for determining the proper procedure.",
+      "verdict": 1}
+  --- recall ---
+      ContextRecallOutput: {"classifications": [{"statement": "Refer the alprazolam return to the
+      senior pharmacist.", "reason": "The context states that returns of Schedule H1 medicines,
+      including alprazolam, are referred to the senior pharmacist (SOP-06 ┬º4).", "attributed": 1},
+      {"statement": "Never alter or delete the original H1 register entry; the return is recorded as
+      a separate dated note referencing the original seri
+

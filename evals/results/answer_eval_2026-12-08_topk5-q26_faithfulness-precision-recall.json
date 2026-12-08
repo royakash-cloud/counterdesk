@@ -1,0 +1,605 @@
+{
+  "answers_file": "evals\\results\\answers_2026-12-08_topk5-q26.json",
+  "answers_label": "topk5-q26",
+  "top_k": 5,
+  "judge": "openai/gpt-oss-120b",
+  "judge_settings": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "max_retries": 3
+  },
+  "metrics": [
+    "faithfulness",
+    "precision",
+    "recall"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": 0.79,
+      "n": 5,
+      "errors": 0
+    },
+    "precision": {
+      "mean": 0.781,
+      "n": 5,
+      "errors": 0
+    },
+    "recall": {
+      "mean": 1.0,
+      "n": 5,
+      "errors": 0
+    }
+  },
+  "results": [
+    {
+      "id": "q04",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "precision": 0.867,
+        "recall": 1.0
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The staff should ask for the bill and the reason for the return.",
+                "The staff should check that the strip is undamaged, that the batch number and expiry date are readable, and that the item matches the bill.",
+                "The staff may receive the item, but the staff must not promise a refund or resale before checking.",
+                "If there is no bill from this shop, the staff should refer the customer to the senior pharmacist.",
+                "If the return is due to a dispensing error, the staff should handle it under the dispensing error procedure rather than a standard return."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The staff should ask for the bill and the reason for the return.",
+                  "reason": "SOP-06 §1 states that when a customer returns medicine, the staff must ask for the bill and the reason for return.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff should check that the strip is undamaged, that the batch number and expiry date are readable, and that the item matches the bill.",
+                  "reason": "SOP-06 §2 specifies that a return is acceptable only if the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff may receive the item, but the staff must not promise a refund or resale before checking.",
+                  "reason": "SOP-06 §1 notes that junior staff may receive the item but must not promise a refund or resale before checking.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If there is no bill from this shop, the staff should refer the customer to the senior pharmacist.",
+                  "reason": "SOP-06 §1 says returns without a bill are referred to the senior pharmacist.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If the return is due to a dispensing error, the staff should handle it under the dispensing error procedure rather than a standard return.",
+                  "reason": "SOP-06 §5 states that returns caused by a dispensing error are handled under the dispensing error procedure, not as an ordinary return.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "precision": [
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context provides the store's return policy details that match the answer's instructions about checking the bill, condition of the strip, and 7‑day window, so it is useful for forming the answer.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context provides the correct procedure for handling a customer return, including asking for the bill and reason and not promising a refund before checking, which aligns with the answer given.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes procedures for handling expired items on the shelf, which does not provide information about the customer's return policy, time frame, or conditions mentioned in the answer. Therefore, it is not useful for arriving at the given answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context only mentions handling returns caused by dispensing errors under a different SOP and does not provide the general return procedure described in the answer, such as asking for the bill or checking strip condition, so it was not useful for arriving at the given answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context provides relevant SOP information about recording a customer return and the need for senior pharmacist approval, which aligns with the answer's instructions to verify the bill and conditions before processing the return.",
+              "verdict": 1
+            }
+          }
+        ],
+        "recall": [
+          {
+            "step": "ContextRecallOutput",
+            "output": {
+              "classifications": [
+                {
+                  "statement": "Ask for the bill and the reason for the return, and do not promise a refund before checking.",
+                  "reason": "The context (SOP-06 §1) explicitly states that when a customer returns a medicine, staff should ask for the bill and the reason for return and that junior staff must not promise a refund before checking.",
+                  "attributed": 1
+                },
+                {
+                  "statement": "A return may be considered within 7 days of purchase if the strip is undamaged, the batch and expiry are readable and it matches the bill.",
+                  "reason": "The context (SOP-06 §2) defines the conditions for acceptance of a return, including the 7‑day window, undamaged strip, readable batch and expiry, and matching the bill.",
+                  "attributed": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 16.7
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.75,
+        "precision": 0.756,
+        "recall": 1.0
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Junior staff may receive the item but must not promise a refund or resale.",
+                "The return must be referred to the senior pharmacist because the return lacks a bill.",
+                "The return must not be entered into the billing software.",
+                "The item must not be restocked until the senior pharmacist approves it for resale."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Junior staff may receive the item but must not promise a refund or resale.",
+                  "reason": "The context explicitly states that junior staff may receive the item but must not promise a refund or resale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The return must be referred to the senior pharmacist because the return lacks a bill.",
+                  "reason": "The context says returns without a bill are referred to the senior pharmacist.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The return must not be entered into the billing software.",
+                  "reason": "The context instructs that accepted returns are entered into the billing software against the original bill.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The item must not be restocked until the senior pharmacist approves it for resale.",
+                  "reason": "The context specifies that stock is returned to the software balance only after senior pharmacist approval for resale.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "precision": [
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context directly contains the information that returns without a bill are referred to the senior pharmacist and that staff may receive the item but must not promise a refund or resale, which matches the answer provided.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The provided context discusses procedures for dispensing errors and senior pharmacist involvement, which does not address the answer about returns without a bill or refund policies, so it is not useful for arriving at the given answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes the procedure for handling returns, stating that stock is returned only after senior pharmacist approval. This aligns with the answer that returns without a bill must be referred to the senior pharmacist, making the context useful for the answer.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The provided context discusses billing procedures for sales and prescription medicines, which does not address the policy on returns without a bill or the role of the senior pharmacist, making it irrelevant to the answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context mentions that returns without a bill should be handed over to the pharmacist, which directly supports the answer stating that such returns are referred to the senior pharmacist and no refund or resale should be promised.",
+              "verdict": 1
+            }
+          }
+        ],
+        "recall": [
+          {
+            "step": "ContextRecallOutput",
+            "output": {
+              "classifications": [
+                {
+                  "statement": "Returns without a bill from this shop are referred to the senior pharmacist.",
+                  "reason": "The context explicitly states that returns without a bill are referred to the senior pharmacist (see SOP-06 §1).",
+                  "attributed": 1
+                },
+                {
+                  "statement": "You may receive the item but must not promise a refund or resale.",
+                  "reason": "The context specifies that junior staff may receive the item but must not promise a refund or resale before checking (SOP-06 §1).",
+                  "attributed": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 34.7
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.8,
+        "precision": 0.804,
+        "recall": 1.0
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The staff should ask for the bill and the reason for the return.",
+                "The staff should not promise a refund or resale.",
+                "The staff should refer the return to the senior pharmacist.",
+                "The original H1 register entry must not be altered or deleted.",
+                "The staff must record the return as a separate dated note referencing the original serial number."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The staff should ask for the bill and the reason for the return.",
+                  "reason": "SOP-06 §1 explicitly states that when a customer returns a medicine, staff must ask for the bill and the reason for return.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff should not promise a refund or resale.",
+                  "reason": "SOP-06 §1 specifies that junior staff must not promise a refund or resale before checking.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff should refer the return to the senior pharmacist.",
+                  "reason": "The context only says returns without a bill are referred to the senior pharmacist; it does not state that all returns must be referred, so the statement cannot be directly inferred.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The original H1 register entry must not be altered or deleted.",
+                  "reason": "SOP-06 §4 clearly states that the original H1 register entry is never altered or deleted.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff must record the return as a separate dated note referencing the original serial number.",
+                  "reason": "SOP-06 §4 indicates that any return is recorded as a separate dated note referencing the original serial number.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "precision": [
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context directly provides the procedure for alprazolam returns, stating that returns are referred to the senior pharmacist and that the original H1 register entry must not be altered, with returns recorded as separate notes referencing the original serial number. This matches the answer given.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context only describes the approval requirement for dispensing alprazolam and does not provide information about the procedure for returning alprazolam or recording the return, which the answer addresses.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes the procedure for handling medicine returns, stating that returns without a bill should be referred to the senior pharmacist. The answer aligns with this by instructing to refer the alprazolam return to the senior pharmacist, thus the context was useful.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes the SOP for handling Schedule H/H1 medicines like alprazolam, noting that senior pharmacists resolve uncertainties and check records. This directly supports the answer's instruction to refer the alprazolam return to the senior pharmacist and to keep the original register entry unchanged.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context mentions that alprazolam supplies must be handed over to the pharmacist, especially when there is any uncertainty or substitution request. This aligns with the answer's instruction to refer the alprazolam return to the senior pharmacist, indicating the context was useful for determining the proper procedure.",
+              "verdict": 1
+            }
+          }
+        ],
+        "recall": [
+          {
+            "step": "ContextRecallOutput",
+            "output": {
+              "classifications": [
+                {
+                  "statement": "Refer the alprazolam return to the senior pharmacist.",
+                  "reason": "The context states that returns of Schedule H1 medicines, including alprazolam, are referred to the senior pharmacist (SOP-06 §4).",
+                  "attributed": 1
+                },
+                {
+                  "statement": "Never alter or delete the original H1 register entry; the return is recorded as a separate dated note referencing the original serial number.",
+                  "reason": "The context explicitly says the original H1 register entry is never altered or deleted; any return is recorded as a separate dated note referencing the original serial number (SOP-06 §4).",
+                  "attributed": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 60.5
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The current reading, the minimum reading, and the maximum reading are recorded with date, time, and initials.",
+                "The out-of-range reading is immediately referred to the senior pharmacist.",
+                "If the temperature exceeds limits, the affected stock is segregated.",
+                "The segregated stock is labeled \"DO NOT SELL—AWAITING REVIEW\".",
+                "Product details, batches, quantities, and exposure times are recorded.",
+                "The stock is not sold until the senior pharmacist reviews it using manufacturer advice."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The current reading, the minimum reading, and the maximum reading are recorded with date, time, and initials.",
+                  "reason": "The context states that opening staff record the current, minimum and maximum readings daily, with date, time and initials.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The out-of-range reading is immediately referred to the senior pharmacist.",
+                  "reason": "The context says \"Refer any out-of-range reading to the senior pharmacist immediately.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If the temperature exceeds limits, the affected stock is segregated.",
+                  "reason": "The context specifies that if temperatures exceed labelled limits, the stock should be segregated under appropriate storage conditions.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The segregated stock is labeled \"DO NOT SELL—AWAITING REVIEW\".",
+                  "reason": "The context requires labeling segregated stock with \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Product details, batches, quantities, and exposure times are recorded.",
+                  "reason": "The context instructs to record products, batches, quantities, temperatures and known exposure times for affected stock.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The stock is not sold until the senior pharmacist reviews it using manufacturer advice.",
+                  "reason": "The context states that the senior pharmacist uses product-specific manufacturer advice to document release, return or disposal, and that re‑cooling alone does not authorise sale, implying the stock cannot be sold until the pharmacist reviews it.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "precision": [
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context directly mentions referring any out-of-range temperature reading to the senior pharmacist and recording readings daily with date, time, and initials, which matches the answer provided.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes procedures for power failure or malfunction, including notifying the senior pharmacist and taking corrective actions for temperature issues. This directly supports the answer's instruction to refer any out-of-range fridge reading to the senior pharmacist immediately.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context explicitly mentions handing over out-of-range fridge readings to the pharmacist, which directly supports the answer's instruction to refer any out-of-range reading to the senior pharmacist.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes procedures for handling temperature excursions, including involving the senior pharmacist and recording details, which directly supports the answer's recommendation to refer any out-of-range fridge reading to the senior pharmacist.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes procedures for handling temperature evidence and mentions involving a senior pharmacist for doubtful deliveries, which aligns with the answer's recommendation to refer out-of-range fridge readings to the senior pharmacist.",
+              "verdict": 1
+            }
+          }
+        ],
+        "recall": [
+          {
+            "step": "ContextRecallOutput",
+            "output": {
+              "classifications": [
+                {
+                  "statement": "Refer any out-of-range fridge reading to the senior pharmacist immediately.",
+                  "reason": "The context (SOP-04 §2) explicitly states: \"Refer any out-of-range reading to the senior pharmacist immediately.\" This matches the statement exactly.",
+                  "attributed": 1
+                },
+                {
+                  "statement": "Readings are recorded daily with date, time and initials.",
+                  "reason": "The context (SOP-04 §2) says: \"Opening staff record the current, minimum and maximum readings daily, with date, time and initials, then reset readings according to device instructions.\" This directly supports the statement.",
+                  "attributed": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 47.4
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.4,
+        "precision": 0.478,
+        "recall": 1.0
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The user cannot sell the strip.",
+                "The standard removal cutoff is three months before expiry.",
+                "The strip expires in two months.",
+                "The strip must be removed from the sale shelf.",
+                "The strip must be placed in the separate near-expiry return area pending the head/senior pharmacist's decision."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The user cannot sell the strip.",
+                  "reason": "The context does not state that strips cannot be sold; it only describes removal of expired items and handling of near‑expiry items.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The standard removal cutoff is three months before expiry.",
+                  "reason": "The SOP explicitly states that the standard removal cutoff is three months before expiry.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The strip expires in two months.",
+                  "reason": "The context provides no specific expiry timeframe for the strip; only general policies are given.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The strip must be removed from the sale shelf.",
+                  "reason": "Removal from the sale shelf is required only at the three‑month cutoff, which is not confirmed for this strip.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The strip must be placed in the separate near‑expiry return area pending the head/senior pharmacist's decision.",
+                  "reason": "The SOP states that at the cutoff staff place the product in the near‑expiry return area pending the head/senior pharmacist's decision.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "precision": [
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes the procedure for handling expired items and mentions a separate near‑expiry return area, but it does not provide the specific three‑month cutoff rule referenced in the answer. Therefore, the context does not sufficiently support the answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context describes return conditions and requirements for batch and expiry visibility, but it does not provide information about the policy of removing strips three months before expiry, which is the basis of the answer.",
+              "verdict": 0
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context explains that items with less than three months until expiry are not kept on the sale shelf and must be removed before the cutoff, which directly supports the answer that a strip with two months left cannot be sold.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context specifies that the standard removal cutoff is three months before expiry, indicating that products with less than three months remaining must be removed from sale. This directly supports the answer that a strip expiring in two months cannot be sold.",
+              "verdict": 1
+            }
+          },
+          {
+            "step": "ContextPrecisionOutput",
+            "output": {
+              "reason": "The context provides the shop's policy on short‑expiry stock, stating that items with less than six months to expiry should not be accepted without senior pharmacist approval. This information is relevant to the question about selling a strip with two months left, supporting the answer that it should not be sold and must be handled by senior staff, even though the exact cutoff mentioned in the answer (three months) differs from the six‑month rule in the context.",
+              "verdict": 1
+            }
+          }
+        ],
+        "recall": [
+          {
+            "step": "ContextRecallOutput",
+            "output": {
+              "classifications": [
+                {
+                  "statement": "No. The standard removal cutoff is three months before expiry, so a strip with two months left must be taken off sale and placed in the near-expiry return area for the head/senior pharmacist's decision.",
+                  "reason": "The context explicitly states that the standard removal cutoff is three months before expiry (SOP-05 §3), which directly supports the claim that a strip with only two months remaining must be removed from sale and placed in the near‑expiry return area pending senior pharmacist decision.",
+                  "attributed": 1
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "seconds": 58.6
+    }
+  ]
+}
