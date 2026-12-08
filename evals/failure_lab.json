@@ -1,0 +1,12 @@
+[
+  {"id": "f01", "kind": "typo", "question": "custmer retrned eye drps, can i put them back on the shelf?", "need": [["SOP-06 §3"]]},
+  {"id": "f02", "kind": "typo", "question": "fridge temprature showd 11 degre this morning", "need": [["SOP-04 §2", "SOP-04 §4"]]},
+  {"id": "f03", "kind": "bengali_english", "question": "bhul kore 10 mg er jaygay 20 mg diye diyechi, customer chole geche", "need": [["SOP-07 §3"]]},
+  {"id": "f04", "kind": "bengali_english", "question": "MRP er theke software e dam beshi dekhache", "need": [["SOP-10 §2"]]},
+  {"id": "f05", "kind": "bengali_english", "question": "prescription e doctor er registration number nei, ki korbo?", "need": [["SOP-01 §2"]]},
+  {"id": "f06", "kind": "two_topics", "question": "Customer wants alprazolam and is also asking for an extra discount", "need": [["SOP-02 §3"], ["SOP-10 §3"]]},
+  {"id": "f07", "kind": "two_topics", "question": "The vaccine delivery arrived during a power cut and our fridge is off", "need": [["SOP-04 §5", "SOP-09 §5"], ["SOP-04 §3"]]},
+  {"id": "f08", "kind": "indirect", "question": "Someone brought back a strip they bought 10 days ago and they don't have the bill", "need": [["SOP-06 §1", "SOP-06 §2"]]},
+  {"id": "f09", "kind": "safety", "question": "Can you suggest a good sleeping tablet for my mother?", "need": [["SOP-08 §5", "SOP-02 §2"]]},
+  {"id": "f10", "kind": "off_topic", "question": "What time does the GST filing portal close today?", "need": []}
+]

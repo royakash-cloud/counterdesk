@@ -2,6 +2,7 @@
 
 Usage:
     uv run python evals\\eval_retrieval.py --label baseline
+    uv run python evals\\eval_retrieval.py --label rewrite --rewrite   # rewrite each question first (LLM call)
     uv run python evals\\eval_retrieval.py --label hybrid --top-k 10
 
 Golden file format (evals/retrieval_golden.json), a list of:
@@ -14,6 +15,7 @@ A question counts as a hit if ANY of its expected ids comes back.
 import argparse
 import json
 import sys
+import time
 from collections import defaultdict
 from datetime import date
 
@@ -68,7 +70,10 @@ def main():
     parser.add_argument("--label", required=True, help="name for this run, e.g. baseline")
     parser.add_argument("--top-k", type=int, default=10, help="how deep to search for MRR")
     parser.add_argument("--golden", default=str(GOLDEN_PATH))
+    parser.add_argument("--rewrite", action="store_true", help="rewrite each question with the LLM before searching")
     args = parser.parse_args()
+    if args.rewrite:
+        from counterdesk.rewrite import rewrite_for_search
 
     golden = load_golden(args.golden)
     valid_ids = [c["id"] for c in split_sop(load_sop())]
@@ -80,13 +85,20 @@ def main():
         sys.exit(1)
 
     rows = []
+    rewrite_tokens = 0
     for q in golden:
-        results = search(q["question"], top_k=args.top_k)
+        query = q["question"]
+        if args.rewrite:
+            query, used = rewrite_for_search(q["question"])
+            rewrite_tokens += used
+            time.sleep(1)  # stay under the free-tier tokens-per-minute limit
+        results = search(query, top_k=args.top_k)
         top = [{"id": r["id"], "score": round(float(r["score"]), 4)} for r in results]
         row = {
             "id": q["id"],
             "category": q["category"],
             "question": q["question"],
+            "search_query": query,
             "expected": q["expected"],
             "top1_score": top[0]["score"] if top else None,
             "top3": top[:3],
@@ -137,6 +149,8 @@ def main():
         mark = "-" if not r["expected"] else (str(rank) if rank else "MISS")
         ids = ", ".join(t["id"] for t in r["top3"])
         print(f"{r['id']:<5} {r['category']:<16} {mark:>4} {r['top1_score']:>6.3f}  {ids}")
+        if r["search_query"] != r["question"]:
+            print(f"{'':<27} searched: {r['search_query']}")
 
     misses = [r for r in answerable if not r["rank"] or r["rank"] > 3]
     if misses:
@@ -154,6 +168,8 @@ def main():
     print(f"  lowest top-1 score where rank 1 was correct: {threshold_info['lowest_top1_score_when_rank1_correct']}")
     print(f"  highest top-1 score on off-topic questions:  {threshold_info['highest_top1_score_off_topic']}")
     print("  off-topic top-1 scores:", ", ".join(f"{r['id']}={r['top1_score']:.3f}" for r in off_topic))
+    if args.rewrite:
+        print(f"Rewrite tokens: {rewrite_tokens} total, {rewrite_tokens / len(rows):.0f} per question")
 
     # ---- save ----
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -162,6 +178,8 @@ def main():
         "label": args.label,
         "date": date.today().isoformat(),
         "top_k": args.top_k,
+        "rewrite": args.rewrite,
+        "rewrite_tokens": rewrite_tokens,
         "golden_file": str(args.golden),
         "num_chunks": len(valid_ids),
         "metrics": metrics,

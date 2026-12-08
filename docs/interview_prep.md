@@ -78,3 +78,14 @@ Extended at the end of each milestone.
 - Tracing must never break answers: wrong keys gave 401 export errors in the log, answer still returned, flush 0.21s
 - Cold start seen in traces: first SOP question about 12-15s (embedding model load); warm answers about 1-2.5s
 - Debugging order from a trace: right chunks retrieved? If not, retrieval failure; if yes, generation failure
+
+## Milestone 7 - Failure-diagnosis lab
+- Separate hard question set (not the golden set) so fixes are not tuned on the test itself
+- Auto verdict from trace data: retrieval failure (needed section not in top 3, or below threshold) vs generation failure (retrieved but not covered, wrong citation, model error)
+- Labels need checking by hand: f09 was first mislabelled; it was a below-threshold retrieval miss
+- Fix: rewrite every question into clear English before search; golden hit@3 0.818 -> 0.864, MRR 0.769 -> 0.811, Banglish 0.800 -> 1.000
+- Side effect caught: answering from the rewrite changed the question ("why is the price higher?"); fix = answer the question as typed, rewrite as context only
+- Fixes can move failures around: rewrite helped retrieval but pushed a second topic out of the top 3 (f06); measure both sets after every change
+- Looping output can pass strict JSON: cap max_tokens, keep ids out of answer text, clean the text in code
+- Confident wrong citation seen (q13 cited SOP-05 section 4 for a near-miss question): for faithfulness checks in Milestone 10
+- Threshold is not the only gate: an off-topic question scored 0.324 and was refused by the answer model

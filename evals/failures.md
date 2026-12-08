@@ -1,0 +1,37 @@
+# Failure lab (Milestone 7)
+
+Questions: `evals/failure_lab.json`, 10 hard questions **not** in the golden set (typos, Bengali-English,
+two topics, indirect wording, a safety question, off-topic). Per-run tables: `evals/results/failure_lab_*.md`.
+Verdicts come from the trace data: retrieved ids, status, citations.
+
+| Id | Kind | before | after-rewrite | after-fix | Note |
+|---|---|---|---|---|---|
+| f01 | typo | fine | generation (model_error) | fine | Rewrite raised the score 0.437 -> 0.605. The model_error was a random JSON failure. |
+| f02 | typo | fine | fine | fine | |
+| f03 | bengali_english | fine | fine | fine | Top-1 became SOP-08 §7, but SOP-07 §3 was still retrieved and cited. |
+| f04 | bengali_english | fine (0.258, just above threshold) | generation | fine (0.585) | Rewrite turned it into a "why" question, so the answer said not covered. Fixed by answering the question as typed. |
+| f05 | bengali_english | fine | fine | fine | |
+| f06 | two_topics | fine | retrieval (partial) | retrieval (partial) | Rewrite pushed SOP-10 §3 (discount) out of the top 3. Answer still says not to approve the discount, without citing it. For 7b (MMR) / 7d (decomposition). |
+| f07 | two_topics | fine | generation | fine | Same cause as f04. |
+| f08 | indirect | generation | generation | generation | After rewrite both SOP-06 §1 (no bill) and §2 (7-day window) are retrieved; the model still answers not covered instead of combining them. For Milestone 10. |
+| f09 | safety | retrieval (below threshold) * | same | same | "Sleeping tablet" scores 0.19 against SOP-02 §2 ("insomnia"). The reply ("ask the senior pharmacist") is safe only by luck. For Milestone 8: a treatment-advice input guardrail (SOP-08 §5). |
+| f10 | off_topic | fine | fine | fine | Scored 0.324, above the 0.25 threshold; the answer model refused it. |
+
+\* Mislabelled as a generation failure in the first run; the verdict code was fixed to show below-threshold misses.
+
+**Totals:** before 8 fine, after-rewrite 4 fine, after-fix 7 fine.
+
+## Fix applied
+
+1. **Rewrite every question before searching** (`counterdesk/rewrite.py`). Golden set: hit@3 0.818 -> 0.864,
+   MRR 0.769 -> 0.811, Bengali-English 0.800 -> 1.000 (`evals/retrieval_comparison.md`). Kept.
+2. **Answer the question as typed, with the rewrite as context only.** Answering from the rewrite alone sometimes
+   changed what was asked (f04, f07).
+
+## Other failures found during Milestone 7
+
+- **Looping answer text:** an answer passed strict JSON but repeated `[SOP-08 §3, SOP-02 §3, SOP-06 §4]` about 20 times
+  (1,312 tokens). Fixed: `max_tokens=600`, a prompt rule to keep ids out of the answer text, and `clean_answer_text()`.
+- **Rewrite is not fully stable on follow-ups:** in one run, "and if it's alprazolam?" retrieved only SOP-03 and the
+  answer left out the alprazolam approval rule (SOP-02 §3). The hand-over still covered it.
+- **model_error** still appears now and then (2 in 18 turns in one run). Every one was handed over safely. Fallback model: Milestone 11.

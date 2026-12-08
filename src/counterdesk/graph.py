@@ -7,13 +7,13 @@
                                                             '---> not_covered                 (best score below the relevance threshold)
 
 Memory: every turn adds the staff message and the reply to `messages`. A checkpointer saves the
-state per thread_id, so each staff session keeps its own history. rewrite_question (optional)
-turns a follow-up like "and if it's alprazolam?" into a standalone question before retrieval.
+state per thread_id, so each staff session keeps its own history. rewrite_question (optional, on by
+default) turns every message - follow-ups, Banglish, typos - into one clear English question before
+retrieval (Milestone 7: golden-set hit@3 0.818 -> 0.864).
 route_question sends stock questions to the MCP check_stock tool; everything else goes to retrieval.
 Tracing: ask() makes one Langfuse trace per turn (session = thread_id); every node and LLM call is a span.
 """
 import asyncio
-import re
 import uuid
 from functools import lru_cache
 from typing import Annotated, Literal, TypedDict
@@ -25,7 +25,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from pydantic import BaseModel, ConfigDict
 
-from counterdesk.answer import MODEL, call_structured, generate_answer, get_client
+from counterdesk.answer import call_structured, generate_answer
+from counterdesk.rewrite import rewrite_for_search
 from counterdesk.stock_server import mcp as stock_mcp
 from counterdesk.tracing import langfuse, observe, propagate_attributes
 from counterdesk.vectorstore import search
@@ -34,11 +35,7 @@ TOP_K = 3
 RELEVANCE_THRESHOLD = 0.25  # from the 3b baseline, see evals/retrieval_comparison.md
 NOT_COVERED_REPLY = "Not covered in the SOPs. Please ask the senior pharmacist."
 REWRITE_HISTORY = 6         # earlier messages the rewriter sees
-
-REWRITE_PROMPT = """You rewrite a pharmacy staff member's latest message into one standalone question \
-for searching the shop's SOPs.
-Use the earlier conversation only to fill in what the latest message refers to (the medicine, the situation).
-Do not answer it. Do not add facts. Return only the rewritten question, in English."""
+HANDOVER_MARKER = "\n\nHAND OVER"  # replies are cut here before going back into the rewriter
 
 ROUTER_PROMPT = """Classify a pharmacy staff question.
 route = "stock" only if it asks whether a specific medicine is in our stock, how many we have,
@@ -72,7 +69,7 @@ class State(TypedDict, total=False):
     handover_reason: str
     reply: str              # the text staff see
     path: list[str]         # nodes visited this turn
-
+    search_query: str       # standalone question used for retrieval (and as context for the answer)
 
 def new_turn(question: str) -> dict:
     """Input for one turn. Resets every per-turn field so nothing leaks from the previous turn."""
@@ -90,10 +87,6 @@ def visited(state: State, node: str) -> list[str]:
     return [*state.get("path", []), node]
 
 
-def strip_think(text: str) -> str:
-    return re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL).strip()
-
-
 # ---------- nodes ----------
 # Every node is traced. capture_input=False: the input is the whole state (large, repeated);
 # the node's output (its state update) is what each span records.
@@ -101,31 +94,18 @@ def strip_think(text: str) -> str:
 @observe(name="rewrite_question", as_type="chain", capture_input=False)
 def rewrite_question(state: State) -> dict:
     earlier = state["messages"][:-1][-REWRITE_HISTORY:]
-    if not earlier:  # first message in the thread: nothing to resolve
-        return {"search_query": state["question"], "path": visited(state, "rewrite_question")}
-
     lines = []
     for m in earlier:
         who = "STAFF" if m.type == "human" else "COUNTERDESK"
-        text = m.content.split("\n\nHAND OVER")[0]  # skip the hand-over block
-        lines.append(f"{who}: {text}")
-    user = "Conversation so far:\n" + "\n".join(lines) + f"\n\nLatest message: {state['question']}"
-
-    messages = [{"role": "system", "content": REWRITE_PROMPT}, {"role": "user", "content": user}]
-    with langfuse.start_as_current_observation(
-        as_type="generation", name="llm.rewrite", model=MODEL, input=messages,
-        model_parameters={"temperature": 0.0, "max_tokens": 100},
-    ) as gen:
-        response = get_client().chat.completions.create(
-            model=MODEL, messages=messages, temperature=0.0, max_tokens=100, reasoning_format="hidden",
-        )
-        u = response.usage
-        gen.update(output=response.choices[0].message.content,
-                   usage_details={"input": u.prompt_tokens, "output": u.completion_tokens})
-    query = strip_think(response.choices[0].message.content).strip('"') or state["question"]
+        lines.append(f"{who}: {m.content.split(HANDOVER_MARKER)[0]}")
+    try:
+        query, used = rewrite_for_search(state["question"], lines)
+    except Exception as e:  # rewrite failed: search with the question as typed
+        return {"search_query": state["question"], "error": f"rewrite: {str(e)[:300]}",
+                "path": visited(state, "rewrite_question")}
     return {
         "search_query": query,
-        "tokens": state.get("tokens", 0) + response.usage.total_tokens,
+        "tokens": state.get("tokens", 0) + used,
         "path": visited(state, "rewrite_question"),
     }
 
@@ -193,7 +173,8 @@ def check_relevance(state: State) -> dict:
 
 @observe(name="generate", as_type="chain", capture_input=False)
 def generate(state: State) -> dict:
-    result = generate_answer(state["search_query"], state["chunks"])
+        # Answer the question as typed; the rewrite is context only (it is what retrieval used).
+    result = generate_answer(state["question"], state["chunks"], standalone=state["search_query"])
     answer = result["answer"].model_dump() if result["answer"] else None
     return {
         "status": result["status"],
