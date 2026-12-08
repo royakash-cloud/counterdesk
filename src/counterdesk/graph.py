@@ -1,7 +1,7 @@
 """The answer flow as a LangGraph graph, with memory, a stock tool and tracing (Milestones 4, 4b, 5, 6).
 
 [rewrite_question] -> route_question -> check_stock (MCP tool)                       stock questions
-                                     '-> retrieve -> check_relevance -> generate -> deliver
+                                     '-> retrieve (hybrid) -> check_relevance -> generate -> deliver
                                                             |              |---> escalate     (SOP needs the pharmacist, or a check failed)
                                                             |              '---> not_covered  (model found no answer in the chunks)
                                                             '---> not_covered                 (best score below the relevance threshold)
@@ -11,6 +11,7 @@ state per thread_id, so each staff session keeps its own history. rewrite_questi
 default) turns every message - follow-ups, Banglish, typos - into one clear English question before
 retrieval (Milestone 7: golden-set hit@3 0.818 -> 0.864).
 route_question sends stock questions to the MCP check_stock tool; everything else goes to retrieval.
+Retrieval is hybrid: dense + BM25 fused by rank (Milestone 7b: golden hit@3 0.864 -> 1.000 with rewrite).
 Tracing: ask() makes one Langfuse trace per turn (session = thread_id); every node and LLM call is a span.
 """
 import asyncio
@@ -29,7 +30,7 @@ from counterdesk.answer import call_structured, generate_answer
 from counterdesk.rewrite import rewrite_for_search
 from counterdesk.stock_server import mcp as stock_mcp
 from counterdesk.tracing import langfuse, observe, propagate_attributes
-from counterdesk.vectorstore import search
+from counterdesk.hybrid import hybrid_search
 
 TOP_K = 3
 RELEVANCE_THRESHOLD = 0.25  # from the 3b baseline, see evals/retrieval_comparison.md
@@ -58,7 +59,7 @@ class State(TypedDict, total=False):
     medicine: str           # medicine named in a stock question
     stock: dict | None      # check_stock result
     chunks: list[dict]
-    best_score: float
+    best_score: float       # best cosine score over all chunks (the relevance gate checks this)
     relevant: bool
     status: str             # ok / not_covered / invalid_citation / model_error / stock
     answer: dict | None     # Answer as a plain dict: answer, citations, needs_pharmacist
@@ -161,8 +162,8 @@ def check_stock(state: State) -> dict:
 
 @observe(name="retrieve", as_type="retriever", capture_input=False)
 def retrieve(state: State) -> dict:
-    chunks = search(state["search_query"], TOP_K)
-    best = chunks[0]["score"] if chunks else 0.0
+    chunks = hybrid_search(state["search_query"], TOP_K)
+    best = chunks[0]["dense_top1"] if chunks else 0.0  # best cosine over all chunks: what 0.25 was set on
     return {"chunks": chunks, "best_score": best, "path": visited(state, "retrieve")}
 
 

@@ -89,3 +89,16 @@ Extended at the end of each milestone.
 - Looping output can pass strict JSON: cap max_tokens, keep ids out of answer text, clean the text in code
 - Confident wrong citation seen (q13 cited SOP-05 section 4 for a near-miss question): for faithfulness checks in Milestone 10
 - Threshold is not the only gate: an off-topic question scored 0.324 and was refused by the answer model
+
+## Milestone 7b - Hybrid search and reranking
+- BM25 vs embeddings: BM25 rewards rare exact words (section numbers, "DO NOT SELL"), embeddings handle typos and paraphrase
+- Reciprocal Rank Fusion: fuse by rank (1 / (60 + rank)) because BM25 and cosine scores are on different scales
+- Only fuse BM25 results that match at least one keyword (all-zero scores = noise)
+- Results: hybrid + rewrite hit@1 0.909, hit@3 1.000, MRR 0.947, 28 ms per query (baseline 0.682 / 0.818 / 0.769)
+- Cross-encoder reranker: reads question and chunk together; +1 question at rank 1 for +630 ms and a 90 MB model, hurt typos without rewrite; not kept
+- Bi-encoder vs cross-encoder: why rerank only a small candidate pool
+- MMR: relevance minus similarity to chunks already picked; no gain on 55 distinct sections
+- Metadata filter measured with a perfect (oracle) category first: upper bound +1 question, so a predicted filter was not built
+- Measure the best case before building a feature; keep the relevance gate on the same score the threshold was set with
+- Golden set at its hit@3 ceiling: judge later changes on hit@1 and MRR, and grow the set
+- Output check found live: Qwen switched into Chinese mid-answer; now a code check triggers a retry

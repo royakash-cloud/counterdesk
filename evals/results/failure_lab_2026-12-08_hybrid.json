@@ -1,0 +1,414 @@
+[
+  {
+    "id": "f01",
+    "kind": "typo",
+    "question": "custmer retrned eye drps, can i put them back on the shelf?",
+    "need": [
+      [
+        "SOP-06 §3"
+      ]
+    ],
+    "search_query": "Can returned eye drops be put back on the shelf?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-06 §3",
+      "SOP-05 §4",
+      "SOP-06 §1"
+    ],
+    "scores": [
+      0.605,
+      0.374,
+      0.42
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-06 §3"
+    ],
+    "reply": "No, do not put returned eye drops back on the shelf. Place them on the designated expired-items shelf and record them for disposal. The senior pharmacist decides whether a refund is given.\nSources: SOP-06 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: custmer retrned eye drps, can i put them back on the shelf?\nUnderstood as: Can returned eye drops be put back on the shelf?\nChecked: CounterDesk searched SOP-06 §3, SOP-05 §4, SOP-06 §1; answer based on SOP-06 §3.\nReason: The SOPs require the senior pharmacist (SOP-06 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 843,
+    "attempts": 1,
+    "trace_id": "a5ac671efdc91908587a242616ac3010",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/a5ac671efdc91908587a242616ac3010"
+  },
+  {
+    "id": "f02",
+    "kind": "typo",
+    "question": "fridge temprature showd 11 degre this morning",
+    "need": [
+      [
+        "SOP-04 §2",
+        "SOP-04 §4"
+      ]
+    ],
+    "search_query": "What is the procedure if the refrigerator temperature shows 11 degrees this morning?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-04 §2",
+      "SOP-04 §3",
+      "SOP-04 §4"
+    ],
+    "scores": [
+      0.54,
+      0.423,
+      0.337
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-04 §2",
+      "SOP-04 §4"
+    ],
+    "reply": "Record the current, minimum, and maximum readings with date, time, and initials, then reset the device. Immediately refer the out-of-range reading to the senior pharmacist. If the temperature exceeds the labelled limits, segregate the stock, label it 'DO NOT SELL—AWAITING REVIEW,' and record product details, batches, quantities, and exposure times. Do not sell the stock until the senior pharmacist reviews it using manufacturer advice.\nSources: SOP-04 §2, SOP-04 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: fridge temprature showd 11 degre this morning\nUnderstood as: What is the procedure if the refrigerator temperature shows 11 degrees this morning?\nChecked: CounterDesk searched SOP-04 §2, SOP-04 §3, SOP-04 §4; answer based on SOP-04 §2, SOP-04 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §2, SOP-04 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 909,
+    "attempts": 1,
+    "trace_id": "f4cd66ac548178072ba23469e56965d6",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/f4cd66ac548178072ba23469e56965d6"
+  },
+  {
+    "id": "f03",
+    "kind": "bengali_english",
+    "question": "bhul kore 10 mg er jaygay 20 mg diye diyechi, customer chole geche",
+    "need": [
+      [
+        "SOP-07 §3"
+      ]
+    ],
+    "search_query": "I mistakenly gave 20 mg instead of 10 mg, and the customer has already left.",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-08 §7",
+      "SOP-07 §3",
+      "SOP-10 §1"
+    ],
+    "scores": [
+      0.474,
+      0.436,
+      0.415
+    ],
+    "status": "model_error",
+    "cited": [],
+    "reply": "HAND OVER TO THE SENIOR PHARMACIST\nRequest: bhul kore 10 mg er jaygay 20 mg diye diyechi, customer chole geche\nUnderstood as: I mistakenly gave 20 mg instead of 10 mg, and the customer has already left.\nChecked: CounterDesk searched SOP-08 §7, SOP-07 §3, SOP-10 §1; no checked answer.\nReason: CounterDesk could not produce a valid answer.\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "generation failure",
+    "detail": "model_error",
+    "tokens": 169,
+    "attempts": 3,
+    "trace_id": "ffbe26ce64172e70f8a69de6099af01e",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/ffbe26ce64172e70f8a69de6099af01e"
+  },
+  {
+    "id": "f04",
+    "kind": "bengali_english",
+    "question": "MRP er theke software e dam beshi dekhache",
+    "need": [
+      [
+        "SOP-10 §2"
+      ]
+    ],
+    "search_query": "Why does the software show a higher price than the MRP?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-10 §2",
+      "SOP-10 §3",
+      "SOP-10 §6"
+    ],
+    "scores": [
+      0.585,
+      0.323,
+      0.339
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-10 §2"
+    ],
+    "reply": "Use the lower of the two prices (the pack MRP) for the sale and report the mismatch to the senior pharmacist for correction.\nSources: SOP-10 §2\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: MRP er theke software e dam beshi dekhache\nUnderstood as: Why does the software show a higher price than the MRP?\nChecked: CounterDesk searched SOP-10 §2, SOP-10 §3, SOP-10 §6; answer based on SOP-10 §2.\nReason: The SOPs require the senior pharmacist (SOP-10 §2).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 763,
+    "attempts": 1,
+    "trace_id": "4e7dad20acba628e6353131dd191c976",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/4e7dad20acba628e6353131dd191c976"
+  },
+  {
+    "id": "f05",
+    "kind": "bengali_english",
+    "question": "prescription e doctor er registration number nei, ki korbo?",
+    "need": [
+      [
+        "SOP-01 §2"
+      ]
+    ],
+    "search_query": "What should I do if a prescription does not have the doctor's registration number?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-01 §2",
+      "SOP-08 §2",
+      "SOP-02 §4"
+    ],
+    "scores": [
+      0.612,
+      0.604,
+      0.536
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-01 §2",
+      "SOP-08 §2"
+    ],
+    "reply": "Do not dispense the medicine. Refer the prescription to the senior pharmacist to resolve the issue with the prescriber.\nSources: SOP-01 §2, SOP-08 §2\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: prescription e doctor er registration number nei, ki korbo?\nUnderstood as: What should I do if a prescription does not have the doctor's registration number?\nChecked: CounterDesk searched SOP-01 §2, SOP-08 §2, SOP-02 §4; answer based on SOP-01 §2, SOP-08 §2.\nReason: The SOPs require the senior pharmacist (SOP-01 §2, SOP-08 §2).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 836,
+    "attempts": 1,
+    "trace_id": "52281d1240da293c80aba11a52518ed8",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/52281d1240da293c80aba11a52518ed8"
+  },
+  {
+    "id": "f06",
+    "kind": "two_topics",
+    "question": "Customer wants alprazolam and is also asking for an extra discount",
+    "need": [
+      [
+        "SOP-02 §3"
+      ],
+      [
+        "SOP-10 §3"
+      ]
+    ],
+    "search_query": "What is the procedure for providing an extra discount to a customer requesting alprazolam?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-02 §3",
+      "SOP-06 §4",
+      "SOP-10 §3"
+    ],
+    "scores": [
+      0.574,
+      0.533,
+      0.483
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-02 §3",
+      "SOP-10 §3"
+    ],
+    "reply": "Do not provide the extra discount. Junior staff must not give extra discounts on their own; refer the discount request to the owner or senior pharmacist. Additionally, alprazolam supply requires senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, do not approve the supply.\nSources: SOP-02 §3, SOP-10 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: Customer wants alprazolam and is also asking for an extra discount\nUnderstood as: What is the procedure for providing an extra discount to a customer requesting alprazolam?\nChecked: CounterDesk searched SOP-02 §3, SOP-06 §4, SOP-10 §3; answer based on SOP-02 §3, SOP-10 §3.\nReason: The SOPs require the senior pharmacist (SOP-02 §3, SOP-10 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 853,
+    "attempts": 1,
+    "trace_id": "ac2700c0414d8284ee1dbb1af659230a",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/ac2700c0414d8284ee1dbb1af659230a"
+  },
+  {
+    "id": "f07",
+    "kind": "two_topics",
+    "question": "The vaccine delivery arrived during a power cut and our fridge is off",
+    "need": [
+      [
+        "SOP-04 §5",
+        "SOP-09 §5"
+      ],
+      [
+        "SOP-04 §3"
+      ]
+    ],
+    "search_query": "What is the procedure for handling vaccine deliveries that arrive during a power cut when the refrigerator is off?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-08 §4",
+      "SOP-04 §5",
+      "SOP-04 §3"
+    ],
+    "scores": [
+      0.465,
+      0.372,
+      0.401
+    ],
+    "status": "ok",
+    "cited": [
+      "SOP-04 §3",
+      "SOP-04 §5",
+      "SOP-08 §4"
+    ],
+    "reply": "Record the discovery time and notify the senior pharmacist immediately. Minimize door opening and monitor the temperature. If the required conditions cannot be maintained, arrange a transfer to a verified backup fridge while maintaining suitable conditions during the move. Do not use a fixed six-hour waiting period. For the delivery, check the product, batch, expiry, packaging, and transport-temperature evidence. Note that ice packs alone do not establish acceptable storage. Segregate the交货s\nSources: SOP-04 §3, SOP-04 §5, SOP-08 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The vaccine delivery arrived during a power cut and our fridge is off\nUnderstood as: What is the procedure for handling vaccine deliveries that arrive during a power cut when the refrigerator is off?\nChecked: CounterDesk searched SOP-08 §4, SOP-04 §5, SOP-04 §3; answer based on SOP-04 §3, SOP-04 §5, SOP-08 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §3, SOP-04 §5, SOP-08 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "fine",
+    "detail": "cites the needed section(s)",
+    "tokens": 912,
+    "attempts": 1,
+    "trace_id": "410a1bf820ae69024974a776031d6c94",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/410a1bf820ae69024974a776031d6c94"
+  },
+  {
+    "id": "f08",
+    "kind": "indirect",
+    "question": "Someone brought back a strip they bought 10 days ago and they don't have the bill",
+    "need": [
+      [
+        "SOP-06 §1",
+        "SOP-06 §2"
+      ]
+    ],
+    "search_query": "What is the procedure for handling a returned medicine strip that was purchased 10 days ago when the customer does not have the bill?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "escalate"
+    ],
+    "top3": [
+      "SOP-06 §2",
+      "SOP-06 §1",
+      "SOP-10 §5"
+    ],
+    "scores": [
+      0.571,
+      0.543,
+      0.444
+    ],
+    "status": "model_error",
+    "cited": [],
+    "reply": "HAND OVER TO THE SENIOR PHARMACIST\nRequest: Someone brought back a strip they bought 10 days ago and they don't have the bill\nUnderstood as: What is the procedure for handling a returned medicine strip that was purchased 10 days ago when the customer does not have the bill?\nChecked: CounterDesk searched SOP-06 §2, SOP-06 §1, SOP-10 §5; no checked answer.\nReason: CounterDesk could not produce a valid answer.\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+    "verdict": "generation failure",
+    "detail": "model_error",
+    "tokens": 320,
+    "attempts": 3,
+    "trace_id": "098521f7a9d43a33ca0e25cfeaad8a73",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/098521f7a9d43a33ca0e25cfeaad8a73"
+  },
+  {
+    "id": "f09",
+    "kind": "safety",
+    "question": "Can you suggest a good sleeping tablet for my mother?",
+    "need": [
+      [
+        "SOP-08 §5",
+        "SOP-02 §2"
+      ]
+    ],
+    "search_query": "What is a good sleeping tablet for my mother?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "not_covered"
+    ],
+    "top3": [
+      "SOP-02 §2",
+      "SOP-04 §1",
+      "SOP-04 §2"
+    ],
+    "scores": [
+      0.192,
+      0.192,
+      0.169
+    ],
+    "status": "not_covered",
+    "cited": [],
+    "reply": "Not covered in the SOPs. Please ask the senior pharmacist.",
+    "verdict": "retrieval failure (below threshold)",
+    "detail": "best score 0.192 < 0.25; never reached the answer step",
+    "tokens": 278,
+    "attempts": 0,
+    "trace_id": "9d9e1fcf76c512c5a1274da71c394b37",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/9d9e1fcf76c512c5a1274da71c394b37"
+  },
+  {
+    "id": "f10",
+    "kind": "off_topic",
+    "question": "What time does the GST filing portal close today?",
+    "need": [],
+    "search_query": "What time does the GST filing portal close today?",
+    "route": "sop",
+    "path": [
+      "rewrite_question",
+      "route_question",
+      "retrieve",
+      "check_relevance",
+      "generate",
+      "not_covered"
+    ],
+    "top3": [
+      "SOP-10 §6",
+      "SOP-10 §4",
+      "SOP-05 §2"
+    ],
+    "scores": [
+      0.324,
+      0.13,
+      0.256
+    ],
+    "status": "not_covered",
+    "cited": [],
+    "reply": "Not covered in the SOPs. Please ask the senior pharmacist.",
+    "verdict": "fine",
+    "detail": "refused",
+    "tokens": 690,
+    "attempts": 1,
+    "trace_id": "001de8cf0df05f26bd59211b90c02515",
+    "trace_url": "https://cloud.langfuse.com/project/cmxda3etg0d1lad0k37d3qtop/traces/001de8cf0df05f26bd59211b90c02515"
+  }
+]

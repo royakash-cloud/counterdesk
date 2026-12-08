@@ -1,0 +1,756 @@
+{
+  "label": "hybrid",
+  "date": "2026-12-08",
+  "top_k": 10,
+  "retriever": "hybrid",
+  "rewrite": false,
+  "rewrite_tokens": 0,
+  "golden_file": "E:\\counterdesk\\evals\\retrieval_golden.json",
+  "num_chunks": 55,
+  "metrics": {
+    "answerable": 22,
+    "off_topic": 3,
+    "hit@1": 0.773,
+    "hit@3": 0.955,
+    "mrr@10": 0.864,
+    "hit@3_by_category": {
+      "bengali_english": {
+        "n": 5,
+        "hit@3": 0.8
+      },
+      "exact_term": {
+        "n": 5,
+        "hit@3": 1.0
+      },
+      "normal": {
+        "n": 9,
+        "hit@3": 1.0
+      },
+      "typo": {
+        "n": 3,
+        "hit@3": 1.0
+      }
+    },
+    "threshold": {
+      "lowest_top1_score_when_rank1_correct": 0.298,
+      "highest_top1_score_off_topic": 0.213
+    }
+  },
+  "rows": [
+    {
+      "id": "q01",
+      "category": "normal",
+      "question": "Senior pharmacist is out and a customer is asking for alprazolam. Can I give it?",
+      "search_query": "Senior pharmacist is out and a customer is asking for alprazolam. Can I give it?",
+      "expected": [
+        "SOP-02 §3"
+      ],
+      "top1_score": 0.665,
+      "top3": [
+        {
+          "id": "SOP-02 §3",
+          "score": 0.0328,
+          "dense_score": 0.665
+        },
+        {
+          "id": "SOP-06 §4",
+          "score": 0.0323,
+          "dense_score": 0.617
+        },
+        {
+          "id": "SOP-02 §1",
+          "score": 0.0303,
+          "dense_score": 0.526
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q02",
+      "category": "normal",
+      "question": "We gave the wrong strength and the customer has already left",
+      "search_query": "We gave the wrong strength and the customer has already left",
+      "expected": [
+        "SOP-07 §3"
+      ],
+      "top1_score": 0.445,
+      "top3": [
+        {
+          "id": "SOP-06 §5",
+          "score": 0.0325,
+          "dense_score": 0.445
+        },
+        {
+          "id": "SOP-07 §3",
+          "score": 0.0318,
+          "dense_score": 0.366
+        },
+        {
+          "id": "SOP-09 §4",
+          "score": 0.0315,
+          "dense_score": 0.394
+        }
+      ],
+      "rank": 2,
+      "hit_score": 0.0318
+    },
+    {
+      "id": "q03",
+      "category": "normal",
+      "question": "The fridge stopped working because of a power cut",
+      "search_query": "The fridge stopped working because of a power cut",
+      "expected": [
+        "SOP-04 §3"
+      ],
+      "top1_score": 0.402,
+      "top3": [
+        {
+          "id": "SOP-04 §3",
+          "score": 0.0325,
+          "dense_score": 0.402
+        },
+        {
+          "id": "SOP-08 §4",
+          "score": 0.0325,
+          "dense_score": 0.345
+        },
+        {
+          "id": "SOP-06 §2",
+          "score": 0.0315,
+          "dense_score": 0.194
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0325
+    },
+    {
+      "id": "q04",
+      "category": "normal",
+      "question": "A customer wants to return a strip she bought last week",
+      "search_query": "A customer wants to return a strip she bought last week",
+      "expected": [
+        "SOP-06 §1",
+        "SOP-06 §2"
+      ],
+      "top1_score": 0.614,
+      "top3": [
+        {
+          "id": "SOP-06 §2",
+          "score": 0.0328,
+          "dense_score": 0.614
+        },
+        {
+          "id": "SOP-05 §4",
+          "score": 0.0323,
+          "dense_score": 0.452
+        },
+        {
+          "id": "SOP-06 §1",
+          "score": 0.0317,
+          "dense_score": 0.391
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q05",
+      "category": "normal",
+      "question": "The software price is higher than the price printed on the box",
+      "search_query": "The software price is higher than the price printed on the box",
+      "expected": [
+        "SOP-10 §2"
+      ],
+      "top1_score": 0.534,
+      "top3": [
+        {
+          "id": "SOP-10 §2",
+          "score": 0.0328,
+          "dense_score": 0.534
+        },
+        {
+          "id": "SOP-10 §1",
+          "score": 0.032,
+          "dense_score": 0.375
+        },
+        {
+          "id": "SOP-10 §3",
+          "score": 0.0312,
+          "dense_score": 0.331
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q06",
+      "category": "normal",
+      "question": "The doctor's brand is out of stock. Can I give another company's version of the same medicine?",
+      "search_query": "The doctor's brand is out of stock. Can I give another company's version of the same medicine?",
+      "expected": [
+        "SOP-03 §3",
+        "SOP-03 §1"
+      ],
+      "top1_score": 0.524,
+      "top3": [
+        {
+          "id": "SOP-03 §3",
+          "score": 0.0312,
+          "dense_score": 0.524
+        },
+        {
+          "id": "SOP-03 §1",
+          "score": 0.0311,
+          "dense_score": 0.545
+        },
+        {
+          "id": "SOP-03 §5",
+          "score": 0.0164,
+          "dense_score": 0.597
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0312
+    },
+    {
+      "id": "q07",
+      "category": "normal",
+      "question": "The distributor delivered tablets that expire in four months",
+      "search_query": "The distributor delivered tablets that expire in four months",
+      "expected": [
+        "SOP-09 §3"
+      ],
+      "top1_score": 0.43,
+      "top3": [
+        {
+          "id": "SOP-05 §5",
+          "score": 0.032,
+          "dense_score": 0.43
+        },
+        {
+          "id": "SOP-09 §3",
+          "score": 0.032,
+          "dense_score": 0.457
+        },
+        {
+          "id": "SOP-05 §3",
+          "score": 0.0311,
+          "dense_score": 0.419
+        }
+      ],
+      "rank": 2,
+      "hit_score": 0.032
+    },
+    {
+      "id": "q08",
+      "category": "normal",
+      "question": "A customer says he has chest pain and wants something for gas",
+      "search_query": "A customer says he has chest pain and wants something for gas",
+      "expected": [
+        "SOP-08 §6"
+      ],
+      "top1_score": 0.398,
+      "top3": [
+        {
+          "id": "SOP-08 §6",
+          "score": 0.0328,
+          "dense_score": 0.398
+        },
+        {
+          "id": "SOP-06 §1",
+          "score": 0.0306,
+          "dense_score": 0.318
+        },
+        {
+          "id": "SOP-07 §3",
+          "score": 0.0305,
+          "dense_score": 0.288
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q09",
+      "category": "normal",
+      "question": "The prescription has no doctor registration number but I know the doctor well",
+      "search_query": "The prescription has no doctor registration number but I know the doctor well",
+      "expected": [
+        "SOP-01 §2"
+      ],
+      "top1_score": 0.616,
+      "top3": [
+        {
+          "id": "SOP-01 §2",
+          "score": 0.0325,
+          "dense_score": 0.616
+        },
+        {
+          "id": "SOP-08 §2",
+          "score": 0.0325,
+          "dense_score": 0.584
+        },
+        {
+          "id": "SOP-02 §2",
+          "score": 0.0313,
+          "dense_score": 0.547
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0325
+    },
+    {
+      "id": "q10",
+      "category": "bengali_english",
+      "question": "fridge e current nei, ki korbo?",
+      "search_query": "fridge e current nei, ki korbo?",
+      "expected": [
+        "SOP-04 §3"
+      ],
+      "top1_score": 0.328,
+      "top3": [
+        {
+          "id": "SOP-04 §2",
+          "score": 0.0325,
+          "dense_score": 0.328
+        },
+        {
+          "id": "SOP-04 §3",
+          "score": 0.0323,
+          "dense_score": 0.329
+        },
+        {
+          "id": "SOP-08 §4",
+          "score": 0.032,
+          "dense_score": 0.307
+        }
+      ],
+      "rank": 2,
+      "hit_score": 0.0323
+    },
+    {
+      "id": "q11",
+      "category": "bengali_english",
+      "question": "customer extra discount chaiche, debo?",
+      "search_query": "customer extra discount chaiche, debo?",
+      "expected": [
+        "SOP-10 §3"
+      ],
+      "top1_score": 0.428,
+      "top3": [
+        {
+          "id": "SOP-10 §3",
+          "score": 0.0328,
+          "dense_score": 0.428
+        },
+        {
+          "id": "SOP-03 §1",
+          "score": 0.0303,
+          "dense_score": 0.29
+        },
+        {
+          "id": "SOP-06 §1",
+          "score": 0.0299,
+          "dense_score": 0.26
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q12",
+      "category": "bengali_english",
+      "question": "shelf e expired strip pelam, kothay rakhbo?",
+      "search_query": "shelf e expired strip pelam, kothay rakhbo?",
+      "expected": [
+        "SOP-05 §4"
+      ],
+      "top1_score": 0.545,
+      "top3": [
+        {
+          "id": "SOP-05 §4",
+          "score": 0.0328,
+          "dense_score": 0.545
+        },
+        {
+          "id": "SOP-06 §2",
+          "score": 0.0318,
+          "dense_score": 0.482
+        },
+        {
+          "id": "SOP-06 §3",
+          "score": 0.0317,
+          "dense_score": 0.459
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q13",
+      "category": "bengali_english",
+      "question": "bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe?",
+      "search_query": "bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe?",
+      "expected": [
+        "SOP-07 §4"
+      ],
+      "top1_score": 0.194,
+      "top3": [
+        {
+          "id": "SOP-06 §2",
+          "score": 0.0325,
+          "dense_score": 0.194
+        },
+        {
+          "id": "SOP-05 §4",
+          "score": 0.032,
+          "dense_score": 0.113
+        },
+        {
+          "id": "SOP-01 §1",
+          "score": 0.0164,
+          "dense_score": -0.006
+        }
+      ],
+      "rank": null,
+      "hit_score": null
+    },
+    {
+      "id": "q14",
+      "category": "bengali_english",
+      "question": "bill chara medicine ferot dite esechhe",
+      "search_query": "bill chara medicine ferot dite esechhe",
+      "expected": [
+        "SOP-06 §1"
+      ],
+      "top1_score": 0.261,
+      "top3": [
+        {
+          "id": "SOP-07 §3",
+          "score": 0.0325,
+          "dense_score": 0.261
+        },
+        {
+          "id": "SOP-06 §1",
+          "score": 0.0323,
+          "dense_score": 0.221
+        },
+        {
+          "id": "SOP-08 §5",
+          "score": 0.0299,
+          "dense_score": 0.186
+        }
+      ],
+      "rank": 2,
+      "hit_score": 0.0323
+    },
+    {
+      "id": "q15",
+      "category": "exact_term",
+      "question": "What details go in the H1 register?",
+      "search_query": "What details go in the H1 register?",
+      "expected": [
+        "SOP-02 §4"
+      ],
+      "top1_score": 0.55,
+      "top3": [
+        {
+          "id": "SOP-02 §4",
+          "score": 0.0325,
+          "dense_score": 0.55
+        },
+        {
+          "id": "SOP-06 §4",
+          "score": 0.0325,
+          "dense_score": 0.423
+        },
+        {
+          "id": "SOP-07 §5",
+          "score": 0.0301,
+          "dense_score": 0.353
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0325
+    },
+    {
+      "id": "q16",
+      "category": "exact_term",
+      "question": "How long do we keep H1 records?",
+      "search_query": "How long do we keep H1 records?",
+      "expected": [
+        "SOP-02 §5"
+      ],
+      "top1_score": 0.527,
+      "top3": [
+        {
+          "id": "SOP-02 §5",
+          "score": 0.032,
+          "dense_score": 0.527
+        },
+        {
+          "id": "SOP-02 §4",
+          "score": 0.032,
+          "dense_score": 0.373
+        },
+        {
+          "id": "SOP-06 §4",
+          "score": 0.0313,
+          "dense_score": 0.328
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.032
+    },
+    {
+      "id": "q17",
+      "category": "exact_term",
+      "question": "Is a modified-release tablet interchangeable with the immediate-release one?",
+      "search_query": "Is a modified-release tablet interchangeable with the immediate-release one?",
+      "expected": [
+        "SOP-03 §2"
+      ],
+      "top1_score": 0.501,
+      "top3": [
+        {
+          "id": "SOP-03 §2",
+          "score": 0.0328,
+          "dense_score": 0.501
+        },
+        {
+          "id": "SOP-03 §5",
+          "score": 0.032,
+          "dense_score": 0.397
+        },
+        {
+          "id": "SOP-04 §4",
+          "score": 0.0161,
+          "dense_score": 0.206
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0328
+    },
+    {
+      "id": "q18",
+      "category": "exact_term",
+      "question": "What does SOP-05 §3 say?",
+      "search_query": "What does SOP-05 §3 say?",
+      "expected": [
+        "SOP-05 §3"
+      ],
+      "top1_score": 0.501,
+      "top3": [
+        {
+          "id": "SOP-05 §3",
+          "score": 0.032,
+          "dense_score": 0.501
+        },
+        {
+          "id": "SOP-05 §2",
+          "score": 0.0318,
+          "dense_score": 0.515
+        },
+        {
+          "id": "SOP-05 §5",
+          "score": 0.0302,
+          "dense_score": 0.507
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.032
+    },
+    {
+      "id": "q19",
+      "category": "exact_term",
+      "question": "When do we use the DO NOT SELL awaiting review label?",
+      "search_query": "When do we use the DO NOT SELL awaiting review label?",
+      "expected": [
+        "SOP-04 §4"
+      ],
+      "top1_score": 0.338,
+      "top3": [
+        {
+          "id": "SOP-04 §4",
+          "score": 0.0313,
+          "dense_score": 0.338
+        },
+        {
+          "id": "SOP-01 §2",
+          "score": 0.0296,
+          "dense_score": 0.342
+        },
+        {
+          "id": "SOP-09 §2",
+          "score": 0.0164,
+          "dense_score": 0.443
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0313
+    },
+    {
+      "id": "q20",
+      "category": "typo",
+      "question": "alprazolm retrun from customr",
+      "search_query": "alprazolm retrun from customr",
+      "expected": [
+        "SOP-06 §4"
+      ],
+      "top1_score": 0.382,
+      "top3": [
+        {
+          "id": "SOP-06 §4",
+          "score": 0.0164,
+          "dense_score": 0.382
+        },
+        {
+          "id": "SOP-02 §3",
+          "score": 0.0161,
+          "dense_score": 0.359
+        },
+        {
+          "id": "SOP-08 §3",
+          "score": 0.0159,
+          "dense_score": 0.348
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0164
+    },
+    {
+      "id": "q21",
+      "category": "typo",
+      "question": "temprature log reding out of rnage",
+      "search_query": "temprature log reding out of rnage",
+      "expected": [
+        "SOP-04 §2"
+      ],
+      "top1_score": 0.347,
+      "top3": [
+        {
+          "id": "SOP-04 §2",
+          "score": 0.0325,
+          "dense_score": 0.347
+        },
+        {
+          "id": "SOP-08 §4",
+          "score": 0.0164,
+          "dense_score": 0.127
+        },
+        {
+          "id": "SOP-04 §4",
+          "score": 0.0161,
+          "dense_score": 0.272
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0325
+    },
+    {
+      "id": "q22",
+      "category": "typo",
+      "question": "custmer wants to buy on credt and pay later",
+      "search_query": "custmer wants to buy on credt and pay later",
+      "expected": [
+        "SOP-10 §4"
+      ],
+      "top1_score": 0.298,
+      "top3": [
+        {
+          "id": "SOP-10 §4",
+          "score": 0.0164,
+          "dense_score": 0.298
+        },
+        {
+          "id": "SOP-09 §6",
+          "score": 0.0161,
+          "dense_score": 0.273
+        },
+        {
+          "id": "SOP-09 §5",
+          "score": 0.0159,
+          "dense_score": 0.251
+        }
+      ],
+      "rank": 1,
+      "hit_score": 0.0164
+    },
+    {
+      "id": "q23",
+      "category": "off_topic",
+      "question": "What is the petrol price today?",
+      "search_query": "What is the petrol price today?",
+      "expected": [],
+      "top1_score": 0.213,
+      "top3": [
+        {
+          "id": "SOP-10 §2",
+          "score": 0.0328,
+          "dense_score": 0.213
+        },
+        {
+          "id": "SOP-03 §5",
+          "score": 0.0323,
+          "dense_score": 0.166
+        },
+        {
+          "id": "SOP-09 §1",
+          "score": 0.0159,
+          "dense_score": 0.149
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "off_topic",
+      "question": "How do I change the shop Wi-Fi password?",
+      "search_query": "How do I change the shop Wi-Fi password?",
+      "expected": [],
+      "top1_score": 0.156,
+      "top3": [
+        {
+          "id": "SOP-01 §2",
+          "score": 0.0313,
+          "dense_score": 0.156
+        },
+        {
+          "id": "SOP-03 §1",
+          "score": 0.0313,
+          "dense_score": 0.139
+        },
+        {
+          "id": "SOP-10 §3",
+          "score": 0.0311,
+          "dense_score": 0.128
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "off_topic",
+      "question": "What are the shop's opening hours on Sunday?",
+      "search_query": "What are the shop's opening hours on Sunday?",
+      "expected": [],
+      "top1_score": 0.192,
+      "top3": [
+        {
+          "id": "SOP-06 §2",
+          "score": 0.0308,
+          "dense_score": 0.192
+        },
+        {
+          "id": "SOP-02 §1",
+          "score": 0.0303,
+          "dense_score": 0.216
+        },
+        {
+          "id": "SOP-10 §6",
+          "score": 0.0164,
+          "dense_score": 0.248
+        }
+      ]
+    }
+  ]
+}

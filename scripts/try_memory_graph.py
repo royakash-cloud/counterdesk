@@ -23,7 +23,7 @@ def run(rewrite: bool):
         s = ask(question, thread_id=f"{thread}-rewrite-{'on' if rewrite else 'off'}", rewrite=rewrite)
         config = {"configurable": {"thread_id": f"{thread}-rewrite-{'on' if rewrite else 'off'}"}}
         n_msgs = len(graph.get_state(config).values["messages"])
-        top = ", ".join(f"{c['id']} {c['score']:.3f}" for c in s["chunks"])
+        top = ", ".join(f"{c['id']} {c.get('dense_score', c['score']):.3f}" for c in s["chunks"])
         print(f"\n[{thread}] STAFF: {question}")
         print(f"  searched with: {s['search_query']}")
         print(f"  top-3:  {top}")

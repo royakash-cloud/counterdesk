@@ -18,7 +18,7 @@ def main():
     print(f"Relevance threshold: {RELEVANCE_THRESHOLD}\n")
     for q in QUESTIONS:
         s = ask(q)
-        top = ", ".join(f"{c['id']} {c['score']:.3f}" for c in s["chunks"])
+        top = ", ".join(f"{c['id']} {c.get('dense_score', c['score']):.3f}" for c in s["chunks"])
         print("=" * 90)
         print(f"Q: {q}")
         print(f"path:   {' -> '.join(s['path'])}")

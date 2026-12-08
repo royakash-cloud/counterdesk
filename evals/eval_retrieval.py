@@ -3,17 +3,24 @@
 Usage:
     uv run python evals\\eval_retrieval.py --label baseline
     uv run python evals\\eval_retrieval.py --label rewrite --rewrite   # rewrite each question first (LLM call)
-    uv run python evals\\eval_retrieval.py --label hybrid --top-k 10
+    uv run python evals\\eval_retrieval.py --label bm25 --retriever bm25
+    uv run python evals\\eval_retrieval.py --label hybrid --retriever hybrid [--rewrite]
+    uv run python evals\\eval_retrieval.py --label rerank --retriever rerank [--rewrite]
+    uv run python evals\\eval_retrieval.py --label mmr --retriever mmr [--rewrite]
+    uv run python evals\\eval_retrieval.py --label oracle-filter --retriever hybrid --oracle-filter [--rewrite]
 
 Golden file format (evals/retrieval_golden.json), a list of:
     {"id": "q01", "question": "...", "category": "normal", "expected": ["SOP-02 §3"]}
 Categories: normal, bengali_english, exact_term, typo, off_topic.
 Off-topic questions have "expected": [].
 A question counts as a hit if ANY of its expected ids comes back.
+Threshold evidence always uses the dense (cosine) score of the top result, because that is what the
+relevance gate in the graph checks, whichever retriever ranked the results.
 """
 
 import argparse
 import json
+import statistics
 import sys
 import time
 from collections import defaultdict
@@ -71,7 +78,22 @@ def main():
     parser.add_argument("--top-k", type=int, default=10, help="how deep to search for MRR")
     parser.add_argument("--golden", default=str(GOLDEN_PATH))
     parser.add_argument("--rewrite", action="store_true", help="rewrite each question with the LLM before searching")
+    parser.add_argument("--retriever", choices=["dense", "bm25", "hybrid", "rerank", "mmr"], default="dense")
+    parser.add_argument("--oracle-filter", action="store_true",
+                        help="hybrid only: filter by the CORRECT category (from the expected SOP) - best case")
     args = parser.parse_args()
+    if args.oracle_filter and args.retriever != "hybrid":
+        sys.exit("--oracle-filter needs --retriever hybrid")
+    if args.retriever == "bm25":
+        from counterdesk.hybrid import bm25_search as retrieve
+    elif args.retriever == "hybrid":
+        from counterdesk.hybrid import hybrid_search as retrieve
+    elif args.retriever == "rerank":
+        from counterdesk.rerank import rerank_search as retrieve
+    elif args.retriever == "mmr":
+        from counterdesk.hybrid import mmr_search as retrieve
+    else:
+        retrieve = search
     if args.rewrite:
         from counterdesk.rewrite import rewrite_for_search
 
@@ -84,23 +106,32 @@ def main():
             print("  -", p)
         sys.exit(1)
 
+    retrieve("warm-up question", top_k=3)  # load models first, so timings are per-query only
     rows = []
     rewrite_tokens = 0
+    timings_ms = []
     for q in golden:
         query = q["question"]
         if args.rewrite:
             query, used = rewrite_for_search(q["question"])
             rewrite_tokens += used
             time.sleep(1)  # stay under the free-tier tokens-per-minute limit
-        results = search(query, top_k=args.top_k)
-        top = [{"id": r["id"], "score": round(float(r["score"]), 4)} for r in results]
+        kwargs = {}
+        if args.oracle_filter and q["expected"]:
+            from counterdesk.hybrid import SOP_CATEGORY
+            kwargs["categories"] = {SOP_CATEGORY.get(e.split()[0], "all") for e in q["expected"]}
+        start = time.perf_counter()
+        results = retrieve(query, top_k=args.top_k, **kwargs)
+        timings_ms.append((time.perf_counter() - start) * 1000)
+        top = [{"id": r["id"], "score": round(float(r["score"]), 4),
+                "dense_score": round(float(r.get("dense_score", r["score"])), 4)} for r in results]
         row = {
             "id": q["id"],
             "category": q["category"],
             "question": q["question"],
             "search_query": query,
             "expected": q["expected"],
-            "top1_score": top[0]["score"] if top else None,
+            "top1_score": top[0]["dense_score"] if top else None,  # cosine: what the relevance gate checks
             "top3": top[:3],
         }
         if q["expected"]:
@@ -139,10 +170,14 @@ def main():
         f"mrr@{args.top_k}": round(mrr, 3),
         "hit@3_by_category": cat_hit3,
         "threshold": threshold_info,
+        "retrieval_ms_median": round(statistics.median(timings_ms), 1),
+        "retrieval_ms_max": round(max(timings_ms), 1),
     }
 
     # ---- print ----
-    print(f"\nRun: {args.label}   questions: {len(rows)} ({n} answerable, {len(off_topic)} off-topic)\n")
+    print(f"\nRun: {args.label}   retriever: {args.retriever}{' + oracle filter' if args.oracle_filter else ''}   "
+          f"rewrite: {args.rewrite}   "
+          f"questions: {len(rows)} ({n} answerable, {len(off_topic)} off-topic)\n")
     print(f"{'id':<5} {'category':<16} {'rank':>4} {'top1':>6}  top-3 ids")
     for r in rows:
         rank = r.get("rank")
@@ -168,6 +203,8 @@ def main():
     print(f"  lowest top-1 score where rank 1 was correct: {threshold_info['lowest_top1_score_when_rank1_correct']}")
     print(f"  highest top-1 score on off-topic questions:  {threshold_info['highest_top1_score_off_topic']}")
     print("  off-topic top-1 scores:", ", ".join(f"{r['id']}={r['top1_score']:.3f}" for r in off_topic))
+    print(f"Retrieval time per query: median {metrics['retrieval_ms_median']} ms, "
+          f"max {metrics['retrieval_ms_max']} ms (models already loaded; rewrite not included)")
     if args.rewrite:
         print(f"Rewrite tokens: {rewrite_tokens} total, {rewrite_tokens / len(rows):.0f} per question")
 
@@ -178,6 +215,8 @@ def main():
         "label": args.label,
         "date": date.today().isoformat(),
         "top_k": args.top_k,
+        "retriever": args.retriever,
+        "oracle_filter": args.oracle_filter,
         "rewrite": args.rewrite,
         "rewrite_tokens": rewrite_tokens,
         "golden_file": str(args.golden),

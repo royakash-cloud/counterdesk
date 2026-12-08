@@ -1,39 +1,54 @@
 # Retrieval comparison
 
 Golden set: `evals/retrieval_golden.json`, 25 questions (22 answerable, 3 off-topic).
-Run: `uv run python evals\eval_retrieval.py --label <label>` (search depth 10).
-Every retrieval change is compared with the baseline row. Keep only what beats it.
+Run: `uv run python evals\eval_retrieval.py --label <label> [--retriever dense|bm25|hybrid|rerank|mmr] [--rewrite] [--oracle-filter]`
+(search depth 10). Every retrieval change is compared with the baseline row. Keep only what beats it.
+Time = median retrieval time per query with models loaded (rewrite call not included).
 
-| Date | Label | Setup | hit@1 | hit@3 | MRR@10 | normal | bengali_english | exact_term | typo | Decision |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-07 | baseline | Dense only: all-MiniLM-L6-v2, Chroma cosine, 55 § chunks | 0.682 | 0.818 | 0.769 | 0.889 | 0.800 | 0.600 | 1.000 | Baseline |
-| 2026-12-07 | rewrite | Baseline + LLM rewrite of every question into clear English before search (`--rewrite`) | 0.727 | 0.864 | 0.811 | 0.889 | 1.000 | 0.600 | 1.000 | **Kept** (Milestone 7) |
+| Date | Label | Setup | hit@1 | hit@3 | MRR@10 | Time | Decision |
+|---|---|---|---|---|---|---|---|
+| 2026-12-07 | baseline | Dense only: all-MiniLM-L6-v2, Chroma cosine, 55 § chunks | 0.682 | 0.818 | 0.769 | 29 ms | Baseline |
+| 2026-12-07 | rewrite | Dense + LLM rewrite of every question | 0.727 | 0.864 | 0.811 | 29 ms | Kept (Milestone 7) |
+| 2026-12-08 | bm25 | BM25 only (rank-bm25, stopwords, "§3" -> "sec3") | 0.500 | 0.773 | 0.644 | - | Not alone: fails typos |
+| 2026-12-08 | hybrid | Dense top-10 + BM25 top-10, Reciprocal Rank Fusion (k=60) | 0.773 | 0.955 | 0.864 | 28 ms | Beats baseline |
+| 2026-12-08 | hybrid-rewrite | Hybrid + rewrite | **0.909** | **1.000** | **0.947** | 28 ms | **Kept: in the graph (Milestone 7b)** |
+| 2026-12-08 | rerank | Hybrid top-20 -> cross-encoder/ms-marco-MiniLM-L-6-v2 -> top 3 | 0.636 | 0.909 | 0.782 | 524 ms | Worse without rewrite (typos, section numbers) |
+| 2026-12-08 | rerank-rewrite | Rerank + rewrite | 0.955 | 1.000 | 0.977 | 660 ms | Not kept: +1 question at rank 1 for +630 ms and a 90 MB model |
+| 2026-12-08 | mmr | MMR (lambda 0.7) over hybrid top-10 | 0.773 | 0.955 | 0.848 | 33 ms | No gain |
+| 2026-12-08 | mmr-rewrite | MMR + rewrite | 0.909 | 1.000 | 0.947 | 48 ms | Not kept: identical to hybrid-rewrite |
+| 2026-12-08 | oracle-filter | Hybrid + PERFECT category filter (best case) | 0.864 | 0.955 | 0.909 | 42 ms | Upper bound only |
+| 2026-12-08 | oracle-filter-rewrite | Perfect category filter + rewrite | 0.955 | 1.000 | 0.970 | 55 ms | Not built: +1 question at rank 1 even when perfect |
 
-## Baseline misses (not in top 3)
+## Baseline misses (not in top 3) and what fixed them
 
-| Q | Question | Expected | Rank | Planned fix |
+| Q | Question | Expected | Baseline rank | Fixed by |
 |---|---|---|---|---|
-| q02 | We gave the wrong strength and the customer has already left | SOP-07 §3 | 5 | 7b hybrid / rerank |
-| q13 | bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe? | SOP-07 §4 | >10 | 7c multilingual model, 7d query rewrite |
-| q18 | What does SOP-05 §3 say? | SOP-05 §3 | 4 | 7b BM25, metadata filter |
-| q19 | When do we use the DO NOT SELL awaiting review label? | SOP-04 §4 | 7 | 7b BM25 |
+| q02 | We gave the wrong strength and the customer has already left | SOP-07 §3 | 5 | Rewrite (rank 1) |
+| q13 | bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe? | SOP-07 §4 | >10 | Rewrite (rank 2) |
+| q18 | What does SOP-05 §3 say? | SOP-05 §3 | 4 | BM25 / hybrid (rank 1) |
+| q19 | When do we use the DO NOT SELL awaiting review label? | SOP-04 §4 | 7 | BM25 / hybrid (rank 1) |
 
-## Rewrite (Milestone 7)
+## Notes
 
-- Fixed: q02 rank 5 -> 1, q13 >10 -> 2, q14 rank 3 -> 1. Bengali-English hit@3 0.800 -> 1.000.
-- Regressed: q07 rank 2 -> 8. The rewrite ("...tablets delivered by the distributor that expire in four months")
-  pulled the expiry SOP (SOP-05) above the receiving rule (SOP-09 §3). Re-check in 7b.
-- Unchanged: q18, q19 (exact terms). Rewriting can't fix these; they are the BM25 case for 7b.
-- Off-topic scores unchanged (rewriter left them as typed): highest 0.248.
-- Lowest correct top-1 score 0.298 -> 0.415, so the gap above the threshold is wider.
-- Cost: one extra LLM call and about 148 tokens per question (for 10b).
+- **Rewrite (Milestone 7):** fixed q02, q13, q14; Bengali-English hit@3 0.800 -> 1.000. Regressed q07 (rank 2 -> 8), which
+  hybrid + rewrite brings back to rank 3. Cost: one extra LLM call and about 148 tokens per question.
+- **Hybrid:** BM25 and dense fail on different questions (BM25 wins exact terms, loses typos; dense the opposite); rank fusion
+  keeps both. Only chunks with a BM25 score above 0 take part in fusion. Also fixed failure-lab f06 (alprazolam + discount).
+- **Reranker:** trained on English web search, so it hurts typos and section-number questions without the rewrite. With the
+  rewrite it only reorders inside the top 3, which the answer model receives anyway. Revisit if 10b cuts top_k to 1-2.
+- **MMR:** 55 short, mostly distinct sections leave little near-duplicate content; failure-lab topic coverage 11/11 for both.
+- **Metadata filter:** categories in `hybrid.SOP_CATEGORY` (SOP-08 always included). A real filter needs a predicted category,
+  which can be wrong and splits two-topic questions across categories; even a perfect one adds 1 question at rank 1.
+- **hit@3 is at its ceiling (1.000)** on this golden set, so later changes are judged on hit@1 and MRR, and the golden set
+  should grow (Milestone 10 feeds it).
 
 ## Relevance threshold
 
-**0.25** on the top-1 cosine score. Below it, the question is treated as not covered (used by `check_relevance` in Milestone 4).
+**0.25** on the best cosine score over all chunks (`dense_top1`). Below it, the question is treated as not covered.
+With hybrid search (and any filter) the gate still uses this cosine score over all chunks, so the threshold keeps its meaning.
 
-- Highest off-topic top-1 score: 0.248 (q25, opening hours)
-- Lowest top-1 score among answerable questions that hit@3: 0.261 (q14) at baseline; 0.415 with rewrite
-- Only q13 (0.194) fell below at baseline, and it was a miss anyway
-- Margin was 0.013 from 3 off-topic questions: provisional. Re-check after every retrieval change. A reranker uses a different score scale, so pick a new threshold if one is added.
-- Failure lab note: f10 (GST portal, off-topic) scored 0.324, above the threshold; the answer model refused it. The threshold alone does not stop every off-topic question.
+- Highest off-topic best-cosine score: 0.248 (q25, opening hours)
+- Lowest correct top-1 score: 0.298 at baseline; 0.338 with hybrid + rewrite
+- Margin is small and based on 3 off-topic questions: provisional. Re-check after every retrieval change.
+  A reranker uses a different score scale, so pick a new threshold if the gate ever moves to reranker scores.
+- Failure lab: f10 (GST portal, off-topic) scored 0.324, above the threshold; the answer model refused it.

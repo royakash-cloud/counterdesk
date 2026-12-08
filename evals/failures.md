@@ -35,3 +35,11 @@ Verdicts come from the trace data: retrieved ids, status, citations.
 - **Rewrite is not fully stable on follow-ups:** in one run, "and if it's alprazolam?" retrieved only SOP-03 and the
   answer left out the alprazolam approval rule (SOP-02 §3). The hand-over still covered it.
 - **model_error** still appears now and then (2 in 18 turns in one run). Every one was handed over safely. Fallback model: Milestone 11.
+## Milestone 7b re-run (hybrid search)
+
+Run `hybrid` (2026-12-08): fine 7, generation failure 2, retrieval failure 1.
+- f06 fixed: BM25 matches "discount" directly, so SOP-10 section 3 is back in the top 3 and both topics are answered and cited.
+- Only retrieval failure left: f09 (below threshold), for the Milestone 8 input guardrail.
+- f03 and f08: model_error (all 3 JSON attempts failed); intermittent, not caused by hybrid. Fallback model in Milestone 11.
+- New: f07 answer switched into Chinese mid-word ("Segregate the" + Chinese characters). Fixed: answers containing
+  Chinese/Japanese/Korean characters now count as a failed attempt and are retried (answer.check_answer).

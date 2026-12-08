@@ -100,7 +100,7 @@ def main():
         row = {
             "id": q["id"], "kind": q["kind"], "question": q["question"], "need": q["need"],
             "search_query": s["search_query"], "route": s["route"], "path": s["path"],
-            "top3": [c["id"] for c in s["chunks"]], "scores": [c["score"] for c in s["chunks"]],
+            "top3": [c["id"] for c in s["chunks"]], "scores": [c.get("dense_score", c["score"]) for c in s["chunks"]],
             "status": s["status"], "cited": (s["answer"] or {}).get("citations", []),
             "reply": s["reply"], "verdict": v, "detail": detail,
             "tokens": s["tokens"], "attempts": s["attempts"], "trace_id": s["trace_id"],
