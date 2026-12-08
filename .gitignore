@@ -10,5 +10,6 @@ wheels/
 .venv
 
 .env
-data/chroma/data/feedback.jsonl
+data/chroma/
+data/feedback.jsonl
 .pytest_cache/
