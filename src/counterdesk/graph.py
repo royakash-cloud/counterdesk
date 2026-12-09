@@ -16,6 +16,7 @@ Tracing: ask() makes one Langfuse trace per turn (session = thread_id); every no
 """
 import asyncio
 import uuid
+import time
 from functools import lru_cache
 from typing import Annotated, Literal, TypedDict
 
@@ -26,7 +27,8 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from pydantic import BaseModel, ConfigDict
 
-from counterdesk.answer import call_structured, generate_answer
+from counterdesk import usage
+from counterdesk.answer import ROUTER_MODEL, call_structured, generate_answer
 from counterdesk.rewrite import rewrite_for_search
 from counterdesk.stock_server import mcp as stock_mcp
 from counterdesk.tracing import langfuse, observe, propagate_attributes
@@ -42,7 +44,8 @@ ROUTER_PROMPT = """Classify a pharmacy staff question.
 route = "stock" only if it asks whether a specific medicine is in our stock, how many we have,
 or which batches or expiry dates we hold for it.
 route = "sop" for everything else: procedures, rules, what to do, who to ask.
-medicine = the medicine name and strength as written (e.g. "alprazolam 0.5 mg"), or "" if none."""
+medicine = the medicine named in the question, copied as written, with its strength if one is given
+(e.g. "metformin", "amlodipine 5 mg"). Use "" only if no medicine is named."""
 
 
 class Route(BaseModel):
@@ -116,7 +119,7 @@ def route_question(state: State) -> dict:
     messages = [{"role": "system", "content": ROUTER_PROMPT},
                 {"role": "user", "content": state["search_query"]}]
     try:
-        response, _ = call_structured(messages, Route, "route")
+        response, _ = call_structured(messages, Route, "route", model=ROUTER_MODEL)
         r = Route.model_validate_json(response.choices[0].message.content)
         route, medicine, used = r.route, r.medicine.strip(), response.usage.total_tokens
     except Exception as e:  # router failed: fall back to SOP retrieval, the safe default
@@ -162,7 +165,9 @@ def check_stock(state: State) -> dict:
 
 @observe(name="retrieve", as_type="retriever", capture_input=False)
 def retrieve(state: State) -> dict:
+    started = time.perf_counter()
     chunks = hybrid_search(state["search_query"], TOP_K)
+    usage.record_step("retrieve", time.perf_counter() - started)
     best = chunks[0]["dense_top1"] if chunks else 0.0  # best cosine over all chunks: what 0.25 was set on
     return {"chunks": chunks, "best_score": best, "path": visited(state, "retrieve")}
 

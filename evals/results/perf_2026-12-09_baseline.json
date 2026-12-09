@@ -1,0 +1,1885 @@
+{
+  "summary": {
+    "label": "baseline",
+    "date": "2026-12-09",
+    "questions": 21,
+    "top_k": 5,
+    "model": "qwen/qwen3.8-27b",
+    "median_seconds": 5.184,
+    "p90_seconds": 13.686,
+    "max_seconds": 17.553,
+    "time_share": {
+      "rewrite": 0.026,
+      "route": 0.116,
+      "retrieve": 0.018,
+      "answer": 0.833
+    },
+    "avg_input": 794.7,
+    "avg_output": 100.6,
+    "avg_reasoning": 0.0,
+    "avg_cached": 0.0,
+    "avg_tokens_by_step": {
+      "rewrite": [
+        133.3,
+        16.5
+      ],
+      "route": [
+        128.5,
+        12.5
+      ],
+      "retrieve": [
+        0.0,
+        0.0
+      ],
+      "answer": [
+        532.9,
+        71.6
+      ]
+    },
+    "cost_per_question_usd": 0.0010381,
+    "cost_per_1000_usd": 1.038,
+    "failed_calls": 23,
+    "statuses": {
+      "model_error": 3,
+      "ok": 18
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.471,
+      "step_seconds": {
+        "rewrite": 0.177,
+        "route": 0.18,
+        "retrieve": 0.161,
+        "answer": 0.884
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 931,
+      "output": 98,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0011368,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.177,
+          "input": 141,
+          "output": 21,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.050888236
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.18,
+          "input": 133,
+          "output": 17,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.043820282
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.161,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.565,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.319,
+          "input": 657,
+          "output": 60,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.180064618
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.649,
+      "step_seconds": {
+        "rewrite": 0.193,
+        "route": 0.22,
+        "retrieve": 0.081,
+        "answer": 1.115
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 891,
+      "output": 132,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0012408,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.193,
+          "input": 132,
+          "output": 22,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.073356631
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.22,
+          "input": 134,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.090647135
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.081,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.745,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.37,
+          "input": 625,
+          "output": 98,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.241518622
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "status": "model_error",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.467,
+      "step_seconds": {
+        "rewrite": 0.168,
+        "route": 0.458,
+        "retrieve": 0.035,
+        "answer": 0.764
+      },
+      "model_calls": 7,
+      "failed_calls": 5,
+      "input": 260,
+      "output": 30,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.000328,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.168,
+          "input": 130,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.046648147
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.154,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 0.148,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": true,
+          "seconds": 0.156,
+          "input": 130,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.035593679
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.035,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.18,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 0.276,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": false,
+          "seconds": 0.308,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.483,
+      "step_seconds": {
+        "rewrite": 0.193,
+        "route": 0.151,
+        "retrieve": 0.058,
+        "answer": 1.039
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 843,
+      "output": 190,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0014344,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.193,
+          "input": 132,
+          "output": 19,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.045546213
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.151,
+          "input": 131,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032388082
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.058,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.039,
+          "input": 580,
+          "output": 159,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.90109158
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 0.784,
+      "step_seconds": {
+        "rewrite": 0.229,
+        "route": 0.207,
+        "retrieve": 0.05,
+        "answer": 0.269
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 808,
+      "output": 81,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0009704,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.229,
+          "input": 133,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.038012815
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.207,
+          "input": 127,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.076189778
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.05,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.269,
+          "input": 548,
+          "output": 54,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.145925869
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 0.812,
+      "step_seconds": {
+        "rewrite": 0.176,
+        "route": 0.16,
+        "retrieve": 0.05,
+        "answer": 0.396
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 925,
+      "output": 137,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.001288,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.176,
+          "input": 142,
+          "output": 24,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.055293282
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.16,
+          "input": 136,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.033121643
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.05,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.396,
+          "input": 647,
+          "output": 101,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.270762137
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 5.089,
+      "step_seconds": {
+        "rewrite": 0.164,
+        "route": 0.466,
+        "retrieve": 0.034,
+        "answer": 4.391
+      },
+      "model_calls": 5,
+      "failed_calls": 2,
+      "input": 901,
+      "output": 107,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0011488,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.164,
+          "input": 130,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.043092978
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.163,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 0.147,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": true,
+          "seconds": 0.156,
+          "input": 130,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032777108
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.034,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 4.391,
+          "input": 641,
+          "output": 77,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.201607805
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 13.331,
+      "step_seconds": {
+        "rewrite": 0.161,
+        "route": 3.39,
+        "retrieve": 0.033,
+        "answer": 9.708
+      },
+      "model_calls": 5,
+      "failed_calls": 2,
+      "input": 938,
+      "output": 79,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0010664,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.161,
+          "input": 133,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.043332495
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.158,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 3.232,
+          "input": 130,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.033036715
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.033,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 3.253,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 6.455,
+          "input": 675,
+          "output": 49,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.146970922
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "status": "model_error",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 17.553,
+      "step_seconds": {
+        "rewrite": 0.196,
+        "route": 0.165,
+        "retrieve": 0.052,
+        "answer": 17.106
+      },
+      "model_calls": 5,
+      "failed_calls": 3,
+      "input": 273,
+      "output": 39,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0003744,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.196,
+          "input": 134,
+          "output": 27,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.062654652
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.165,
+          "input": 139,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.033050604
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.052,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 5.337,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 6.353,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": false,
+          "seconds": 5.416,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 7.124,
+      "step_seconds": {
+        "rewrite": 0.161,
+        "route": 0.798,
+        "retrieve": 0.593,
+        "answer": 5.499
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 868,
+      "output": 112,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0011424,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.161,
+          "input": 130,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.037312844
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.629,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.169,
+          "input": 127,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032754675
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.593,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 5.499,
+          "input": 611,
+          "output": 85,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.216167321
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "status": "model_error",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 13.686,
+      "step_seconds": {
+        "rewrite": 0.141,
+        "route": 0.203,
+        "retrieve": 0.093,
+        "answer": 13.209
+      },
+      "model_calls": 5,
+      "failed_calls": 3,
+      "input": 251,
+      "output": 22,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0002888,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.141,
+          "input": 129,
+          "output": 10,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.027808001
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.203,
+          "input": 122,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.080725956
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.093,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 3.238,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 5.341,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": false,
+          "seconds": 4.63,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 8.197,
+      "step_seconds": {
+        "rewrite": 0.152,
+        "route": 6.48,
+        "retrieve": 0.106,
+        "answer": 1.408
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 909,
+      "output": 96,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0011112,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.152,
+          "input": 135,
+          "output": 13,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.03389271
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.163,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 6.317,
+          "input": 125,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032065458
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.106,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.408,
+          "input": 649,
+          "output": 71,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.190365954
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 5.154,
+      "step_seconds": {
+        "rewrite": 0.196,
+        "route": 0.174,
+        "retrieve": 0.318,
+        "answer": 4.418
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 968,
+      "output": 119,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0012504,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.196,
+          "input": 147,
+          "output": 20,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.04818922
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.174,
+          "input": 132,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.033297619
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.318,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 4.418,
+          "input": 689,
+          "output": 87,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.223897711
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 5.184,
+      "step_seconds": {
+        "rewrite": 0.25,
+        "route": 2.225,
+        "retrieve": 0.083,
+        "answer": 2.575
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 869,
+      "output": 125,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0011952,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.25,
+          "input": 131,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.038143697
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 2.225,
+          "input": 127,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032703489
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.083,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 2.575,
+          "input": 611,
+          "output": 98,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.259897981
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 6.128,
+      "step_seconds": {
+        "rewrite": 0.148,
+        "route": 0.211,
+        "retrieve": 0.093,
+        "answer": 5.631
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 879,
+      "output": 95,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0010832,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.148,
+          "input": 130,
+          "output": 10,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.028086364
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.211,
+          "input": 122,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.082580903
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.093,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 5.631,
+          "input": 627,
+          "output": 73,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.331230029
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 11.205,
+      "step_seconds": {
+        "rewrite": 0.169,
+        "route": 0.166,
+        "retrieve": 0.05,
+        "answer": 10.721
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 885,
+      "output": 87,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.001056,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.169,
+          "input": 133,
+          "output": 13,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.034163184
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.166,
+          "input": 125,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032204792
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.05,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 4.248,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 6.473,
+          "input": 627,
+          "output": 62,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.167924646
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 4.813,
+      "step_seconds": {
+        "rewrite": 0.157,
+        "route": 0.158,
+        "retrieve": 0.079,
+        "answer": 4.388
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 887,
+      "output": 97,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0010976,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.157,
+          "input": 134,
+          "output": 14,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.038879835
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.158,
+          "input": 126,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032958144
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.079,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 4.388,
+          "input": 627,
+          "output": 71,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.195133615
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 15.615,
+      "step_seconds": {
+        "rewrite": 0.165,
+        "route": 0.169,
+        "retrieve": 0.278,
+        "answer": 14.949
+      },
+      "model_calls": 5,
+      "failed_calls": 2,
+      "input": 830,
+      "output": 139,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.00122,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.165,
+          "input": 130,
+          "output": 16,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.039446666
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.169,
+          "input": 128,
+          "output": 17,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.043315226
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.278,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 4.241,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 5.946,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": true,
+          "seconds": 4.762,
+          "input": 572,
+          "output": 106,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.560469068
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 5.023,
+      "step_seconds": {
+        "rewrite": 0.162,
+        "route": 0.179,
+        "retrieve": 0.101,
+        "answer": 4.519
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 892,
+      "output": 154,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0013296,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.162,
+          "input": 130,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.037637253
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.179,
+          "input": 127,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.033015734
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.101,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 4.519,
+          "input": 635,
+          "output": 127,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.305823381
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 5.905,
+      "step_seconds": {
+        "rewrite": 0.152,
+        "route": 0.169,
+        "retrieve": 0.083,
+        "answer": 5.458
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 840,
+      "output": 85,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.001012,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.152,
+          "input": 132,
+          "output": 11,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.030196078
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.169,
+          "input": 123,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.031888542
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.083,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 5.458,
+          "input": 585,
+          "output": 62,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.16715382
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 10.242,
+      "step_seconds": {
+        "rewrite": 0.156,
+        "route": 0.162,
+        "retrieve": 0.134,
+        "answer": 9.742
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 841,
+      "output": 88,
+      "reasoning": 0,
+      "cached": 0,
+      "cost_usd": 0.0010248,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.156,
+          "input": 132,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032087058
+        },
+        {
+          "step": "route",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.162,
+          "input": 124,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.032344183
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.134,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 4.252,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 5.49,
+          "input": 585,
+          "output": 64,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.170709701
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,9 @@ Turns any staff message - Banglish, typos, vague wording, or a follow-up - into 
 question before searching. Measured against the 3b golden set before it goes into the graph.
 """
 import re
+import time
 
+from counterdesk import usage
 from counterdesk.answer import MODEL, get_client
 from counterdesk.tracing import langfuse
 
@@ -33,10 +35,12 @@ def rewrite_for_search(question: str, history_lines: list[str] | None = None) ->
         as_type="generation", name="llm.rewrite", model=MODEL, input=messages,
         model_parameters={"temperature": 0.0, "max_tokens": 100},
     ) as gen:
+        started = time.perf_counter()
         response = get_client().chat.completions.create(
             model=MODEL, messages=messages, temperature=0.0, max_tokens=100, reasoning_format="hidden",
         )
         u = response.usage
+        usage.record("rewrite", MODEL, u, time.perf_counter() - started)
         gen.update(output=response.choices[0].message.content,
                    usage_details={"input": u.prompt_tokens, "output": u.completion_tokens})
 

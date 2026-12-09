@@ -1,0 +1,1835 @@
+{
+  "summary": {
+    "label": "router-gptoss",
+    "date": "2026-12-09",
+    "questions": 21,
+    "top_k": 5,
+    "model": "qwen/qwen3.8-27b",
+    "router_model": "openai/gpt-oss-20b",
+    "median_seconds": 1.571,
+    "p90_seconds": 2.903,
+    "max_seconds": 3.308,
+    "time_share": {
+      "rewrite": 0.213,
+      "route": 0.255,
+      "retrieve": 0.04,
+      "answer": 0.462
+    },
+    "avg_input": 969.4,
+    "avg_output": 129.3,
+    "avg_reasoning": 13.2,
+    "avg_cached": 0.0,
+    "avg_tokens_by_step": {
+      "rewrite": [
+        133.3,
+        16.5
+      ],
+      "route": [
+        248.2,
+        35.2
+      ],
+      "retrieve": [
+        0.0,
+        0.0
+      ],
+      "answer": [
+        587.9,
+        77.6
+      ]
+    },
+    "cost_per_question_usd": 0.0009823,
+    "cost_per_1000_usd": 0.982,
+    "failed_calls": 9,
+    "outside_model_share": 0.693,
+    "statuses": {
+      "model_error": 1,
+      "ok": 20
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.25,
+      "step_seconds": {
+        "rewrite": 0.176,
+        "route": 0.51,
+        "retrieve": 0.17,
+        "answer": 0.36
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1050,
+      "output": 130,
+      "reasoning": 27,
+      "cached": 0,
+      "cost_usd": 0.000996,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.176,
+          "input": 141,
+          "output": 21,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.0542044,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.51,
+          "input": 252,
+          "output": 49,
+          "reasoning": 27,
+          "cached": 0,
+          "server_seconds": 0.063434428,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.17,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.36,
+          "input": 657,
+          "output": 60,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.17146889,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 3.308,
+      "step_seconds": {
+        "rewrite": 0.361,
+        "route": 0.177,
+        "retrieve": 0.1,
+        "answer": 2.607
+      },
+      "model_calls": 5,
+      "failed_calls": 2,
+      "input": 1011,
+      "output": 126,
+      "reasoning": 7,
+      "cached": 0,
+      "cost_usd": 0.0010214,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.361,
+          "input": 132,
+          "output": 22,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.100149752,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.177,
+          "input": 254,
+          "output": 29,
+          "reasoning": 7,
+          "cached": 0,
+          "server_seconds": 0.051542454,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.1,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.841,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 1.311,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": true,
+          "seconds": 0.455,
+          "input": 625,
+          "output": 75,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.205015778,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.162,
+      "step_seconds": {
+        "rewrite": 0.251,
+        "route": 0.415,
+        "retrieve": 0.092,
+        "answer": 0.364
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 998,
+      "output": 136,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.0010391,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.251,
+          "input": 130,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.043596164,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.415,
+          "input": 250,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.048953074,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.092,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.364,
+          "input": 618,
+          "output": 85,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.222803681,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.331,
+      "step_seconds": {
+        "rewrite": 0.244,
+        "route": 0.445,
+        "retrieve": 0.09,
+        "answer": 0.496
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 962,
+      "output": 212,
+      "reasoning": 14,
+      "cached": 0,
+      "cost_usd": 0.0013032,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.244,
+          "input": 132,
+          "output": 19,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.044911276,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.445,
+          "input": 250,
+          "output": 36,
+          "reasoning": 14,
+          "cached": 0,
+          "server_seconds": 0.051095328,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.09,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.496,
+          "input": 580,
+          "output": 157,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.365543868,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.648,
+      "step_seconds": {
+        "rewrite": 0.23,
+        "route": 0.494,
+        "retrieve": 0.088,
+        "answer": 0.503
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 928,
+      "output": 108,
+      "reasoning": 17,
+      "cached": 0,
+      "cost_usd": 0.000851,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.23,
+          "input": 133,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.041017996,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.494,
+          "input": 247,
+          "output": 39,
+          "reasoning": 17,
+          "cached": 0,
+          "server_seconds": 0.053307311,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.088,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.503,
+          "input": 548,
+          "output": 54,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.269027973,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.081,
+      "step_seconds": {
+        "rewrite": 0.274,
+        "route": 0.276,
+        "retrieve": 0.09,
+        "answer": 0.395
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1043,
+      "output": 154,
+      "reasoning": 7,
+      "cached": 0,
+      "cost_usd": 0.001159,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.274,
+          "input": 142,
+          "output": 24,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.056361493,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.276,
+          "input": 254,
+          "output": 29,
+          "reasoning": 7,
+          "cached": 0,
+          "server_seconds": 0.042539271,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.09,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.395,
+          "input": 647,
+          "output": 101,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.261479106,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.848,
+      "step_seconds": {
+        "rewrite": 0.72,
+        "route": 0.496,
+        "retrieve": 0.067,
+        "answer": 0.524
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 1021,
+      "output": 123,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.0010054,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.72,
+          "input": 130,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.049278323,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.496,
+          "input": 250,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.045942441,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.067,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.193,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.331,
+          "input": 641,
+          "output": 72,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.204374521,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 2.903,
+      "step_seconds": {
+        "rewrite": 1.116,
+        "route": 0.291,
+        "retrieve": 0.046,
+        "answer": 1.416
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1058,
+      "output": 100,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.000943,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.116,
+          "input": 133,
+          "output": 18,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.049691645,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.291,
+          "input": 250,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.047168864,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.046,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.416,
+          "input": 675,
+          "output": 49,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.441560524,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.216,
+      "step_seconds": {
+        "rewrite": 0.309,
+        "route": 0.463,
+        "retrieve": 0.055,
+        "answer": 0.355
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1066,
+      "output": 132,
+      "reasoning": 7,
+      "cached": 0,
+      "cost_usd": 0.0010865,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.309,
+          "input": 134,
+          "output": 27,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.069456753,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.463,
+          "input": 258,
+          "output": 29,
+          "reasoning": 7,
+          "cached": 0,
+          "server_seconds": 0.048888065,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.055,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.355,
+          "input": 674,
+          "output": 76,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.221908186,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.679,
+      "step_seconds": {
+        "rewrite": 0.444,
+        "route": 0.533,
+        "retrieve": 0.054,
+        "answer": 0.606
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 988,
+      "output": 139,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.0010452,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.444,
+          "input": 130,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.07555995,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.533,
+          "input": 247,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.052139546,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.054,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.198,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.408,
+          "input": 611,
+          "output": 91,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.247866903,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.186,
+      "step_seconds": {
+        "rewrite": 0.343,
+        "route": 0.284,
+        "retrieve": 0.059,
+        "answer": 0.458
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 922,
+      "output": 103,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.000852,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.343,
+          "input": 129,
+          "output": 10,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.029607278,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.284,
+          "input": 242,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.049212074,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.059,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.458,
+          "input": 551,
+          "output": 60,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.282181266,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 2.101,
+      "step_seconds": {
+        "rewrite": 0.23,
+        "route": 0.495,
+        "retrieve": 0.079,
+        "answer": 1.262
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 1029,
+      "output": 110,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.0009635,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.23,
+          "input": 135,
+          "output": 13,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.034459209,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.495,
+          "input": 245,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.045727509,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.079,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.941,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.321,
+          "input": 649,
+          "output": 64,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.177469694,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "status": "model_error",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 3.03,
+      "step_seconds": {
+        "rewrite": 0.678,
+        "route": 0.499,
+        "retrieve": 0.035,
+        "answer": 1.778
+      },
+      "model_calls": 5,
+      "failed_calls": 3,
+      "input": 399,
+      "output": 54,
+      "reasoning": 12,
+      "cached": 0,
+      "cost_usd": 0.0002267,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.678,
+          "input": 147,
+          "output": 20,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.059463512,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.499,
+          "input": 252,
+          "output": 34,
+          "reasoning": 12,
+          "cached": 0,
+          "server_seconds": 0.052640856,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.035,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.623,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": false,
+          "seconds": 0.194,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 3,
+          "ok": false,
+          "seconds": 0.961,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.195,
+      "step_seconds": {
+        "rewrite": 0.238,
+        "route": 0.492,
+        "retrieve": 0.055,
+        "answer": 0.372
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 989,
+      "output": 142,
+      "reasoning": 7,
+      "cached": 0,
+      "cost_usd": 0.0010728,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.238,
+          "input": 131,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.038768852,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.492,
+          "input": 247,
+          "output": 29,
+          "reasoning": 7,
+          "cached": 0,
+          "server_seconds": 0.047492067,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.055,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.372,
+          "input": 611,
+          "output": 98,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.247877652,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 1.065,
+      "step_seconds": {
+        "rewrite": 0.241,
+        "route": 0.417,
+        "retrieve": 0.052,
+        "answer": 0.324
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 999,
+      "output": 121,
+      "reasoning": 16,
+      "cached": 0,
+      "cost_usd": 0.0009671,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.241,
+          "input": 130,
+          "output": 10,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.028018814,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.417,
+          "input": 242,
+          "output": 38,
+          "reasoning": 16,
+          "cached": 0,
+          "server_seconds": 0.051109993,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.052,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.324,
+          "input": 627,
+          "output": 73,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.193601577,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 1.571,
+      "step_seconds": {
+        "rewrite": 0.228,
+        "route": 0.499,
+        "retrieve": 0.035,
+        "answer": 0.779
+      },
+      "model_calls": 4,
+      "failed_calls": 1,
+      "input": 1005,
+      "output": 113,
+      "reasoning": 15,
+      "cached": 0,
+      "cost_usd": 0.0009415,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.228,
+          "input": 133,
+          "output": 13,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.03520275,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.499,
+          "input": 245,
+          "output": 37,
+          "reasoning": 15,
+          "cached": 0,
+          "server_seconds": 0.051102718,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.035,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": false,
+          "seconds": 0.321,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": "Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed'"
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 2,
+          "ok": true,
+          "seconds": 0.458,
+          "input": 627,
+          "output": 63,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.313627112,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.078,
+      "step_seconds": {
+        "rewrite": 0.249,
+        "route": 0.398,
+        "retrieve": 0.044,
+        "answer": 0.354
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1006,
+      "output": 119,
+      "reasoning": 12,
+      "cached": 0,
+      "cost_usd": 0.0009774,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.249,
+          "input": 134,
+          "output": 14,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.036529708,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.398,
+          "input": 245,
+          "output": 34,
+          "reasoning": 12,
+          "cached": 0,
+          "server_seconds": 0.073502289,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.044,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.354,
+          "input": 627,
+          "output": 71,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.189518302,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 2.534,
+      "step_seconds": {
+        "rewrite": 0.247,
+        "route": 0.504,
+        "retrieve": 0.044,
+        "answer": 1.714
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 950,
+      "output": 174,
+      "reasoning": 25,
+      "cached": 0,
+      "cost_usd": 0.0011023,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.247,
+          "input": 130,
+          "output": 16,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.042799753,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.504,
+          "input": 248,
+          "output": 47,
+          "reasoning": 25,
+          "cached": 0,
+          "server_seconds": 0.062332853,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.044,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.714,
+          "input": 572,
+          "output": 111,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 1.008399645,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.974,
+      "step_seconds": {
+        "rewrite": 0.235,
+        "route": 0.49,
+        "retrieve": 0.074,
+        "answer": 1.143
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 1012,
+      "output": 175,
+      "reasoning": 11,
+      "cached": 0,
+      "cost_usd": 0.0012084,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.235,
+          "input": 130,
+          "output": 15,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.037670024,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.49,
+          "input": 247,
+          "output": 33,
+          "reasoning": 11,
+          "cached": 0,
+          "server_seconds": 0.046891112,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.074,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 1.143,
+          "input": 635,
+          "output": 127,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 1.020385692,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "seconds": 1.654,
+      "step_seconds": {
+        "rewrite": 0.56,
+        "route": 0.575,
+        "retrieve": 0.059,
+        "answer": 0.424
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 960,
+      "output": 107,
+      "reasoning": 12,
+      "cached": 0,
+      "cost_usd": 0.000894,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.56,
+          "input": 132,
+          "output": 11,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.030912091,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.575,
+          "input": 243,
+          "output": 34,
+          "reasoning": 12,
+          "cached": 0,
+          "server_seconds": 0.04867138,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.059,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.424,
+          "input": 585,
+          "output": 62,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.170933528,
+          "error": ""
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "seconds": 1.115,
+      "step_seconds": {
+        "rewrite": 0.268,
+        "route": 0.409,
+        "retrieve": 0.036,
+        "answer": 0.36
+      },
+      "model_calls": 3,
+      "failed_calls": 0,
+      "input": 961,
+      "output": 137,
+      "reasoning": 23,
+      "cached": 0,
+      "cost_usd": 0.0009734,
+      "calls": [
+        {
+          "step": "rewrite",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.268,
+          "input": 132,
+          "output": 12,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.036640756,
+          "error": ""
+        },
+        {
+          "step": "route",
+          "model": "openai/gpt-oss-20b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.409,
+          "input": 244,
+          "output": 45,
+          "reasoning": 23,
+          "cached": 0,
+          "server_seconds": 0.072987823,
+          "error": ""
+        },
+        {
+          "step": "retrieve",
+          "model": null,
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.036,
+          "input": 0,
+          "output": 0,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": null,
+          "error": ""
+        },
+        {
+          "step": "answer",
+          "model": "qwen/qwen3.8-27b",
+          "attempt": 1,
+          "ok": true,
+          "seconds": 0.36,
+          "input": 585,
+          "output": 80,
+          "reasoning": 0,
+          "cached": 0,
+          "server_seconds": 0.222612745,
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

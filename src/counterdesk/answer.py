@@ -1,17 +1,22 @@
 """Turn retrieved SOP chunks into a checked, cited answer."""
 import os
 import re
+import time
 from collections.abc import Callable
 
 from dotenv import load_dotenv
 from groq import BadRequestError, Groq
 from pydantic import BaseModel, ConfigDict
 
+from counterdesk import usage
 from counterdesk.tracing import langfuse
 from counterdesk.vectorstore import search
 
 load_dotenv()
+
 MODEL = os.getenv("COUNTERDESK_MODEL", "qwen/qwen3.8-27b")
+# Milestone 10b: router on gpt-oss-20b, 25/25 valid JSON vs qwen 17/25 (scripts/diag_router_json.py)
+ROUTER_MODEL = os.getenv("COUNTERDESK_ROUTER_MODEL", "openai/gpt-oss-20b")
 RETRY_TEMPERATURES = (0.0, 0.3, 0.6)  # later tries add a little randomness to escape bad starts
 MAX_TOKENS = 600  # an SOP answer is short; caps runaway looping output (seen in Milestone 7)
 CITATION_GROUP = re.compile(r"\s*\[(?:SOP-\d{2}\s*§\d+[,;\s]*)+\]")  # e.g. " [SOP-08 §3, SOP-02 §3]"
@@ -65,8 +70,15 @@ def build_messages(question: str, hits: list[dict], standalone: str | None = Non
     ]
 
 
+def reasoning_settings(model: str) -> dict:
+    """Groq takes different reasoning parameters per model family."""
+    if model.startswith("openai/gpt-oss"):
+        return {"reasoning_effort": "low", "include_reasoning": False}
+    return {"reasoning_format": "hidden"}
+
+
 def call_structured(messages: list[dict], schema: type[BaseModel], name: str,
-                    check: Callable[[str], str | None] | None = None):
+                    check: Callable[[str], str | None] | None = None, model: str = MODEL):
     """Strict-JSON call that must match `schema`, retrying on json_validate_failed, or when the
     optional `check(content)` returns a problem (e.g. the answer switched into Chinese).
 
@@ -79,9 +91,10 @@ def call_structured(messages: list[dict], schema: type[BaseModel], name: str,
             as_type="generation", name=f"llm.{name}", model=MODEL, input=messages,
             model_parameters={"temperature": temperature}, metadata={"attempt": attempt},
         ) as gen:
+            started = time.perf_counter()
             try:
                 response = get_client().chat.completions.create(
-                    model=MODEL,
+                    model=model,
                     messages=messages,
                     response_format={
                         "type": "json_schema",
@@ -89,9 +102,10 @@ def call_structured(messages: list[dict], schema: type[BaseModel], name: str,
                     },
                     temperature=temperature,
                     max_tokens=MAX_TOKENS,
-                    reasoning_format="hidden",
+                    **reasoning_settings(model),
                 )
             except BadRequestError as e:
+                usage.record(name, model, None, time.perf_counter() - started, attempt, ok=False, error=str(e)[:200])
                 gen.update(level="ERROR", status_message=str(e)[:300])
                 if "json_validate_failed" not in str(e):
                     raise  # a different problem (bad model name, bad request): don't hide it
@@ -101,6 +115,7 @@ def call_structured(messages: list[dict], schema: type[BaseModel], name: str,
             content = response.choices[0].message.content
             gen.update(output=content, usage_details={"input": u.prompt_tokens, "output": u.completion_tokens})
             problem = check(content) if check else None
+            usage.record(name, model, u, time.perf_counter() - started, attempt, ok=not problem, error=problem or "")
             if problem:
                 gen.update(level="ERROR", status_message=problem)
                 last_error = OutputCheckFailed(problem)
