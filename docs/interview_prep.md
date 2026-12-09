@@ -102,3 +102,31 @@ Extended at the end of each milestone.
 - Measure the best case before building a feature; keep the relevance gate on the same score the threshold was set with
 - Golden set at its hit@3 ceiling: judge later changes on hit@1 and MRR, and grow the set
 - Output check found live: Qwen switched into Chinese mid-answer; now a code check triggers a retry
+## Milestone 10: Answer evaluation
+
+- Retrieval eval vs answer eval: hit@k/MRR test the search; reference answers + a judge test the answer.
+- RAGAS metrics and what each catches: faithfulness (claims not in the chunks), answer relevancy (doesn't address
+  the question), context precision (useless chunks ranked high), context recall (retrieval missed facts the reference needs).
+- LLM-as-judge: use a different, stronger model than the answering one. Biases seen here: claims taken out of context
+  (facts from the question marked unsupported, instructions read as events), refusing simple inference (2 < 3 months),
+  inconsistency between runs, too lenient on recall. Read the verdicts, don't trust the means; n=5 is noise.
+- Judge reliability: max_tokens, reasoning effort, retries, re-scoring only the failed ids.
+- Why answer relevancy was low: it compares embeddings of questions generated from the answer; MiniLM scores short
+  paraphrases low.
+- top_k trade-off: more chunks = better recall, more tokens, more distraction. 3 → 5 fixed a wrong "Yes" on an expiry
+  rule for +15% tokens. hit@k must use the same k the model sees.
+- Eval gate in pytest: deterministic (no LLM in it), tolerance of one question, baseline changed only on purpose, plus
+  a test that fails if TOP_K and the baseline's k drift apart.
+- Feedback loop: thumbs up/down → Langfuse score + masked log → weekly candidates → hand-labelled golden questions.
+  The q26 failure was found exactly this way.
+- Vocabulary mismatch (sell/sale, expires/expiry, two/three months): why stemming doesn't fix it; options are
+  more chunks, synonyms, query expansion.
+- Measure what the gate uses: the threshold display showed the wrong score and hid a 0.002 margin.
+- Synthetic test sets: how RAGAS builds them (knowledge graph → personas → scenarios → single/multi-hop questions),
+  and their risks (document wording, wrong references, poor coverage). Kept 4 of 12.
+- Windows gotchas: piping output uses cp1252 (`-X utf8` fixes it); async clients across several `asyncio.run()`
+  calls give "Event loop is closed".
+
+**Interview line:** "I evaluated answers with RAGAS and a separate judge model, but read the verdicts by hand. That
+caught the judge's own errors and a real wrong answer from user feedback, which I traced to a vocabulary mismatch,
+fixed by moving from 3 to 5 chunks, and locked in with a pytest retrieval gate."

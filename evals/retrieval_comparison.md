@@ -85,3 +85,17 @@ With hybrid search (and any filter) the gate still uses this cosine score over a
 the best cosine over all chunks (`dense_top1`, what the gate uses). Corrected numbers, hybrid no rewrite:
 off-topic q23 0.213, q24 0.177, **q25 0.248**; lowest correct rank-1 0.298; lowest answerable in top 5 q14 0.261.
 Threshold stays 0.25. **Known risk:** q25 is 0.002 below it; more off-topic questions are needed to set it properly.
+## Milestone 10: RAGAS synthetic test set (2026-12-09)
+
+- Generator: gpt-oss-120b (not the answering model), SOP-05 + SOP-06 (11 chunks), RAGAS 0.4.4
+  `generate_with_chunks`. 12 questions in 4.3 min (asked for 10; RAGAS rounds up per question type).
+- Read by hand: **kept 4 of 12** (s01, s05, s07, s12). Dropped 8: SOP wording or "According to SOP-05" (staff
+  never say that), formal "pharmacy clerk" tone, near-duplicates, and one question that merged two different processes.
+- **4 of 12 reference answers were wrong:** circular (s02), an invented step (s07), two processes blended into one (s09),
+  self-contradiction "enter against the original bill" when there is no bill (s12). s07 and s12 kept with fixed references.
+- Poor coverage: 4 of 12 came from the same SOP-05 §2+§3 pair; SOP-06 §2 and §5 got no questions.
+- The 4 kept questions are labelled in `golden_candidates.json` (not yet in the golden sets, so the gate baseline
+  stays as it is). Lesson: synthetic questions are a draft to edit, never a test set to use unread. Unread, they would
+  inflate retrieval scores (SOP wording) and mislead the judge (wrong references).
+- Gotchas: needs `rapidfuzz`; an async client crashed with "Event loop is closed" because RAGAS runs each stage in
+  its own `asyncio.run()`. A sync OpenAI client fixed it.

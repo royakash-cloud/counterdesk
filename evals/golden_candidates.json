@@ -1,1 +1,57 @@
-[]
+[
+  {
+    "question": "who decides and approves supplier returns?",
+    "category": "normal",
+    "expected": [
+      "SOP-05 §1",
+      "SOP-05 §5"
+    ],
+    "reference": "The head/senior pharmacist decides and approves supplier (distributor) returns or disposal.",
+    "from_synthetic": {
+      "file": "synthetic_2026-12-09_SOP-05-SOP-06.json",
+      "id": "s01",
+      "labels": "proposed by Claude, checked by AK"
+    }
+  },
+  {
+    "question": "when do we pull near expiry stuff and what about the ones still over three months?",
+    "category": "normal",
+    "expected": [
+      "SOP-05 §3",
+      "SOP-05 §2"
+    ],
+    "reference": "Remove products from sale three months before expiry and put them in the near-expiry return area for the head/senior pharmacist's decision. Products still more than three months from expiry stay on the separate sale shelf, checked monthly, until they reach that cutoff.",
+    "from_synthetic": {
+      "file": "synthetic_2026-12-09_SOP-05-SOP-06.json",
+      "id": "s05",
+      "labels": "proposed by Claude, checked by AK"
+    }
+  },
+  {
+    "question": "when we take product off sale and send expiry returns?",
+    "category": "normal",
+    "expected": [
+      "SOP-05 §3",
+      "SOP-05 §5"
+    ],
+    "reference": "Take it off sale at the three-month cutoff before expiry and place it in the near-expiry return area. The head/senior pharmacist then decides on a distributor return or disposal; staff enter an approved return in the inventory and billing software.",
+    "from_synthetic": {
+      "file": "synthetic_2026-12-09_SOP-05-SOP-06.json",
+      "id": "s07",
+      "labels": "proposed by Claude, checked by AK"
+    }
+  },
+  {
+    "question": "How do I recored a return if I dont have the original bill?",
+    "category": "typo",
+    "expected": [
+      "SOP-06 §1"
+    ],
+    "reference": "Ask for the reason, receive the item without promising a refund or resale, and refer it to the senior pharmacist: returns without a bill from this shop are referred to them.",
+    "from_synthetic": {
+      "file": "synthetic_2026-12-09_SOP-05-SOP-06.json",
+      "id": "s12",
+      "labels": "proposed by Claude, checked by AK"
+    }
+  }
+]

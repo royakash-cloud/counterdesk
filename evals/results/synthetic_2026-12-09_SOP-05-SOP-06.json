@@ -1,0 +1,150 @@
+{
+  "generator": "openai/gpt-oss-120b",
+  "sops": [
+    "SOP-05",
+    "SOP-06"
+  ],
+  "minutes": 4.3,
+  "questions": [
+    {
+      "id": "s01",
+      "question": "who decides and approves supplier returns?",
+      "reference": "The head/senior pharmacist makes decisions and approves supplier returns or disposal.",
+      "source_chunks": [
+        "SOP-05 §1"
+      ],
+      "synthesizer": "single_hop_specific_query_synthesizer",
+      "keep": true,
+      "note": "Short and natural. Easy: shares words with SOP-05 §1."
+    },
+    {
+      "id": "s02",
+      "question": "When does the removal cutoff occur for products on the sale shelf?",
+      "reference": "Products that are more than three months from expiry are placed on a sale shelf and remain available for sale until the removal cutoff, after which they are removed.",
+      "source_chunks": [
+        "SOP-05 §2"
+      ],
+      "synthesizer": "single_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "Uses SOP jargon ('removal cutoff'). Reference is circular: never says three months."
+    },
+    {
+      "id": "s03",
+      "question": "According to SOP‑05, when must we remove a product from sale and where should it be placed before the senior pharmacist decides?",
+      "reference": "SOP‑05 states that the standard removal cutoff is three months before expiry for all products. At that time, staff must remove the product from sale and place it in the separate near‑expiry return area pending the head or senior pharmacist's decision.",
+      "source_chunks": [
+        "SOP-05 §3"
+      ],
+      "synthesizer": "single_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "'According to SOP-05' - staff don't quote SOP numbers; copies the SOP wording."
+    },
+    {
+      "id": "s04",
+      "question": "According to SOP-05, what steps must I follow when I discover an expired strip or other expired item on a sale shelf, including how to handle it with the expired-items shelf and the required inventory and billing documentation?",
+      "reference": "When an expired strip or other expired item is found on a sale shelf, staff must remove it immediately and place it on the designated expired-items shelf, which is separate from the near‑expiry return area. Then a junior pharmacist or designated staff member records the item in the inventory and billing software.",
+      "source_chunks": [
+        "SOP-05 §4"
+      ],
+      "synthesizer": "single_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "Too long and formal; topic already covered by q12."
+    },
+    {
+      "id": "s05",
+      "question": "when do we pull near expiry stuff and what about the ones still over three months?",
+      "reference": "According to SOP-05, products are removed from sale three months before their expiry and placed in the near‑expiry return area pending the head or senior pharmacist's decision. Products that are still more than three months from expiry are kept on a separate sale shelf, monitored monthly, and remain available for sale until they reach the three‑month removal cutoff.",
+      "source_chunks": [
+        "SOP-05 §3",
+        "SOP-05 §2"
+      ],
+      "synthesizer": "multi_hop_abstract_query_synthesizer",
+      "keep": true,
+      "note": "Sounds like real counter talk ('pull near expiry stuff')."
+    },
+    {
+      "id": "s06",
+      "question": "According to SOP-05, how should a pharmacy clerk handle products that are still more than three months from expiry but are identified as approaching the cutoff, and what action must be taken when they reach the three‑month removal cutoff?",
+      "reference": "For products that are more than three months from expiry but have been identified as approaching the cutoff, SOP-05 requires staff to group them separately on a sale shelf and continue to make them available for sale while checking this group monthly as they prepare expiry returns for distributors. When the products reach the three‑month removal cutoff, staff must remove them from the sale shelf, place them in the designated near‑expiry return area, and await a decision from the head or senior pharmacist.",
+      "source_chunks": [
+        "SOP-05 §3",
+        "SOP-05 §2"
+      ],
+      "synthesizer": "multi_hop_abstract_query_synthesizer",
+      "keep": false,
+      "note": "Formal 'pharmacy clerk' wording; near-copy of s05."
+    },
+    {
+      "id": "s07",
+      "question": "when we take product off sale and send expiry returns?",
+      "reference": "The product is taken off sale at the three‑month before expiry cutoff; staff remove it from the shelves and put it in the near‑expiry return area while waiting for the head or senior pharmacist's decision, and then it is prepared as an expiry return for the distributor.",
+      "source_chunks": [
+        "SOP-05 §3",
+        "SOP-05 §2"
+      ],
+      "synthesizer": "multi_hop_abstract_query_synthesizer",
+      "keep": true,
+      "note": "Natural. Reference fixed: it invented 'then sent as an expiry return' (senior pharmacist decides)."
+    },
+    {
+      "id": "s08",
+      "question": "According to SOP-05, what actions are required for products that are still more than three months from expiry but identified as approaching the cutoff, and how do these actions differ from the removal process for items that have reached the three‑month cutoff?",
+      "reference": "For products that are more than three months from expiry but have been identified as approaching the cutoff, SOP-05 §2 requires that they be grouped separately on a sale shelf and remain available for sale. Staff must check this group monthly while preparing expiry returns for distributors. When a product reaches the three‑month removal cutoff, SOP-05 §3 mandates that staff remove the product from the sale shelf, place it in the designated near‑expiry return area, and await a decision from the head or senior pharmacist before further handling.",
+      "source_chunks": [
+        "SOP-05 §3",
+        "SOP-05 §2"
+      ],
+      "synthesizer": "multi_hop_abstract_query_synthesizer",
+      "keep": false,
+      "note": "Near-copy of s06; 4 of 12 questions use the same SOP-05 §2+§3 pair."
+    },
+    {
+      "id": "s09",
+      "question": "When junior pharmacists record a Schedule H1 return in the inventory system, what senior pharmacist approvals are required and how is the stock balance reflected until the physical return is completed?",
+      "reference": "Junior pharmacists or designated staff enter the distributor return of Schedule H1 medicines, such as alprazolam, into the inventory and billing software. The senior pharmacist must approve any distributor returns or disposals. Once the return is entered, the stock is deducted from the software balance, but the displayed balance may still include the items until they are physically moved out of the sale area. The original H1 register entry remains unchanged, and the return is recorded as a separate dated note referencing the original serial number.",
+      "source_chunks": [
+        "SOP-06 §4",
+        "SOP-05 §5"
+      ],
+      "synthesizer": "multi_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "Merges a customer H1 return (SOP-06 §4) with distributor returns (SOP-05 §5); reference mixes two processes."
+    },
+    {
+      "id": "s10",
+      "question": "who approves the distributor returns and also decides on disposal while the junior staff check expiry dates each quarter?",
+      "reference": "According to the SOP, the head/senior pharmacist approves distributor returns and disposal decisions, while junior pharmacists or designated staff are responsible for checking each item's expiry date quarterly and entering returns into the inventory system.",
+      "source_chunks": [
+        "SOP-05 §5",
+        "SOP-05 §1"
+      ],
+      "synthesizer": "multi_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "Contrived join of two facts with 'while'."
+    },
+    {
+      "id": "s11",
+      "question": "What steps must junior staff follow when accepting a medicine return and handling items that cannot be returned to sale stock according to SOP-06?",
+      "reference": "According to SOP-06, junior staff should first ask the customer for the bill and the reason for the return. They may receive the item but must not promise a refund or resale until the senior pharmacist checks it. If the returned item is a refrigerated product, opened liquid, eye drop, injection, or any item whose storage after leaving the shop is unknown, it must not be placed back into sale stock; instead, it should be put on the designated expired‑items shelf and recorded for disposal under SOP-05 §5, with the senior pharmacist deciding on any refund.",
+      "source_chunks": [
+        "SOP-06 §3",
+        "SOP-06 §1"
+      ],
+      "synthesizer": "multi_hop_specific_query_synthesizer",
+      "keep": false,
+      "note": "Formal; reference is fine but nobody asks in these words."
+    },
+    {
+      "id": "s12",
+      "question": "How do I recored a return in SOP-06 if I dont have the original bill?",
+      "reference": "According to SOP-06, when a customer returns a medicine you must first ask for the bill and the reason for the return. If the bill is missing, the return is referred to the senior pharmacist. Once the senior pharmacist approves the item for resale, you enter the accepted return in the billing software against the original bill; the stock is added back to the software balance only after this approval.",
+      "source_chunks": [
+        "SOP-06 §6",
+        "SOP-06 §1"
+      ],
+      "synthesizer": "multi_hop_specific_query_synthesizer",
+      "keep": true,
+      "note": "Typos are realistic; removed 'in SOP-06'. Reference fixed: it said 'enter against the original bill' when there is no bill."
+    }
+  ]
+}
