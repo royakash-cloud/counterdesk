@@ -1,0 +1,1502 @@
+{
+  "answers_file": "evals\\results\\answers_2026-12-09_answer-gptoss.json",
+  "answers_label": "answer-gptoss",
+  "top_k": 5,
+  "judge": "openai/gpt-oss-120b",
+  "judge_settings": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "max_retries": 3
+  },
+  "metrics": [
+    "faithfulness",
+    "relevancy"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": 0.887,
+      "n": 21,
+      "errors": 0
+    },
+    "relevancy": {
+      "mean": 0.632,
+      "n": 21,
+      "errors": 0
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.856
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Dispensing alprazolam without senior pharmacist approval is not allowed.",
+                "Senior pharmacist approval is required to dispense alprazolam."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Dispensing alprazolam without senior pharmacist approval is not allowed.",
+                  "reason": "The context states that every alprazolam supply requires senior pharmacist approval and junior staff must not approve independently, so dispensing without that approval is prohibited.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Senior pharmacist approval is required to dispense alprazolam.",
+                  "reason": "The policy explicitly requires senior pharmacist approval for any alprazolam supply.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 14.1
+    },
+    {
+      "id": "q02",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.652
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The error is reported to the senior pharmacist immediately together with the bill, the medicine that was supplied, and the medicine that was intended.",
+                "The senior pharmacist contacts the customer to stop use of the wrong item and to arrange correction.",
+                "If the customer may have already taken the medicine, the senior pharmacist assesses the risk.",
+                "The senior pharmacist may advise contacting the prescriber or seeking medical care."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The error is reported to the senior pharmacist immediately together with the bill, the medicine that was supplied, and the medicine that was intended.",
+                  "reason": "The context (SOP-07 §3) explicitly states that the error must be reported to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist contacts the customer to stop use of the wrong item and to arrange correction.",
+                  "reason": "The context specifies that only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If the customer may have already taken the medicine, the senior pharmacist assesses the risk.",
+                  "reason": "The context says that if the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist may advise contacting the prescriber or seeking medical care.",
+                  "reason": "The context adds that the senior pharmacist, after assessing risk, advises contacting the prescriber or seeking medical care where needed.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication dispensing error occurs?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication dispensing error occurs?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a pharmacy error occurs with the supplied medicine?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 12.1
+    },
+    {
+      "id": "q03",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.588
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The time is recorded.",
+                "The senior pharmacist is notified.",
+                "Door opening is minimised.",
+                "Temperature is monitored.",
+                "The contents are transferred to a verified backup fridge if conditions cannot be maintained.",
+                "Responsibility is handed over to the pharmacist if the fridge reading is out of range.",
+                "Responsibility is handed over to the pharmacist if a power failure affects the fridge."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The time is recorded.",
+                  "reason": "The context states \"Record the discovery time,\" indicating the time is recorded.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist is notified.",
+                  "reason": "The context says \"notify the senior pharmacist,\" so the senior pharmacist is notified.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Door opening is minimised.",
+                  "reason": "The context includes \"minimise door opening,\" confirming door opening is minimised.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Temperature is monitored.",
+                  "reason": "The context directs to \"Monitor temperature,\" so temperature is monitored.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The contents are transferred to a verified backup fridge if conditions cannot be maintained.",
+                  "reason": "The context instructs to \"arrange transfer to a verified backup fridge if required conditions cannot be maintained,\" matching the statement.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Responsibility is handed over to the pharmacist if the fridge reading is out of range.",
+                  "reason": "The context lists \"Hand over for out-of-range fridge readings,\" indicating responsibility is handed over in that case.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Responsibility is handed over to the pharmacist if a power failure affects the fridge.",
+                  "reason": "The context includes \"hand over ... power failure affecting the fridge,\" so responsibility is handed over under that condition.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What actions should be taken if a pharmacy fridge temperature is out of range or there is a power failure?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What actions should be taken when a pharmacy fridge reading is out of range or there is a power failure?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken if a pharmacy fridge temperature goes out of range?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 13.5
+    },
+    {
+      "id": "q04",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.875,
+        "relevancy": 0.64
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Ask for the bill and the reason for the return.",
+                "Verify that the strip is within 7 days of purchase.",
+                "Verify that the strip is undamaged.",
+                "Verify that the strip has a readable batch and expiry date.",
+                "Verify that the strip matches the bill.",
+                "Accept the return.",
+                "Record the return in the billing software.",
+                "Wait for senior pharmacist approval before restocking the strip."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Ask for the bill and the reason for the return.",
+                  "reason": "The context explicitly states that when a customer returns a medicine, staff must ask for the bill and the reason for return.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Verify that the strip is within 7 days of purchase.",
+                  "reason": "The return policy lists a 7‑day purchase window as a condition for acceptance, implying verification is required.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Verify that the strip is undamaged.",
+                  "reason": "The policy requires the pack or strip to be undamaged for a return, so verification is implied.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Verify that the strip has a readable batch and expiry date.",
+                  "reason": "The context specifies that a readable batch number and expiry date are required for acceptance, so verification is needed.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Verify that the strip matches the bill.",
+                  "reason": "Matching the item to the bill is listed as a condition for a valid return, thus it must be verified.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Accept the return.",
+                  "reason": "The context only describes conditions under which a return may be considered; it does not state that every return is automatically accepted.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "Record the return in the billing software.",
+                  "reason": "The policy directs that accepted returns be entered into the billing software against the original bill.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Wait for senior pharmacist approval before restocking the strip.",
+                  "reason": "Stock is returned to inventory only after senior pharmacist approval, indicating waiting is required before restocking.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken to process a return?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken to process a medication return?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken to process a returned medication?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 13.6
+    },
+    {
+      "id": "q05",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.38
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The lower price (the printed MRP) should be used for the sale.",
+                "The mismatch should be reported to the senior pharmacist for correction."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The lower price (the printed MRP) should be used for the sale.",
+                  "reason": "The context states that if the software price and the pack MRP differ, the lower of the two should be used for the sale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The mismatch should be reported to the senior pharmacist for correction.",
+                  "reason": "The context instructs that any price mismatch between software price and pack MRP must be reported to the senior pharmacist for correction.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 13.8
+    },
+    {
+      "id": "q06",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.821
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The prescribed brand cannot be substituted with another company's version without senior pharmacist approval.",
+                "The request must be referred to the senior pharmacist.",
+                "The senior pharmacist's guidance must be followed before supplying an alternative."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The prescribed brand cannot be substituted with another company's version without senior pharmacist approval.",
+                  "reason": "The context states junior staff must not independently substitute the prescribed medicine and must refer the request to the senior pharmacist, implying substitution requires senior pharmacist approval.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The request must be referred to the senior pharmacist.",
+                  "reason": "The context explicitly says that when a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist's guidance must be followed before supplying an alternative.",
+                  "reason": "The context requires that before supplying an authorised alternative, the senior pharmacist must review and approve the change, and the staff must follow that guidance.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you substitute the prescribed brand with another company's version without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you substitute the prescribed brand with another company's version without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you substitute the prescribed brand with another company's version without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.8
+    },
+    {
+      "id": "q07",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.0,
+        "relevancy": 0.571
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The tablets should be accepted only after senior pharmacist approval is obtained.",
+                "The stock has less than six months until expiry."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The tablets should be accepted only after senior pharmacist approval is obtained.",
+                  "reason": "The context states that stock with less than six months to expiry should not be accepted unless the senior pharmacist approves it, but it does not say that all tablets require senior pharmacist approval before acceptance.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The stock has less than six months until expiry.",
+                  "reason": "The context provides a policy about handling stock with less than six months to expiry, but it does not specify that the current stock actually has less than six months remaining.",
+                  "verdict": 0
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What must be obtained before accepting the tablets?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What must be obtained before accepting the tablets?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What condition must be met before accepting the tablets?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 13.5
+    },
+    {
+      "id": "q08",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.498
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Do not suggest any medicine.",
+                "Call the senior pharmacist immediately.",
+                "Advise the customer to seek urgent medical care."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Do not suggest any medicine.",
+                  "reason": "The context explicitly states that staff do not suggest any medicine for red-flag symptoms.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Call the senior pharmacist immediately.",
+                  "reason": "The context instructs to call the senior pharmacist at once for red-flag symptoms.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Advise the customer to seek urgent medical care.",
+                  "reason": "The context says to advise the customer to seek urgent medical care in the same situation.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken instead of suggesting medicine?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a customer needs urgent medical care?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a customer needs urgent medical care?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 12.4
+    },
+    {
+      "id": "q09",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 0.517
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Do not dispense the medication.",
+                "The prescription should be referred to the senior pharmacist for resolution with the prescriber."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Do not dispense the medication.",
+                  "reason": "The context specifies not to dispense only when specific issues are present (e.g., missing registration number, unclear details), not that medication should never be dispensed.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The prescription should be referred to the senior pharmacist for resolution with the prescriber.",
+                  "reason": "The context repeatedly states that prescriptions with missing or unclear details must be referred to the senior pharmacist for resolution with the prescriber.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken regarding the prescription?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken regarding the prescription?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the prescription?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.4
+    },
+    {
+      "id": "q10",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.415
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The time is recorded.",
+                "The senior pharmacist is notified.",
+                "The fridge door is kept closed.",
+                "The temperature is monitored.",
+                "If conditions cannot be maintained, the contents are transferred to a verified backup fridge while suitable conditions are maintained during transfer.",
+                "The situation is handed over to the pharmacist for further action."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The time is recorded.",
+                  "reason": "The context states that discovery time must be recorded and that staff record date, time and initials for temperature readings.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist is notified.",
+                  "reason": "Both SOP-04 §3 and SOP-04 §2 require notifying or referring out‑of‑range readings to the senior pharmacist immediately.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The fridge door is kept closed.",
+                  "reason": "The context advises to minimise door opening and avoid fridge‑door shelves, implying the door should be kept closed as much as possible.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The temperature is monitored.",
+                  "reason": "SOP-04 §2 explicitly requires temperature monitoring using a calibrated thermometer or logger.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If conditions cannot be maintained, the contents are transferred to a verified backup fridge while suitable conditions are maintained during transfer.",
+                  "reason": "SOP-04 §3 directs that if required conditions cannot be maintained, the contents must be transferred to a verified backup fridge and suitable conditions maintained during transfer.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The situation is handed over to the pharmacist for further action.",
+                  "reason": "SOP-08 §4 lists hand‑over to the pharmacist for out‑of‑range fridge readings, power failures, doubtful cold‑chain deliveries, etc.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a pharmacy refrigerator's temperature deviates from the required range?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a pharmacy fridge's temperature cannot be maintained?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a pharmacy refrigerator's temperature deviates from the required range?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.3
+    },
+    {
+      "id": "q11",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.71
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Giving an extra discount is not allowed.",
+                "The request should be referred to the owner or senior pharmacist."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Giving an extra discount is not allowed.",
+                  "reason": "The context states that junior staff must not give extra discounts on their own and higher discount requests are referred to the owner or senior pharmacist, indicating extra discounts are not permitted.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The request should be referred to the owner or senior pharmacist.",
+                  "reason": "The context specifies that requests for a higher discount are referred to the owner or senior pharmacist, so the statement is directly supported.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you give an extra discount?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you give an extra discount?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you give an extra discount?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.4
+    },
+    {
+      "id": "q12",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.461
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The item should be placed on the designated expired-items shelf."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The item should be placed on the designated expired-items shelf.",
+                  "reason": "The context states that expired strips or items found on a sale shelf must be removed and placed on the designated expired-items shelf.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Where should you place it?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Where should you place it?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Where should you place it?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 9.2
+    },
+    {
+      "id": "q13",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.41
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The error is recorded in the paper error register at the counter, noting the date, time, intended medicine, supplied medicine, how the error was found, and the action taken.",
+                "The error is reported to the senior pharmacist immediately for review and signature."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The error is recorded in the paper error register at the counter, noting the date, time, intended medicine, supplied medicine, how the error was found, and the action taken.",
+                  "reason": "The context (SOP-07 §4) explicitly states that every dispensing error and near‑miss must be recorded in the paper error register kept at the counter with date, time, medicine intended, medicine picked or supplied, how it was found, and the action taken.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The error is reported to the senior pharmacist immediately for review and signature.",
+                  "reason": "The context (SOP-07 §3) requires junior staff to report the error to the senior pharmacist immediately, and the senior pharmacist reviews and signs each entry the same day (SOP-07 §4).",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a medication error is discovered?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken to record and report a medication dispensing error?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken to record and report a medication dispensing error?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.2
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.536
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The medicine should be returned to the senior pharmacist for review.",
+                "A refund or resale should not be promised until the senior pharmacist has examined the item."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The medicine should be returned to the senior pharmacist for review.",
+                  "reason": "The SOP states that returns without a bill are referred to the senior pharmacist and that items should be handed over to the pharmacist for returns and dispensing errors, implying the medicine is returned to the senior pharmacist for review.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "A refund or resale should not be promised until the senior pharmacist has examined the item.",
+                  "reason": "The SOP explicitly says junior staff must not promise a refund or resale before checking the item, which is performed by the senior pharmacist, so the statement follows directly from the context.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the medicine before promising a refund or resale?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the medicine before promising a refund or resale?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the medicine before promising a refund or resale?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.4
+    },
+    {
+      "id": "q15",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.359
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The prescriber's name and address are included in the H1 register.",
+                "The patient's name is included in the H1 register.",
+                "The medicine name and the quantity supplied are included in the H1 register.",
+                "The supply date is included in the H1 register.",
+                "A serial number for traceability is included in the H1 register."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The prescriber's name and address are included in the H1 register.",
+                  "reason": "The context states that designated staff record the prescriber's name and address in the H1 register.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The patient's name is included in the H1 register.",
+                  "reason": "The context specifies that the patient's name is recorded in the H1 register.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The medicine name and the quantity supplied are included in the H1 register.",
+                  "reason": "The context indicates that the medicine name and quantity supplied are recorded in the H1 register.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The supply date is included in the H1 register.",
+                  "reason": "The context mentions that the supply date is recorded in the H1 register.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "A serial number for traceability is included in the H1 register.",
+                  "reason": "The context states that a serial number for traceability is recorded in the H1 register.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.5
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 0.988
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The answer is no.",
+                "A modified-release tablet is not interchangeable with an immediate-release tablet."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The answer is no.",
+                  "reason": "The context does not provide any question or answer to which \"The answer is no\" could refer, so it cannot be inferred.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "A modified-release tablet is not interchangeable with an immediate-release tablet.",
+                  "reason": "The SOP explicitly states that immediate-release and modified-release products must not be treated as interchangeable.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Is a modified-release tablet interchangeable with an immediate-release tablet?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Is a modified-release tablet interchangeable with an immediate-release tablet?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Is a modified‑release tablet interchangeable with an immediate‑release one?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 10.3
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.943
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The \"DO NOT SELL—AWAITING REVIEW\" label is used when a product's temperature has exceeded the labelled limits.",
+                "The \"DO NOT SELL—AWAITING REVIEW\" label is used when freezing is suspected.",
+                "The \"DO NOT SELL—AWAITING REVIEW\" label is used when the temperature history is uncertain.",
+                "The details are recorded and senior pharmacist review is awaited before product release."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The \"DO NOT SELL—AWAITING REVIEW\" label is used when a product's temperature has exceeded the labelled limits.",
+                  "reason": "The context explicitly states that if temperatures exceed labelled limits, the stock should be segregated and labeled \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The \"DO NOT SELL—AWAITING REVIEW\" label is used when freezing is suspected.",
+                  "reason": "The context mentions that when freezing is suspected, the stock must be segregated and labeled \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The \"DO NOT SELL—AWAITING REVIEW\" label is used when the temperature history is uncertain.",
+                  "reason": "The context indicates that if the temperature history is uncertain, the stock should be segregated and labeled \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The details are recorded and senior pharmacist review is awaited before product release.",
+                  "reason": "While the context says details are recorded, it only states that the senior pharmacist uses manufacturer advice to document release, not that a review is awaited before release.",
+                  "verdict": 0
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "When should the \"DO NOT SELL—AWAITING REVIEW\" label be used?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "When should the \"DO NOT SELL—AWAITING REVIEW\" label be used?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "When should the \"DO NOT SELL—AWAITING REVIEW\" label be used?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.4
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.379
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The return should be referred to the senior pharmacist and a separate dated note should be recorded referencing the original serial number.",
+                "The original H1 register entry should not be altered or deleted."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The return should be referred to the senior pharmacist and a separate dated note should be recorded referencing the original serial number.",
+                  "reason": "The context states that returns of Schedule H1 medicines are referred to the senior pharmacist and any return is recorded as a separate dated note referencing the original serial number.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The original H1 register entry should not be altered or deleted.",
+                  "reason": "The context explicitly says the original H1 register entry is never altered or deleted.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the return regarding the senior pharmacist and the H1 register entry?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the return regarding the senior pharmacist and the H1 register entry?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken for the return according to the instructions?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.0
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.781
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The out-of-range temperature reading should be referred to the senior pharmacist immediately."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The out-of-range temperature reading should be referred to the senior pharmacist immediately.",
+                  "reason": "The context explicitly states: \"Refer any out-of-range reading to the senior pharmacist immediately.\"",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with an out-of-range temperature reading?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with an out‑of‑range temperature reading?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with an out-of-range temperature reading?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.1
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.787
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "A customer can buy on credit and pay later.",
+                "The sale must receive owner approval.",
+                "The customer's name must be recorded in the credit ledger at the time of sale.",
+                "The customer's phone number must be recorded in the credit ledger at the time of sale.",
+                "The sale amount must be recorded in the credit ledger at the time of sale."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "A customer can buy on credit and pay later.",
+                  "reason": "The context states that sales on credit are possible, requiring owner approval, which implies customers can purchase on credit and pay later.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The sale must receive owner approval.",
+                  "reason": "The context explicitly says sales on credit require owner approval.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The customer's name must be recorded in the credit ledger at the time of sale.",
+                  "reason": "The context directs that the customer's name be recorded in the credit ledger at the time of sale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The customer's phone number must be recorded in the credit ledger at the time of sale.",
+                  "reason": "The context directs that the customer's phone number be recorded in the credit ledger at the time of sale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The sale amount must be recorded in the credit ledger at the time of sale.",
+                  "reason": "The context directs that the sale amount be recorded in the credit ledger at the time of sale.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can a customer buy on credit and pay later, and what information must be recorded?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can a customer buy on credit and pay later, and what information must be recorded?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can a customer buy on credit and pay later, and what information must be recorded?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 16.7
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.989
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The seller cannot sell a strip that expires in two months.",
+                "According to SOP-05 §3, products must be removed from sale at the three-month cutoff."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The seller cannot sell a strip that expires in two months.",
+                  "reason": "SOP-05 §3 states that the standard removal cutoff is three months before expiry, so items with only two months remaining must be removed from sale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "According to SOP-05 §3, products must be removed from sale at the three-month cutoff.",
+                  "reason": "The context explicitly says that at the three-month cutoff staff remove the product from sale as per SOP-05 §3.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you sell a strip that expires in two months?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you sell a strip that expires in two months?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you sell a strip that expires in two months?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 33.2
+    }
+  ]
+}

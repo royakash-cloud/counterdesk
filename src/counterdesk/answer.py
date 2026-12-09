@@ -17,6 +17,9 @@ load_dotenv()
 MODEL = os.getenv("COUNTERDESK_MODEL", "qwen/qwen3.8-27b")
 # Milestone 10b: router on gpt-oss-20b, 25/25 valid JSON vs qwen 17/25 (scripts/diag_router_json.py)
 ROUTER_MODEL = os.getenv("COUNTERDESK_ROUTER_MODEL", "openai/gpt-oss-20b")
+ANSWER_MODEL = os.getenv("COUNTERDESK_ANSWER_MODEL", MODEL)  # Milestone 10b: set COUNTERDESK_ANSWER_MODEL to try another
+# Milestone 10b cascade: retries go here when the answer model fails (set to "" to retry on the same model)
+ANSWER_FALLBACK = os.getenv("COUNTERDESK_ANSWER_FALLBACK", "openai/gpt-oss-20b")
 RETRY_TEMPERATURES = (0.0, 0.3, 0.6)  # later tries add a little randomness to escape bad starts
 MAX_TOKENS = 600  # an SOP answer is short; caps runaway looping output (seen in Milestone 7)
 CITATION_GROUP = re.compile(r"\s*\[(?:SOP-\d{2}\s*§\d+[,;\s]*)+\]")  # e.g. " [SOP-08 §3, SOP-02 §3]"
@@ -78,15 +81,20 @@ def reasoning_settings(model: str) -> dict:
 
 
 def call_structured(messages: list[dict], schema: type[BaseModel], name: str,
-                    check: Callable[[str], str | None] | None = None, model: str = MODEL):
+                    check: Callable[[str], str | None] | None = None, model: str = MODEL,
+                    fallback: str | None = None):
     """Strict-JSON call that must match `schema`, retrying on json_validate_failed, or when the
     optional `check(content)` returns a problem (e.g. the answer switched into Chinese).
 
     Returns (response, attempts). reasoning_format="hidden" because Groq requires parsed or hidden
     with JSON mode; in diag_model_error.py it cut json_validate_failed from 4/9 to 1/9.
     """
+    if fallback:  # Milestone 10b cascade: first try on `model`, retries on the fallback model
+        plan = [(model, RETRY_TEMPERATURES[0])] + [(fallback, t) for t in RETRY_TEMPERATURES[:2]]
+    else:
+        plan = [(model, t) for t in RETRY_TEMPERATURES]
     last_error = None
-    for attempt, temperature in enumerate(RETRY_TEMPERATURES, start=1):
+    for attempt, (model, temperature) in enumerate(plan, start=1):  # `model` = this attempt's model
         with langfuse.start_as_current_observation(
             as_type="generation", name=f"llm.{name}", model=MODEL, input=messages,
             model_parameters={"temperature": temperature}, metadata={"attempt": attempt},
@@ -133,7 +141,8 @@ def check_answer(content: str) -> str | None:
 
 def call_model(messages: list[dict]):
     """Strict-JSON Answer call with the answer-text check. Returns (response, attempts)."""
-    return call_structured(messages, Answer, "answer", check=check_answer)
+    return call_structured(messages, Answer, "answer", check=check_answer, model=ANSWER_MODEL,
+                           fallback=ANSWER_FALLBACK)
 
 
 def clean_answer_text(text: str) -> str:

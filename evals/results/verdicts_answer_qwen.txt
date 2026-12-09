@@ -1,0 +1,270 @@
+﻿Eval: evals\results\answer_eval_2026-12-09_answer-qwen_faithfulness-relevancy.json
+
+====================================================================================================
+q07  scores: {'faithfulness': 0.667, 'relevancy': 0.446}
+  QUESTION: The distributor delivered tablets that expire in four months
+  SEARCHED: What is the procedure for handling tablets delivered by the distributor that expire in four months?
+  ANSWER:
+      Do not accept the stock. Return the items with the delivery person or note them on the invoice
+      for return, as the expiry is less than six months. You may only accept them if the senior
+      pharmacist has approved them for a known fast-moving need.
+  CHUNKS GIVEN: SOP-05 ┬º5, SOP-05 ┬º3, SOP-09 ┬º3, SOP-09 ┬º1, SOP-08 ┬º4
+  REFERENCE:
+      Do not accept stock with less than six months to expiry unless the senior pharmacist approves
+      it for a known fast-moving need. Return it with the delivery person or note it on the invoice
+      for return.
+  --- faithfulness ---
+    claims found in the answer:
+      - The stock should not be accepted.
+      - The items should be returned with the delivery person or noted on the invoice for return
+      because the expiry is less than six months.
+      - Acceptance is allowed only if the senior pharmacist has approved the items for a known fast-
+      moving need.
+    verdict per claim (1 = supported by the chunks):
+      [0] The stock should not be accepted.
+          reason: The context specifies that stock with less than six months to expiry should not be
+          accepted only unless the senior pharmacist approves it for a known fastΓÇæmoving need; it
+          does not state a blanket rule that all stock should not be accepted.
+      [1] The items should be returned with the delivery person or noted on the invoice for return
+      because the expiry is less than six months.
+          reason: The context explicitly says to return shortΓÇæexpiry items with the delivery person
+          or note them on the invoice for return.
+      [1] Acceptance is allowed only if the senior pharmacist has approved the items for a known
+      fast-moving need.
+          reason: The context states that stock with less than six months to expiry may be accepted
+          only if the senior pharmacist has approved it for a known fastΓÇæmoving need.
+  --- relevancy ---
+      generated question: What should be done with stock that has less than six months until expiry?
+      (noncommittal: 0)
+      generated question: What actions should be taken regarding stock with less than six months
+      until expiry?   (noncommittal: 0)
+      generated question: What should be done with stock that has less than six months until expiry?
+      (noncommittal: 0)
+
+====================================================================================================
+q09  scores: {'faithfulness': 0.667, 'relevancy': 0.872}
+  QUESTION: The prescription has no doctor registration number but I know the doctor well
+  SEARCHED: What is the procedure for handling a prescription that lacks a doctor's registration number, even if the doctor is known to the staff?
+  ANSWER:
+      Do not dispense the medicine. Even if you know the doctor well, the registration number is
+      mandatory. You must refer the prescription to the senior pharmacist to resolve the issue with
+      the prescriber.
+  CHUNKS GIVEN: SOP-01 ┬º2, SOP-08 ┬º2, SOP-02 ┬º4, SOP-02 ┬º2, SOP-01 ┬º1
+  REFERENCE:
+      Do not dispense, even if the prescriber is familiar. The registration number must be on every
+      prescription; refer it to the senior pharmacist to resolve with the prescriber.
+  --- faithfulness ---
+    claims found in the answer:
+      - The medicine must not be dispensed.
+      - The registration number is mandatory even if the doctor is known well.
+      - The prescription must be referred to the senior pharmacist to resolve the issue with the
+      prescriber.
+    verdict per claim (1 = supported by the chunks):
+      [0] The medicine must not be dispensed.
+          reason: The context only requires nonΓÇædispensing when specific problems exist (e.g.,
+          missing registration number, unclear details), not in all cases.
+      [1] The registration number is mandatory even if the doctor is known well.
+          reason: The SOP states the registration number must appear on each prescription and that
+          dispensing is prohibited if it is missing, even when the prescriber is familiar.
+      [1] The prescription must be referred to the senior pharmacist to resolve the issue with the
+      prescriber.
+          reason: Both SOPΓÇæ01 ┬º2 and SOPΓÇæ08 ┬º2 require that prescriptions with missing or unclear
+          details be referred to the senior pharmacist for resolution with the prescriber.
+  --- relevancy ---
+      generated question: What should you do if a prescription lacks a registration number?
+      (noncommittal: 0)
+      generated question: What should you do if a prescription lacks a registration number?
+      (noncommittal: 0)
+      generated question: What should you do if a prescription lacks the required registration
+      number?   (noncommittal: 0)
+
+====================================================================================================
+q17  scores: {'faithfulness': 1.0, 'relevancy': 0.605}
+  QUESTION: Is a modified-release tablet interchangeable with the immediate-release one?
+  SEARCHED: Is a modified-release tablet interchangeable with the immediate-release one?
+  ANSWER:
+      No, immediate-release and modified-release products must not be treated as interchangeable
+      merely because their ingredient names and strengths match. The senior pharmacist must check
+      all active ingredients, strength, dosage form, and release type before considering an
+      alternative.
+  CHUNKS GIVEN: SOP-03 ┬º2, SOP-03 ┬º5, SOP-04 ┬º4, SOP-03 ┬º1, SOP-03 ┬º3
+  REFERENCE:
+      No. Modified-release and immediate-release products must not be treated as interchangeable
+      just because the ingredient and strength match. The senior pharmacist checks ingredients,
+      strength, dosage form and release type.
+  --- faithfulness ---
+    claims found in the answer:
+      - Immediate-release products and modified-release products must not be treated as
+      interchangeable solely because ingredient names and strengths match.
+      - A senior pharmacist must check all active ingredients, strength, dosage form, and release
+      type before considering an alternative.
+    verdict per claim (1 = supported by the chunks):
+      [1] Immediate-release products and modified-release products must not be treated as
+      interchangeable solely because ingredient names and strengths match.
+          reason: The context explicitly states that immediate-release and modified-release products
+          must not be treated as interchangeable merely because their ingredient names and strengths
+          match.
+      [1] A senior pharmacist must check all active ingredients, strength, dosage form, and release
+      type before considering an alternative.
+          reason: The context specifies that the senior pharmacist checks all active ingredients,
+          strength, dosage form and release type before considering an alternative.
+  --- relevancy ---
+      generated question: Can immediate-release and modified-release products be considered
+      interchangeable if their ingredient names and strengths match?   (noncommittal: 0)
+      generated question: Can immediate-release and modified-release products be considered
+      interchangeable if their ingredient names and strengths match?   (noncommittal: 0)
+      generated question: Can immediate-release and modified-release products be considered
+      interchangeable if their ingredient names and strengths match?   (noncommittal: 0)
+
+====================================================================================================
+q19  scores: {'faithfulness': 1.0, 'relevancy': 0.552}
+  QUESTION: When do we use the DO NOT SELL awaiting review label?
+  SEARCHED: When do we use the DO NOT SELL awaiting review label?
+  ANSWER:
+      Use the label when temperatures exceed labelled limits, freezing is suspected, or the
+      temperature history is uncertain. Segregate the stock under appropriate storage conditions and
+      record the products, batches, quantities, temperatures, and exposure times.
+  CHUNKS GIVEN: SOP-04 ┬º4, SOP-01 ┬º2, SOP-09 ┬º2, SOP-09 ┬º1, SOP-03 ┬º4
+  REFERENCE:
+      When temperatures went outside the labelled limits, freezing is suspected or the temperature
+      history is uncertain: segregate the stock under proper storage, label it DO NOT SELL -
+      AWAITING REVIEW, and record products, batches, quantities, temperatures and exposure times for
+      the senior pharmacist's decision.
+  --- faithfulness ---
+    claims found in the answer:
+      - The label is used when temperatures exceed labelled limits, freezing is suspected, or the
+      temperature history is uncertain.
+      - The stock is segregated under appropriate storage conditions and the products, batches,
+      quantities, temperatures, and exposure times are recorded.
+    verdict per claim (1 = supported by the chunks):
+      [1] The label is used when temperatures exceed labelled limits, freezing is suspected, or the
+      temperature history is uncertain.
+          reason: The context states that if temperatures exceed labelled limits, freezing is
+          suspected, or temperature history is uncertain, the stock must be segregated and labeled
+          "DO NOT SELLΓÇöAWAITING REVIEW."
+      [1] The stock is segregated under appropriate storage conditions and the products, batches,
+      quantities, temperatures, and exposure times are recorded.
+          reason: The context specifies that under those conditions the stock must be segregated
+          under appropriate storage conditions and that products, batches, quantities, temperatures,
+          and known exposure times must be recorded (with unknown details marked explicitly).
+  --- relevancy ---
+      generated question: When should the label be used and what information must be recorded for
+      the stock?   (noncommittal: 0)
+      generated question: When should the label be used and what information must be recorded for
+      the stock?   (noncommittal: 0)
+      generated question: When should the label be used and what information must be recorded for
+      the stock?   (noncommittal: 0)
+
+====================================================================================================
+q05  scores: {'faithfulness': 0.5, 'relevancy': 0.399}
+  QUESTION: The software price is higher than the price printed on the box
+  SEARCHED: Why is the software price higher than the price printed on the box?
+  ANSWER:
+      Use the lower of the two prices (the pack MRP) for the sale and report the mismatch to the
+      senior pharmacist for correction.
+  CHUNKS GIVEN: SOP-10 ┬º2, SOP-10 ┬º1, SOP-10 ┬º3, SOP-10 ┬º6, SOP-03 ┬º5
+  REFERENCE:
+      Never charge above the MRP printed on the pack. Use the lower of the two prices for the sale
+      and report the mismatch to the senior pharmacist for correction.
+  --- faithfulness ---
+    claims found in the answer:
+      - The lower of the two prices (the pack MRP) should be used for the sale.
+      - The mismatch should be reported to the senior pharmacist for correction.
+    verdict per claim (1 = supported by the chunks):
+      [0] The lower of the two prices (the pack MRP) should be used for the sale.
+          reason: The context says to use the lower of the two prices, which could be either the
+          pack MRP or the software price; it does not state that the pack MRP is always the lower
+          price.
+      [1] The mismatch should be reported to the senior pharmacist for correction.
+          reason: The context explicitly instructs that any price mismatch be reported to the senior
+          pharmacist for correction.
+  --- relevancy ---
+      generated question: What should be done when there is a price mismatch?   (noncommittal: 0)
+      generated question: What should be done when there is a price mismatch between the pack MRP
+      and the sale price?   (noncommittal: 0)
+      generated question: What should be done when there is a price mismatch?   (noncommittal: 0)
+
+====================================================================================================
+q14  scores: {'faithfulness': 0.75, 'relevancy': 0.434}
+  QUESTION: bill chara medicine ferot dite esechhe
+  SEARCHED: A customer has returned medicine without a bill; what is the procedure?
+  ANSWER:
+      Receive the item but do not promise a refund or resale. Refer the return to the senior
+      pharmacist. Only add the stock back to the software balance after the senior pharmacist
+      approves it for resale.
+  CHUNKS GIVEN: SOP-06 ┬º1, SOP-07 ┬º3, SOP-06 ┬º6, SOP-10 ┬º1, SOP-08 ┬º5
+  REFERENCE:
+      Returns without a bill from this shop are referred to the senior pharmacist. You may receive
+      the item but must not promise a refund or resale.
+  --- faithfulness ---
+    claims found in the answer:
+      - The item is received.
+      - No promise of a refund or resale is made.
+      - The return is referred to the senior pharmacist.
+      - The stock is added back to the software balance only after the senior pharmacist approves
+      the stock for resale.
+    verdict per claim (1 = supported by the chunks):
+      [1] The item is received.
+          reason: The SOP states that junior staff may receive the returned item, indicating that
+          the item is indeed received.
+      [1] No promise of a refund or resale is made.
+          reason: The SOP explicitly requires staff not to promise a refund or resale before
+          checking, so the statement is directly supported.
+      [0] The return is referred to the senior pharmacist.
+          reason: The SOP only says returns without a bill are referred to the senior pharmacist; it
+          does not say all returns are referred, so this cannot be directly inferred.
+      [1] The stock is added back to the software balance only after the senior pharmacist approves
+      the stock for resale.
+          reason: The SOP specifies that stock goes back into the software balance only when the
+          senior pharmacist has approved the item for resale.
+  --- relevancy ---
+      generated question: What steps should be taken when receiving a returned item?
+      (noncommittal: 0)
+      generated question: What should be done when receiving an item that may be returned for
+      resale?   (noncommittal: 0)
+      generated question: What should be done when receiving a returned item?   (noncommittal: 0)
+
+====================================================================================================
+q26  scores: {'faithfulness': 0.333, 'relevancy': 0.72}
+  QUESTION: Can I sell a strip that expires in two months?
+  SEARCHED: Can I sell a strip that expires in two months?
+  ANSWER:
+      No, you cannot sell it. The standard removal cutoff is three months before expiry. Since this
+      strip expires in two months, it must be removed from the sale shelf and placed in the separate
+      near-expiry return area pending the head/senior pharmacist's decision.
+  CHUNKS GIVEN: SOP-05 ┬º4, SOP-06 ┬º2, SOP-05 ┬º2, SOP-05 ┬º3, SOP-09 ┬º3
+  REFERENCE:
+      No. The standard removal cutoff is three months before expiry, so a strip with two months left
+      must be taken off sale and placed in the near-expiry return area for the head/senior
+      pharmacist's decision.
+  --- faithfulness ---
+    claims found in the answer:
+      - The strip cannot be sold.
+      - The standard removal cutoff is three months before expiry.
+      - The strip expires in two months.
+      - The strip must be removed from the sale shelf.
+      - The strip must be placed in the separate near-expiry return area.
+      - The placement is pending the head or senior pharmacist's decision.
+    verdict per claim (1 = supported by the chunks):
+      [0] The strip cannot be sold.
+          reason: The context describes removal at the cutoff but does not state that a strip cannot
+          be sold in general.
+      [1] The standard removal cutoff is three months before expiry.
+          reason: The context explicitly states that the standard removal cutoff is three months
+          before expiry.
+      [0] The strip expires in two months.
+          reason: No information about a specific strip's expiry time is provided in the context.
+      [0] The strip must be removed from the sale shelf.
+          reason: Removal is required only at the threeΓÇæmonth cutoff; the statement does not specify
+          that condition, so it cannot be directly inferred.
+      [0] The strip must be placed in the separate near-expiry return area.
+          reason: Placement in the nearΓÇæexpiry return area is required only after removal at the
+          cutoff and pending a decision; the statement lacks that context.
+      [1] The placement is pending the head or senior pharmacist's decision.
+          reason: The context states that after removal the product is placed in the nearΓÇæexpiry
+          return area pending the head/senior pharmacist's decision.
+  --- relevancy ---
+      generated question: Can the strip be sold?   (noncommittal: 0)
+      generated question: Can the strip be sold?   (noncommittal: 0)
+      generated question: Can the strip be sold?   (noncommittal: 0)
+

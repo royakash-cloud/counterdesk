@@ -13,7 +13,7 @@ import time
 from datetime import date
 
 import counterdesk.graph as graph
-from counterdesk.answer import MODEL
+from counterdesk.answer import ANSWER_MODEL
 from counterdesk.knowledge import PROJECT_ROOT
 from counterdesk.tracing import langfuse
 
@@ -45,7 +45,7 @@ def main():
 
     questions = json.loads(GOLDEN.read_text(encoding="utf-8"))
     records = []
-    print(f"Run: {args.label}   top_k: {graph.TOP_K}   questions: {len(questions)}\n")
+    print(f"Run: {args.label}   answer model: {ANSWER_MODEL}   top_k: {graph.TOP_K}   questions: {len(questions)}\n")
     for q in questions:
         start = time.perf_counter()
         s = graph.ask(q["question"])
@@ -72,7 +72,7 @@ def main():
     out = EVALS / "results" / f"answers_{date.today().isoformat()}_{args.label}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     payload = {"label": args.label, "date": date.today().isoformat(), "top_k": graph.TOP_K,
-               "model": MODEL, "records": records}
+               "model": ANSWER_MODEL, "records": records}
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
     statuses = {}

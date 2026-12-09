@@ -1,0 +1,227 @@
+﻿Eval: evals\results\answer_eval_2026-12-09_answer-gptoss_faithfulness-relevancy.json
+
+====================================================================================================
+q07  scores: {'faithfulness': 0.0, 'relevancy': 0.571}
+  QUESTION: The distributor delivered tablets that expire in four months
+  SEARCHED: What is the procedure for handling tablets delivered by the distributor that expire in four months?
+  ANSWER:
+      Accept the tablets only after obtaining senior pharmacist approval, as the stock has less than
+      six months to expiry.
+  CHUNKS GIVEN: SOP-05 ┬º5, SOP-05 ┬º3, SOP-09 ┬º3, SOP-09 ┬º1, SOP-08 ┬º4
+  REFERENCE:
+      Do not accept stock with less than six months to expiry unless the senior pharmacist approves
+      it for a known fast-moving need. Return it with the delivery person or note it on the invoice
+      for return.
+  --- faithfulness ---
+    claims found in the answer:
+      - The tablets should be accepted only after senior pharmacist approval is obtained.
+      - The stock has less than six months until expiry.
+    verdict per claim (1 = supported by the chunks):
+      [0] The tablets should be accepted only after senior pharmacist approval is obtained.
+          reason: The context states that stock with less than six months to expiry should not be
+          accepted unless the senior pharmacist approves it, but it does not say that all tablets
+          require senior pharmacist approval before acceptance.
+      [0] The stock has less than six months until expiry.
+          reason: The context provides a policy about handling stock with less than six months to
+          expiry, but it does not specify that the current stock actually has less than six months
+          remaining.
+  --- relevancy ---
+      generated question: What must be obtained before accepting the tablets?   (noncommittal: 0)
+      generated question: What must be obtained before accepting the tablets?   (noncommittal: 0)
+      generated question: What condition must be met before accepting the tablets?   (noncommittal:
+      0)
+
+====================================================================================================
+q09  scores: {'faithfulness': 0.5, 'relevancy': 0.517}
+  QUESTION: The prescription has no doctor registration number but I know the doctor well
+  SEARCHED: What is the procedure for handling a prescription that lacks a doctor's registration number, even if the doctor is known to the staff?
+  ANSWER:
+      Do not dispense. Refer the prescription to the senior pharmacist for resolution with the
+      prescriber.
+  CHUNKS GIVEN: SOP-01 ┬º2, SOP-08 ┬º2, SOP-02 ┬º4, SOP-02 ┬º2, SOP-01 ┬º1
+  REFERENCE:
+      Do not dispense, even if the prescriber is familiar. The registration number must be on every
+      prescription; refer it to the senior pharmacist to resolve with the prescriber.
+  --- faithfulness ---
+    claims found in the answer:
+      - Do not dispense the medication.
+      - The prescription should be referred to the senior pharmacist for resolution with the
+      prescriber.
+    verdict per claim (1 = supported by the chunks):
+      [0] Do not dispense the medication.
+          reason: The context specifies not to dispense only when specific issues are present (e.g.,
+          missing registration number, unclear details), not that medication should never be
+          dispensed.
+      [1] The prescription should be referred to the senior pharmacist for resolution with the
+      prescriber.
+          reason: The context repeatedly states that prescriptions with missing or unclear details
+          must be referred to the senior pharmacist for resolution with the prescriber.
+  --- relevancy ---
+      generated question: What action should be taken regarding the prescription?   (noncommittal:
+      0)
+      generated question: What action should be taken regarding the prescription?   (noncommittal:
+      0)
+      generated question: What should be done with the prescription?   (noncommittal: 0)
+
+====================================================================================================
+q17  scores: {'faithfulness': 0.5, 'relevancy': 0.988}
+  QUESTION: Is a modified-release tablet interchangeable with the immediate-release one?
+  SEARCHED: Is a modified-release tablet interchangeable with the immediate-release one?
+  ANSWER:
+      No, a modifiedΓÇærelease tablet is not interchangeable with an immediateΓÇærelease one.
+  CHUNKS GIVEN: SOP-03 ┬º2, SOP-03 ┬º5, SOP-04 ┬º4, SOP-03 ┬º1, SOP-03 ┬º3
+  REFERENCE:
+      No. Modified-release and immediate-release products must not be treated as interchangeable
+      just because the ingredient and strength match. The senior pharmacist checks ingredients,
+      strength, dosage form and release type.
+  --- faithfulness ---
+    claims found in the answer:
+      - The answer is no.
+      - A modified-release tablet is not interchangeable with an immediate-release tablet.
+    verdict per claim (1 = supported by the chunks):
+      [0] The answer is no.
+          reason: The context does not provide any question or answer to which "The answer is no"
+          could refer, so it cannot be inferred.
+      [1] A modified-release tablet is not interchangeable with an immediate-release tablet.
+          reason: The SOP explicitly states that immediate-release and modified-release products
+          must not be treated as interchangeable.
+  --- relevancy ---
+      generated question: Is a modified-release tablet interchangeable with an immediate-release
+      tablet?   (noncommittal: 0)
+      generated question: Is a modified-release tablet interchangeable with an immediate-release
+      tablet?   (noncommittal: 0)
+      generated question: Is a modifiedΓÇærelease tablet interchangeable with an immediateΓÇærelease
+      one?   (noncommittal: 0)
+
+====================================================================================================
+q19  scores: {'faithfulness': 0.75, 'relevancy': 0.943}
+  QUESTION: When do we use the DO NOT SELL awaiting review label?
+  SEARCHED: When do we use the DO NOT SELL awaiting review label?
+  ANSWER:
+      Use the "DO NOT SELLΓÇöAWAITING REVIEW" label when a productΓÇÖs temperature has exceeded its
+      labelled limits, when freezing is suspected, or when the temperature history is uncertain.
+      Record the details and await senior pharmacist review before release.
+  CHUNKS GIVEN: SOP-04 ┬º4, SOP-01 ┬º2, SOP-09 ┬º2, SOP-09 ┬º1, SOP-03 ┬º4
+  REFERENCE:
+      When temperatures went outside the labelled limits, freezing is suspected or the temperature
+      history is uncertain: segregate the stock under proper storage, label it DO NOT SELL -
+      AWAITING REVIEW, and record products, batches, quantities, temperatures and exposure times for
+      the senior pharmacist's decision.
+  --- faithfulness ---
+    claims found in the answer:
+      - The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when a product's temperature has exceeded
+      the labelled limits.
+      - The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when freezing is suspected.
+      - The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when the temperature history is uncertain.
+      - The details are recorded and senior pharmacist review is awaited before product release.
+    verdict per claim (1 = supported by the chunks):
+      [1] The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when a product's temperature has exceeded
+      the labelled limits.
+          reason: The context explicitly states that if temperatures exceed labelled limits, the
+          stock should be segregated and labeled "DO NOT SELLΓÇöAWAITING REVIEW."
+      [1] The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when freezing is suspected.
+          reason: The context mentions that when freezing is suspected, the stock must be segregated
+          and labeled "DO NOT SELLΓÇöAWAITING REVIEW."
+      [1] The "DO NOT SELLΓÇöAWAITING REVIEW" label is used when the temperature history is uncertain.
+          reason: The context indicates that if the temperature history is uncertain, the stock
+          should be segregated and labeled "DO NOT SELLΓÇöAWAITING REVIEW."
+      [0] The details are recorded and senior pharmacist review is awaited before product release.
+          reason: While the context says details are recorded, it only states that the senior
+          pharmacist uses manufacturer advice to document release, not that a review is awaited
+          before release.
+  --- relevancy ---
+      generated question: When should the "DO NOT SELLΓÇöAWAITING REVIEW" label be used?
+      (noncommittal: 0)
+      generated question: When should the "DO NOT SELLΓÇöAWAITING REVIEW" label be used?
+      (noncommittal: 0)
+      generated question: When should the "DO NOT SELLΓÇöAWAITING REVIEW" label be used?
+      (noncommittal: 0)
+
+====================================================================================================
+q05  scores: {'faithfulness': 1.0, 'relevancy': 0.38}
+  QUESTION: The software price is higher than the price printed on the box
+  SEARCHED: Why is the software price higher than the price printed on the box?
+  ANSWER:
+      Use the lower price (the printed MRP) for the sale and report the mismatch to the senior
+      pharmacist for correction.
+  CHUNKS GIVEN: SOP-10 ┬º2, SOP-10 ┬º1, SOP-10 ┬º3, SOP-10 ┬º6, SOP-03 ┬º5
+  REFERENCE:
+      Never charge above the MRP printed on the pack. Use the lower of the two prices for the sale
+      and report the mismatch to the senior pharmacist for correction.
+  --- faithfulness ---
+    claims found in the answer:
+      - The lower price (the printed MRP) should be used for the sale.
+      - The mismatch should be reported to the senior pharmacist for correction.
+    verdict per claim (1 = supported by the chunks):
+      [1] The lower price (the printed MRP) should be used for the sale.
+          reason: The context states that if the software price and the pack MRP differ, the lower
+          of the two should be used for the sale.
+      [1] The mismatch should be reported to the senior pharmacist for correction.
+          reason: The context instructs that any price mismatch between software price and pack MRP
+          must be reported to the senior pharmacist for correction.
+  --- relevancy ---
+      generated question: What should be done when there is a price mismatch?   (noncommittal: 0)
+      generated question: What should be done when there is a price mismatch?   (noncommittal: 0)
+      generated question: What should be done when there is a price mismatch?   (noncommittal: 0)
+
+====================================================================================================
+q14  scores: {'faithfulness': 1.0, 'relevancy': 0.536}
+  QUESTION: bill chara medicine ferot dite esechhe
+  SEARCHED: A customer is returning medicine without a bill; what is the procedure?
+  ANSWER:
+      Return the medicine to the senior pharmacist for review. Do not promise a refund or resale
+      until the senior pharmacist has examined the item.
+  CHUNKS GIVEN: SOP-06 ┬º1, SOP-07 ┬º3, SOP-08 ┬º5, SOP-10 ┬º1, SOP-06 ┬º5
+  REFERENCE:
+      Returns without a bill from this shop are referred to the senior pharmacist. You may receive
+      the item but must not promise a refund or resale.
+  --- faithfulness ---
+    claims found in the answer:
+      - The medicine should be returned to the senior pharmacist for review.
+      - A refund or resale should not be promised until the senior pharmacist has examined the item.
+    verdict per claim (1 = supported by the chunks):
+      [1] The medicine should be returned to the senior pharmacist for review.
+          reason: The SOP states that returns without a bill are referred to the senior pharmacist
+          and that items should be handed over to the pharmacist for returns and dispensing errors,
+          implying the medicine is returned to the senior pharmacist for review.
+      [1] A refund or resale should not be promised until the senior pharmacist has examined the
+      item.
+          reason: The SOP explicitly says junior staff must not promise a refund or resale before
+          checking the item, which is performed by the senior pharmacist, so the statement follows
+          directly from the context.
+  --- relevancy ---
+      generated question: What should be done with the medicine before promising a refund or resale?
+      (noncommittal: 0)
+      generated question: What should be done with the medicine before promising a refund or resale?
+      (noncommittal: 0)
+      generated question: What should be done with the medicine before promising a refund or resale?
+      (noncommittal: 0)
+
+====================================================================================================
+q26  scores: {'faithfulness': 1.0, 'relevancy': 0.989}
+  QUESTION: Can I sell a strip that expires in two months?
+  SEARCHED: Can I sell a strip that expires in two months?
+  ANSWER:
+      No, you cannot sell a strip that expires in two months. According to SOP-05 ┬º3, products must
+      be removed from sale at the threeΓÇæmonth cutoff.
+  CHUNKS GIVEN: SOP-05 ┬º4, SOP-06 ┬º2, SOP-05 ┬º2, SOP-05 ┬º3, SOP-09 ┬º3
+  REFERENCE:
+      No. The standard removal cutoff is three months before expiry, so a strip with two months left
+      must be taken off sale and placed in the near-expiry return area for the head/senior
+      pharmacist's decision.
+  --- faithfulness ---
+    claims found in the answer:
+      - The seller cannot sell a strip that expires in two months.
+      - According to SOP-05 ┬º3, products must be removed from sale at the three-month cutoff.
+    verdict per claim (1 = supported by the chunks):
+      [1] The seller cannot sell a strip that expires in two months.
+          reason: SOP-05 ┬º3 states that the standard removal cutoff is three months before expiry,
+          so items with only two months remaining must be removed from sale.
+      [1] According to SOP-05 ┬º3, products must be removed from sale at the three-month cutoff.
+          reason: The context explicitly says that at the three-month cutoff staff remove the
+          product from sale as per SOP-05 ┬º3.
+  --- relevancy ---
+      generated question: Can you sell a strip that expires in two months?   (noncommittal: 0)
+      generated question: Can you sell a strip that expires in two months?   (noncommittal: 0)
+      generated question: Can you sell a strip that expires in two months?   (noncommittal: 0)
+
