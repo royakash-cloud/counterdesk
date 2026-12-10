@@ -9,16 +9,15 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "chromadb>=1.5.9",
+    "fastapi>=0.166.0",
     "fastembed>=0.9.1",
     "fastmcp>=4.2.7",
     "groq>=1.7.0",
     "langfuse>=5.3.0",
     "langgraph>=1.2.25",
     "python-dotenv>=1.2.4",
-    "ragas>=0.4.4",
     "rank-bm25>=0.2.2",
-    "rapidfuzz>=3.14.7",
-    "sentence-transformers>=6.3.0",
+    "uvicorn>=0.55.0",
 ]
 
 [project.scripts]
@@ -32,6 +31,15 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+# Milestone 12: eval-only libraries (they pull in torch); never installed in the Docker image or CI
+eval = [
+    "ragas>=0.4.4",
+    "rapidfuzz>=3.14.7",
+    "sentence-transformers>=6.3.0",
+]
+
+[tool.uv]
+default-groups = ["dev", "eval"]  # locally, uv run keeps everything as before
 
 [tool.pytest.ini_options]
 markers = ["eval: needs the local Chroma index and embedding model"]

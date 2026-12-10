@@ -1,0 +1,14 @@
+# never send secrets or local state into the image
+.env
+.env.*
+.venv
+.git
+.pytest_cache
+**/__pycache__
+data/chroma
+data/feedback.jsonl
+# not needed to run the app
+evals
+scripts
+tests
+docs
