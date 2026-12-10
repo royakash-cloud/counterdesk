@@ -1,23 +1,29 @@
 """Embed SOP chunks and rank them against a question."""
+import os
 from functools import lru_cache
 
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 
 from counterdesk.knowledge import load_sop, prepare_embedding_texts, split_sop
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 
+CACHE_DIR = os.getenv("COUNTERDESK_MODEL_CACHE")  # Milestone 12: Docker bakes the model files into the image
+
+
 @lru_cache(maxsize=1)
-def get_model() -> SentenceTransformer:
-    """Load the embedding model once and reuse it."""
-    return SentenceTransformer(MODEL_NAME)
+def get_model() -> TextEmbedding:
+    """Load the embedding model once and reuse it. Milestone 12: the same MiniLM model through ONNX
+    (fastembed) instead of torch, so the app fits a 512 MB host; checked by scripts/compare_embedders.py."""
+    return TextEmbedding(model_name=MODEL_NAME, cache_dir=CACHE_DIR)
 
 
 def embed(texts: list[str]) -> np.ndarray:
     """Return one length-1 (normalised) vector per text."""
-    return get_model().encode(texts, normalize_embeddings=True, convert_to_numpy=True)
+    vectors = np.asarray(list(get_model().embed(list(texts))), dtype=np.float32)
+    return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
 
 @lru_cache(maxsize=1)
