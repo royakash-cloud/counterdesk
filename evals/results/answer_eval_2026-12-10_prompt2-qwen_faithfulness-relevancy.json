@@ -1,0 +1,566 @@
+{
+  "answers_file": "evals\\results\\answers_2026-12-09_prompt2-qwen.json",
+  "answers_label": "prompt2-qwen",
+  "top_k": 5,
+  "judge": "openai/gpt-oss-120b",
+  "judge_settings": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "max_retries": 3
+  },
+  "metrics": [
+    "faithfulness",
+    "relevancy"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": 0.857,
+      "n": 7,
+      "errors": 0
+    },
+    "relevancy": {
+      "mean": 0.429,
+      "n": 7,
+      "errors": 0
+    }
+  },
+  "results": [
+    {
+      "id": "q15",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.359
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The prescriber's name and address are included in the H1 register.",
+                "The patient's name is included in the H1 register.",
+                "The medicine name and the quantity supplied are included in the H1 register.",
+                "The supply date is included in the H1 register.",
+                "A serial number for traceability is included in the H1 register."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The prescriber's name and address are included in the H1 register.",
+                  "reason": "The context states that designated staff record the prescriber's name and address in the H1 register before handing over the medicine.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The patient's name is included in the H1 register.",
+                  "reason": "The context specifies that the patient's name is recorded in the H1 register at dispensing.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The medicine name and the quantity supplied are included in the H1 register.",
+                  "reason": "The context indicates that the medicine name and quantity supplied are recorded in the H1 register.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The supply date is included in the H1 register.",
+                  "reason": "The context mentions that the supply date is recorded in the H1 register for traceability.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "A serial number for traceability is included in the H1 register.",
+                  "reason": "The context states that a serial number for traceability is recorded in the H1 register.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What information must be included on a prescription label?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 14.0
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.577
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Immediate-release and modified-release products must not be treated as interchangeable solely because ingredient names and strengths match.",
+                "The senior pharmacist must check all active ingredients, strength, dosage form, and release type before considering an alternative.",
+                "Junior staff must refer the request to the senior pharmacist.",
+                "Junior staff must not independently substitute the medicine."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Immediate-release and modified-release products must not be treated as interchangeable solely because ingredient names and strengths match.",
+                  "reason": "The context explicitly states that immediate-release and modified-release products must not be treated as interchangeable merely because their ingredient names and strengths match.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist must check all active ingredients, strength, dosage form, and release type before considering an alternative.",
+                  "reason": "The context specifies that the senior pharmacist checks all active ingredients, strength, dosage form and release type before considering an alternative.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Junior staff must refer the request to the senior pharmacist.",
+                  "reason": "The context says that when a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Junior staff must not independently substitute the medicine.",
+                  "reason": "The context clearly states that junior staff must not independently substitute the prescribed medicine.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can immediate-release and modified-release products be treated as interchangeable if their ingredient names and strengths match?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can immediate-release and modified-release products be treated as interchangeable if their ingredient names and strengths match?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can immediate-release and modified-release products be considered interchangeable solely based on matching ingredient names and strengths?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.3
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.115
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The label is used when temperatures exceed labelled limits, when freezing is suspected, or when the temperature history is uncertain.",
+                "The stock is segregated under appropriate storage conditions and the label \"DO NOT SELL—AWAITING REVIEW\" is applied.",
+                "Products, batches, quantities, temperatures, and known exposure times are recorded, and any unknown details are explicitly marked.",
+                "The senior pharmacist decides on release, return, or disposal based on manufacturer advice.",
+                "Re-cooling alone does not authorize sale."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The label is used when temperatures exceed labelled limits, when freezing is suspected, or when the temperature history is uncertain.",
+                  "reason": "The context explicitly states that if temperatures exceed labelled limits, freezing is suspected, or temperature history is uncertain, the label is used.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The stock is segregated under appropriate storage conditions and the label \"DO NOT SELL—AWAITING REVIEW\" is applied.",
+                  "reason": "The context directs that stock be segregated under appropriate storage conditions and labeled \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Products, batches, quantities, temperatures, and known exposure times are recorded, and any unknown details are explicitly marked.",
+                  "reason": "The context specifies recording of products, batches, quantities, temperatures, known exposure times, and explicit marking of unknown details.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist decides on release, return, or disposal based on manufacturer advice.",
+                  "reason": "The context notes that the senior pharmacist uses product-specific manufacturer advice to document release, return, or disposal.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Re-cooling alone does not authorize sale.",
+                  "reason": "The context clearly states that re-cooling alone does not authorise sale.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when temperatures exceed labelled limits, freezing is suspected, or the temperature history is uncertain?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when temperatures exceed labelled limits, freezing is suspected, or the temperature history is uncertain?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when temperatures exceed labelled limits, freezing is suspected, or the temperature history is uncertain?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 17.5
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 0.495
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The pharmacist accepts the return.",
+                "The pharmacist asks for the bill and the reason for the return.",
+                "The pharmacist records the return as a separate dated note that references the original serial number.",
+                "The pharmacist refers the return to the senior pharmacist for approval before any resale or stock adjustment."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The pharmacist accepts the return.",
+                  "reason": "The context states that returns are referred to the senior pharmacist, but it does not explicitly say that the pharmacist accepts the return.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The pharmacist asks for the bill and the reason for the return.",
+                  "reason": "The procedure to ask for the bill and reason is described, but it is not specified that the pharmacist, as opposed to other staff, performs this action.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The pharmacist records the return as a separate dated note that references the original serial number.",
+                  "reason": "The context explicitly says that any return is recorded as a separate dated note referencing the original serial number; while it does not name the pharmacist, this action is part of the return process and can be inferred to be performed by the pharmacist.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The pharmacist refers the return to the senior pharmacist for approval before any resale or stock adjustment.",
+                  "reason": "The context indicates that returns are referred to the senior pharmacist and that stock is adjusted only after senior pharmacist approval, implying the pharmacist must refer the return for approval before resale or stock changes.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when processing a return?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when processing a return?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when processing a return?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 33.4
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.495
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The out‑of‑range reading is recorded.",
+                "The senior pharmacist is notified immediately.",
+                "A \"DO NOT SELL—AWAITING REVIEW\" label is applied to any affected stock.",
+                "The senior pharmacist decides on release, return, or disposal of the affected products."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The out‑of‑range reading is recorded.",
+                  "reason": "SOP-04 §2 states that staff record the current, minimum and maximum readings daily and refer any out-of-range reading to the senior pharmacist, implying the out-of-range reading is recorded.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist is notified immediately.",
+                  "reason": "Both SOP-04 §2 and SOP-04 §3 require that any out-of-range reading or power failure be referred/notified to the senior pharmacist immediately.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "A \"DO NOT SELL—AWAITING REVIEW\" label is applied to any affected stock.",
+                  "reason": "SOP-04 §4 specifies that stock with temperatures exceeding limits must be segregated and labeled \"DO NOT SELL—AWAITING REVIEW.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist decides on release, return, or disposal of the affected products.",
+                  "reason": "SOP-04 §4 states that the senior pharmacist uses product‑specific manufacturer advice to document release, return, or disposal of affected stock.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What actions should be taken when an out‑of‑range reading is recorded?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when an out-of-range reading is recorded?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What actions should be taken when an out‑of‑range reading is recorded for a medication?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 24.8
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.484
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The sale must not be processed.",
+                "Sales on credit require owner approval.",
+                "Owner approval must be obtained before proceeding.",
+                "The customer's name, phone number, and amount must be recorded in the software's credit ledger at the time of sale."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The sale must not be processed.",
+                  "reason": "The context does not state that any sale must be prohibited; it only gives procedures for credit sales and returns.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "Sales on credit require owner approval.",
+                  "reason": "The context explicitly says, \"Sales on credit require owner approval.\"",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Owner approval must be obtained before proceeding.",
+                  "reason": "Since credit sales require owner approval, it follows that owner approval must be obtained before proceeding with such sales.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The customer's name, phone number, and amount must be recorded in the software's credit ledger at the time of sale.",
+                  "reason": "The context directly instructs to \"Record the customer's name, phone number and amount in the software's credit ledger at the time of sale.\"",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken for a sale on credit, including any required approvals and information to record?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken and what information must be recorded for a sale on credit?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken and what information must be recorded for a sale on credit?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 23.1
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.476
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The item that expires in two months cannot be sold.",
+                "The item must be removed from the sale shelf and placed in the separate near‑expiry return area.",
+                "The item must be recorded in the inventory and billing software.",
+                "The head or senior pharmacist will make the final decision on the item."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The item that expires in two months cannot be sold.",
+                  "reason": "The policy states that products are removed from sale at the standard cutoff of three months before expiry, so an item expiring in two months would already be removed and thus cannot be sold.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The item must be removed from the sale shelf and placed in the separate near‑expiry return area.",
+                  "reason": "According to the SOP, at the three‑month cutoff staff remove the product from sale and place it in the near‑expiry return area pending further decision, which applies to items expiring in two months.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The item must be recorded in the inventory and billing software.",
+                  "reason": "Recording in the inventory and billing software is specified for expired items found on the sale shelf, not for items removed at the near‑expiry cutoff.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The head or senior pharmacist will make the final decision on the item.",
+                  "reason": "The SOP states that after removal to the near‑expiry return area, the final decision is pending the head/senior pharmacist's decision.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can the item be sold?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can the item be sold?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can the item be sold?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 25.4
+    }
+  ]
+}

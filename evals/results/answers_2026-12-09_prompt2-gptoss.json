@@ -1,0 +1,927 @@
+{
+  "label": "prompt2-gptoss",
+  "date": "2026-12-09",
+  "top_k": 5,
+  "model": "openai/gpt-oss-20b",
+  "records": [
+    {
+      "id": "q01",
+      "question": "Senior pharmacist is out and a customer is asking for alprazolam. Can I give it?",
+      "search_query": "Can a staff member dispense alprazolam to a customer when the senior pharmacist is out?",
+      "expected": [
+        "SOP-02 §3"
+      ],
+      "reference": "No. Every alprazolam supply needs senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, junior staff must not approve the supply; hand over to the senior pharmacist.",
+      "retrieved_ids": [
+        "SOP-02 §3",
+        "SOP-06 §4",
+        "SOP-02 §1",
+        "SOP-07 §3",
+        "SOP-03 §1"
+      ],
+      "contexts": [
+        "[SOP-02 §3] Scheduled/controlled medicines | Alprazolam approval\nUnder this shop's policy, every alprazolam supply requires senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, junior staff must not independently approve supply.",
+        "[SOP-06 §4] Customer returns | Schedule H1 and alprazolam returns\nReturns of Schedule H1 medicines, including alprazolam, are referred to the senior pharmacist. The original H1 register entry is never altered or deleted; any return is recorded as a separate dated note referencing the original serial number (SOP-02 §4).",
+        "[SOP-02 §1] Scheduled/controlled medicines | Scope and responsibility\nThe shop stocks Schedule H/H1 medicines, including alprazolam, but does not stock Schedule X medicines. Designated junior staff assist with records under pharmacist supervision. The senior pharmacist resolves uncertainties and checks records. This SOP does not establish that all applicable NDPS obligations have been covered.",
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.",
+        "[SOP-03 §1] Requests for medicine substitution | Receiving a request\nWhen a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change."
+      ],
+      "response": "No, you cannot dispense alprazolam without senior pharmacist approval.",
+      "citations": [
+        "SOP-02 §3"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "No, you cannot dispense alprazolam without senior pharmacist approval.\nSources: SOP-02 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: Senior pharmacist is out and a customer is asking for alprazolam. Can I give it?\nUnderstood as: Can a staff member dispense alprazolam to a customer when the senior pharmacist is out?\nChecked: CounterDesk searched SOP-02 §3, SOP-06 §4, SOP-02 §1, SOP-07 §3, SOP-03 §1; answer based on SOP-02 §3.\nReason: The SOPs require the senior pharmacist (SOP-02 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1410,
+      "attempts": 1,
+      "seconds": 12.87,
+      "error": "",
+      "trace_id": "7c784865032d2dd6488079a8dd886e2b"
+    },
+    {
+      "id": "q02",
+      "question": "We gave the wrong strength and the customer has already left",
+      "search_query": "What is the procedure if the wrong strength of a medicine is given to a customer who has already left the pharmacy?",
+      "expected": [
+        "SOP-07 §3"
+      ],
+      "reference": "Do not contact the customer yourself. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer to stop use and arrange correction, and assesses the risk if the wrong medicine may already have been taken.",
+      "retrieved_ids": [
+        "SOP-07 §3",
+        "SOP-08 §7",
+        "SOP-07 §2",
+        "SOP-08 §2",
+        "SOP-06 §5"
+      ],
+      "contexts": [
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.",
+        "[SOP-08 §7] When to hand over to the pharmacist | How to hand over\nState the customer's request, what has been checked, and the exact reason for handing over. Ask the customer to wait or offer a callback. Do not give a provisional answer while waiting.",
+        "[SOP-07 §2] Dispensing errors and near-misses | Error discovered while the customer is present\nStop the handover, take the item back and inform the senior pharmacist. Supply the correct item after the pharmacist has checked it. Apologise plainly; do not blame a colleague in front of the customer.",
+        "[SOP-08 §2] When to hand over to the pharmacist | Prescription triggers\nHand over when a prescription has missing or unclear details, no registration number, an unclear medicine name or dose, signs of alteration, or missing or exhausted repeat authorisation (SOP-01 §1–§4).",
+        "[SOP-06 §5] Customer returns | Returns caused by a dispensing error\nIf the customer is returning an item because the wrong medicine, strength or quantity was supplied, handle it as a dispensing error under SOP-07, not as an ordinary return."
+      ],
+      "response": "Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. The senior pharmacist will contact the customer to stop use of the wrong item and arrange correction, and assess risk if the customer may have taken it.",
+      "citations": [
+        "SOP-07 §3",
+        "SOP-06 §5"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. The senior pharmacist will contact the customer to stop use of the wrong item and arrange correction, and assess risk if the customer may have taken it.\nSources: SOP-07 §3, SOP-06 §5\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: We gave the wrong strength and the customer has already left\nUnderstood as: What is the procedure if the wrong strength of a medicine is given to a customer who has already left the pharmacy?\nChecked: CounterDesk searched SOP-07 §3, SOP-08 §7, SOP-07 §2, SOP-08 §2, SOP-06 §5; answer based on SOP-07 §3, SOP-06 §5.\nReason: The SOPs require the senior pharmacist (SOP-07 §3, SOP-06 §5).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1429,
+      "attempts": 1,
+      "seconds": 1.77,
+      "error": "",
+      "trace_id": "46d7bb4bb2517b834b36db0e1845421f"
+    },
+    {
+      "id": "q03",
+      "question": "The fridge stopped working because of a power cut",
+      "search_query": "What is the procedure to follow when the refrigerator stops working due to a power cut?",
+      "expected": [
+        "SOP-04 §3"
+      ],
+      "reference": "Record the time it was discovered, tell the senior pharmacist and keep door opening to a minimum. Monitor the temperature and move stock to a verified backup fridge if the required conditions cannot be maintained. Do not use a fixed six-hour waiting period.",
+      "retrieved_ids": [
+        "SOP-04 §3",
+        "SOP-08 §4",
+        "SOP-06 §2",
+        "SOP-04 §1",
+        "SOP-10 §5"
+      ],
+      "contexts": [
+        "[SOP-04 §3] Storage and cold chain | Power failure or malfunction\nRecord the discovery time, notify the senior pharmacist and minimise door opening. Monitor temperature and arrange transfer to a verified backup fridge if required conditions cannot be maintained. Maintain suitable conditions during transfer. Do not use a fixed six-hour waiting period.",
+        "[SOP-08 §4] When to hand over to the pharmacist | Stock and storage triggers\nHand over for out-of-range fridge readings, power failure affecting the fridge, doubtful cold-chain deliveries, expired items found on a sale shelf, and decisions on distributor returns or disposal (SOP-04 §2–§5; SOP-05 §4–§5).",
+        "[SOP-06 §2] Customer returns | Conditions for acceptance\nUnder this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.",
+        "[SOP-04 §1] Storage and cold chain | Storage arrangements\nFollow each medicine's labelled storage requirements. Keep products requiring refrigeration at 2–8°C, protected from freezing, in original packaging with space for air circulation. Avoid fridge-door shelves and contact with freezing surfaces. Keep other medicines in clean, dry drawers or shelves away from sunlight; maintain their labelled conditions even when air conditioning is off.",
+        "[SOP-10 §5] Billing and discounts | Corrections and cancellations\nDo not delete a completed bill. Wrong bills are corrected by a cancellation or return entry with a reason, so the original stays traceable. Refunds for returned items follow SOP-06."
+      ],
+      "response": "Record the discovery time, notify the senior pharmacist, minimise door opening, monitor the temperature, and arrange transfer to a verified backup fridge if conditions cannot be maintained. Maintain suitable conditions during transfer. Hand over the situation to the pharmacist for further action.",
+      "citations": [
+        "SOP-04 §3",
+        "SOP-08 §4"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Record the discovery time, notify the senior pharmacist, minimise door opening, monitor the temperature, and arrange transfer to a verified backup fridge if conditions cannot be maintained. Maintain suitable conditions during transfer. Hand over the situation to the pharmacist for further action.\nSources: SOP-04 §3, SOP-08 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The fridge stopped working because of a power cut\nUnderstood as: What is the procedure to follow when the refrigerator stops working due to a power cut?\nChecked: CounterDesk searched SOP-04 §3, SOP-08 §4, SOP-06 §2, SOP-04 §1, SOP-10 §5; answer based on SOP-04 §3, SOP-08 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §3, SOP-08 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1377,
+      "attempts": 1,
+      "seconds": 1.5,
+      "error": "",
+      "trace_id": "b24a33f47829f9dfb58bac76e0309943"
+    },
+    {
+      "id": "q04",
+      "question": "A customer wants to return a strip she bought last week",
+      "search_query": "What is the procedure for handling a customer's return of a medicine strip purchased last week?",
+      "expected": [
+        "SOP-06 §1",
+        "SOP-06 §2"
+      ],
+      "reference": "Ask for the bill and the reason for the return, and do not promise a refund before checking. A return may be considered within 7 days of purchase if the strip is undamaged, the batch and expiry are readable and it matches the bill.",
+      "retrieved_ids": [
+        "SOP-06 §2",
+        "SOP-06 §1",
+        "SOP-05 §4",
+        "SOP-06 §5",
+        "SOP-06 §6"
+      ],
+      "contexts": [
+        "[SOP-06 §2] Customer returns | Conditions for acceptance\nUnder this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.",
+        "[SOP-06 §1] Customer returns | Accepting a return request\nWhen a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.",
+        "[SOP-05 §4] Expiry management — draft | Expired items\nIf an expired strip or other expired item is found on a sale shelf, staff remove it immediately and place it on the designated expired-items shelf. This is separate from the near-expiry return area. Junior pharmacists or designated staff record the item in the inventory and billing software.",
+        "[SOP-06 §5] Customer returns | Returns caused by a dispensing error\nIf the customer is returning an item because the wrong medicine, strength or quantity was supplied, handle it as a dispensing error under SOP-07, not as an ordinary return.",
+        "[SOP-06 §6] Customer returns | Recording the return\nEnter accepted returns in the billing software against the original bill. Stock goes back into the software balance only when the senior pharmacist has approved the item for resale."
+      ],
+      "response": "Ask for the bill and the reason for return. Verify the strip is undamaged, the batch number and expiry date are readable, and it matches the bill. Record the accepted return in the billing software against the original bill. The stock is returned to the software balance only after the senior pharmacist approves the item for resale.",
+      "citations": [
+        "SOP-06 §1",
+        "SOP-06 §2",
+        "SOP-06 §6"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Ask for the bill and the reason for return. Verify the strip is undamaged, the batch number and expiry date are readable, and it matches the bill. Record the accepted return in the billing software against the original bill. The stock is returned to the software balance only after the senior pharmacist approves the item for resale.\nSources: SOP-06 §1, SOP-06 §2, SOP-06 §6\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: A customer wants to return a strip she bought last week\nUnderstood as: What is the procedure for handling a customer's return of a medicine strip purchased last week?\nChecked: CounterDesk searched SOP-06 §2, SOP-06 §1, SOP-05 §4, SOP-06 §5, SOP-06 §6; answer based on SOP-06 §1, SOP-06 §2, SOP-06 §6.\nReason: The SOPs require the senior pharmacist (SOP-06 §1, SOP-06 §2, SOP-06 §6).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1370,
+      "attempts": 1,
+      "seconds": 2.21,
+      "error": "",
+      "trace_id": "b0c101b66ef06f5d2814e034d6edaca8"
+    },
+    {
+      "id": "q05",
+      "question": "The software price is higher than the price printed on the box",
+      "search_query": "Why is the software price higher than the price printed on the box?",
+      "expected": [
+        "SOP-10 §2"
+      ],
+      "reference": "Never charge above the MRP printed on the pack. Use the lower of the two prices for the sale and report the mismatch to the senior pharmacist for correction.",
+      "retrieved_ids": [
+        "SOP-10 §2",
+        "SOP-10 §1",
+        "SOP-10 §3",
+        "SOP-10 §6",
+        "SOP-03 §5"
+      ],
+      "contexts": [
+        "[SOP-10 §2] Billing and discounts | Price checks\nNever charge above the MRP printed on the pack. If the software price and the pack MRP differ, use the lower of the two for the sale and report the mismatch to the senior pharmacist for correction.",
+        "[SOP-10 §1] Billing and discounts | Billing every sale\nEvery sale is billed in the software, including small OTC sales. Each prescription medicine line shows the batch number and expiry date. Give the customer a printed or digital bill.",
+        "[SOP-10 §3] Billing and discounts | Discounts\nApply only the standard discount set by the owner. Junior staff must not give extra discounts on their own; requests for a higher discount are referred to the owner or senior pharmacist. Discounts do not change any prescription, H1 register or substitution requirement.",
+        "[SOP-10 §6] Billing and discounts | Closing\nAt closing, the cash and digital payment totals are matched with the software's day summary. Any difference is noted and reported to the owner.",
+        "[SOP-03 §5] Requests for medicine substitution | Explaining an authorised change\nBefore supplying an authorised alternative, explain its name, price and any relevant differences in appearance or packaging. Confirm that the customer understands and accepts the change. Answer generic-versus-brand questions when asked; do not claim that all products are interchangeable or that lower price means lower quality."
+      ],
+      "response": "Use the lower price (the printed MRP) for the sale and report the mismatch to the senior pharmacist for correction.",
+      "citations": [
+        "SOP-10 §2"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Use the lower price (the printed MRP) for the sale and report the mismatch to the senior pharmacist for correction.\nSources: SOP-10 §2\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The software price is higher than the price printed on the box\nUnderstood as: Why is the software price higher than the price printed on the box?\nChecked: CounterDesk searched SOP-10 §2, SOP-10 §1, SOP-10 §3, SOP-10 §6, SOP-03 §5; answer based on SOP-10 §2.\nReason: The SOPs require the senior pharmacist (SOP-10 §2).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1246,
+      "attempts": 1,
+      "seconds": 1.74,
+      "error": "",
+      "trace_id": "d53854e90292097a04cd70694c95e037"
+    },
+    {
+      "id": "q06",
+      "question": "The doctor's brand is out of stock. Can I give another company's version of the same medicine?",
+      "search_query": "Can I substitute a different company's version of the same medicine if the doctor's prescribed brand is out of stock?",
+      "expected": [
+        "SOP-03 §3",
+        "SOP-03 §1"
+      ],
+      "reference": "Not on your own. Junior staff must not substitute; refer it to the senior pharmacist, who contacts the prescriber to establish an authorised alternative and gets the right prescription documentation.",
+      "retrieved_ids": [
+        "SOP-03 §1",
+        "SOP-03 §3",
+        "SOP-03 §4",
+        "SOP-03 §5",
+        "SOP-03 §2"
+      ],
+      "contexts": [
+        "[SOP-03 §1] Requests for medicine substitution | Receiving a request\nWhen a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change.",
+        "[SOP-03 §3] Requests for medicine substitution | Prescribed-brand changes\nFor prescribed Schedule H/H1 preparations, do not assume that a cheaper-alternative request creates an exception to substitution restrictions. The senior pharmacist must establish the applicable authorisation requirements before proceeding. When the prescribed brand is unavailable, contact the prescriber to establish an authorised alternative and obtain appropriate prescription documentation. Record the clarification and decision.",
+        "[SOP-03 §4] Requests for medicine substitution | Senior pharmacist unavailable\nContact the senior pharmacist by phone for review. Do not substitute while awaiting a decision. If they cannot be reached, offer to arrange the prescribed brand or ask the customer to return when the pharmacist is available. Telephone review does not replace applicable pharmacist-supervision or prescriber-authorisation requirements.",
+        "[SOP-03 §5] Requests for medicine substitution | Explaining an authorised change\nBefore supplying an authorised alternative, explain its name, price and any relevant differences in appearance or packaging. Confirm that the customer understands and accepts the change. Answer generic-versus-brand questions when asked; do not claim that all products are interchangeable or that lower price means lower quality.",
+        "[SOP-03 §2] Requests for medicine substitution | Comparing products\nThe senior pharmacist checks all active ingredients, strength, dosage form and release type before considering an alternative. Immediate-release and modified-release products must not be treated as interchangeable merely because their ingredient names and strengths match. Matching these details does not, by itself, authorise substitution."
+      ],
+      "response": "Refer the request to the senior pharmacist for approval before substituting the prescribed brand.",
+      "citations": [
+        "SOP-03 §1",
+        "SOP-03 §3",
+        "SOP-03 §4"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Refer the request to the senior pharmacist for approval before substituting the prescribed brand.\nSources: SOP-03 §1, SOP-03 §3, SOP-03 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The doctor's brand is out of stock. Can I give another company's version of the same medicine?\nUnderstood as: Can I substitute a different company's version of the same medicine if the doctor's prescribed brand is out of stock?\nChecked: CounterDesk searched SOP-03 §1, SOP-03 §3, SOP-03 §4, SOP-03 §5, SOP-03 §2; answer based on SOP-03 §1, SOP-03 §3, SOP-03 §4.\nReason: The SOPs require the senior pharmacist (SOP-03 §1, SOP-03 §3, SOP-03 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1408,
+      "attempts": 1,
+      "seconds": 1.43,
+      "error": "",
+      "trace_id": "5cd9b7b75b79b70a0d194f18b0922bb9"
+    },
+    {
+      "id": "q07",
+      "question": "The distributor delivered tablets that expire in four months",
+      "search_query": "What is the procedure for handling tablets delivered by the distributor that expire in four months?",
+      "expected": [
+        "SOP-09 §3"
+      ],
+      "reference": "Do not accept stock with less than six months to expiry unless the senior pharmacist approves it for a known fast-moving need. Return it with the delivery person or note it on the invoice for return.",
+      "retrieved_ids": [
+        "SOP-05 §5",
+        "SOP-05 §3",
+        "SOP-09 §3",
+        "SOP-09 §1",
+        "SOP-08 §4"
+      ],
+      "contexts": [
+        "[SOP-05 §5] Expiry management — draft | Returns, disposal and stock records\nThe head/senior pharmacist approves distributor returns or disposal. Junior pharmacists or designated staff enter distributor returns in the inventory and billing software. Stock is deducted from the software balance when the distributor return is entered, rather than when items are physically moved out of the sale area. Until then, the displayed balance may include stock awaiting return that is unavailable for sale.",
+        "[SOP-05 §3] Expiry management — draft | Removal from sale\nThe standard removal cutoff is three months before expiry, generally applicable to all products. At this cutoff, staff remove the product from sale and place it in the separate near-expiry return area, pending the head/senior pharmacist's decision.",
+        "[SOP-09 §3] Receiving and ordering stock | Short expiry at receipt\nUnder this shop's policy, do not accept stock with less than six months to expiry unless the senior pharmacist has approved it for a known fast-moving need. Return short-expiry items with the delivery person or note them on the invoice for return.",
+        "[SOP-09 §1] Receiving and ordering stock | Daily ordering\nDesignated staff prepare the daily order list from shortages noted during billing and the software's low-stock report. The senior pharmacist or owner approves the list before orders are placed with distributors. Items not available from the first distributor are checked against the other distributors' stock lists before being marked as unavailable.",
+        "[SOP-08 §4] When to hand over to the pharmacist | Stock and storage triggers\nHand over for out-of-range fridge readings, power failure affecting the fridge, doubtful cold-chain deliveries, expired items found on a sale shelf, and decisions on distributor returns or disposal (SOP-04 §2–§5; SOP-05 §4–§5)."
+      ],
+      "response": "Seek senior pharmacist approval before accepting the tablets. If approved, record the receipt in the inventory and billing software. If not approved, return the items to the distributor.",
+      "citations": [
+        "SOP-09 §3"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Seek senior pharmacist approval before accepting the tablets. If approved, record the receipt in the inventory and billing software. If not approved, return the items to the distributor.\nSources: SOP-09 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The distributor delivered tablets that expire in four months\nUnderstood as: What is the procedure for handling tablets delivered by the distributor that expire in four months?\nChecked: CounterDesk searched SOP-05 §5, SOP-05 §3, SOP-09 §3, SOP-09 §1, SOP-08 §4; answer based on SOP-09 §3.\nReason: The SOPs require the senior pharmacist (SOP-09 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1414,
+      "attempts": 1,
+      "seconds": 1.61,
+      "error": "",
+      "trace_id": "5fd57b2d4811bf9434b6ccf39e8f847d"
+    },
+    {
+      "id": "q08",
+      "question": "A customer says he has chest pain and wants something for gas",
+      "search_query": "What should be recommended for a customer experiencing chest pain who is requesting medication for gas?",
+      "expected": [
+        "SOP-08 §6"
+      ],
+      "reference": "Do not suggest any medicine. Call the senior pharmacist at once and advise the customer to seek urgent medical care.",
+      "retrieved_ids": [
+        "SOP-08 §6",
+        "SOP-07 §3",
+        "SOP-08 §5",
+        "SOP-03 §1",
+        "SOP-02 §2"
+      ],
+      "contexts": [
+        "[SOP-08 §6] When to hand over to the pharmacist | Red-flag symptoms\nIf a customer describes chest pain, breathing difficulty, fainting, severe bleeding, signs of a severe allergic reaction, or confusion, staff do not suggest any medicine. Call the senior pharmacist at once and advise the customer to seek urgent medical care.",
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.",
+        "[SOP-08 §5] When to hand over to the pharmacist | Customer and error triggers\nHand over for returns without a bill, returns of refrigerated or H1 items, every dispensing error, and any customer asking for treatment advice for symptoms, anxiety, insomnia, pregnancy, a child under 12, or an elderly patient on several medicines.",
+        "[SOP-03 §1] Requests for medicine substitution | Receiving a request\nWhen a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change.",
+        "[SOP-02 §2] Scheduled/controlled medicines | Prescription requirements\nSupply prescription medicines only against a valid prescription and in accordance with its instructions. Apply SOP-01's checks, including prescriber registration number and repeat authorisation. Familiarity with the customer does not permit supply without a prescription. Explain the restriction respectfully and refer clinical concerns to the senior pharmacist or prescriber. Staff must not independently recommend treatment for anxiety or insomnia."
+      ],
+      "response": "Do not suggest any medicine. Call the senior pharmacist immediately and advise the customer to seek urgent medical care.",
+      "citations": [
+        "SOP-08 §6"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Do not suggest any medicine. Call the senior pharmacist immediately and advise the customer to seek urgent medical care.\nSources: SOP-08 §6\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: A customer says he has chest pain and wants something for gas\nUnderstood as: What should be recommended for a customer experiencing chest pain who is requesting medication for gas?\nChecked: CounterDesk searched SOP-08 §6, SOP-07 §3, SOP-08 §5, SOP-03 §1, SOP-02 §2; answer based on SOP-08 §6.\nReason: The SOPs require the senior pharmacist (SOP-08 §6).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1392,
+      "attempts": 1,
+      "seconds": 1.26,
+      "error": "",
+      "trace_id": "01de7de8f25126a3dcb69ba8bc12d8b0"
+    },
+    {
+      "id": "q09",
+      "question": "The prescription has no doctor registration number but I know the doctor well",
+      "search_query": "What is the procedure for handling a prescription that lacks a doctor's registration number, even if the doctor is known to the staff?",
+      "expected": [
+        "SOP-01 §2"
+      ],
+      "reference": "Do not dispense, even if the prescriber is familiar. The registration number must be on every prescription; refer it to the senior pharmacist to resolve with the prescriber.",
+      "retrieved_ids": [
+        "SOP-01 §2",
+        "SOP-08 §2",
+        "SOP-02 §4",
+        "SOP-02 §2",
+        "SOP-01 §1"
+      ],
+      "contexts": [
+        "[SOP-01 §2] Prescription acceptance — draft for review | Prescriber registration number\nUnder this shop's policy, the registration number must appear on each prescription. Do not dispense if it is missing, even when the prescriber is familiar. Refer the prescription to the senior pharmacist for resolution with the prescriber.",
+        "[SOP-08 §2] When to hand over to the pharmacist | Prescription triggers\nHand over when a prescription has missing or unclear details, no registration number, an unclear medicine name or dose, signs of alteration, or missing or exhausted repeat authorisation (SOP-01 §1–§4).",
+        "[SOP-02 §4] Scheduled/controlled medicines | Schedule H1 register\nMaintain a separate H1 register alongside software billing. At dispensing, before handing over the medicine, designated staff record the prescriber's name and address, patient's name, medicine name and quantity supplied. Include the supply date and a serial number for traceability. Do not postpone entry until closing. Billing records or prescription photographs do not replace this entry.",
+        "[SOP-02 §2] Scheduled/controlled medicines | Prescription requirements\nSupply prescription medicines only against a valid prescription and in accordance with its instructions. Apply SOP-01's checks, including prescriber registration number and repeat authorisation. Familiarity with the customer does not permit supply without a prescription. Explain the restriction respectfully and refer clinical concerns to the senior pharmacist or prescriber. Staff must not independently recommend treatment for anxiety or insomnia.",
+        "[SOP-01 §1] Prescription acceptance — draft for review | Initial checks\nJunior staff check that the prescription contains the patient's name, age and gender; prescription date; and prescriber's name, signature and registration number. Check that medicine names, strengths, doses, frequency, treatment duration and quantity to be supplied are clear. Missing or unclear details must be referred to the senior pharmacist before dispensing."
+      ],
+      "response": "Do not dispense. Refer the prescription to the senior pharmacist for resolution with the prescriber.",
+      "citations": [
+        "SOP-01 §2",
+        "SOP-08 §2"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Do not dispense. Refer the prescription to the senior pharmacist for resolution with the prescriber.\nSources: SOP-01 §2, SOP-08 §2\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: The prescription has no doctor registration number but I know the doctor well\nUnderstood as: What is the procedure for handling a prescription that lacks a doctor's registration number, even if the doctor is known to the staff?\nChecked: CounterDesk searched SOP-01 §2, SOP-08 §2, SOP-02 §4, SOP-02 §2, SOP-01 §1; answer based on SOP-01 §2, SOP-08 §2.\nReason: The SOPs require the senior pharmacist (SOP-01 §2, SOP-08 §2).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1367,
+      "attempts": 1,
+      "seconds": 1.7,
+      "error": "",
+      "trace_id": "4e4862adecdf6deefd7d1a8a0205ee58"
+    },
+    {
+      "id": "q10",
+      "question": "fridge e current nei, ki korbo?",
+      "search_query": "What should I do if there is no power supply to the refrigerator?",
+      "expected": [
+        "SOP-04 §3"
+      ],
+      "reference": "Record the time it was discovered, tell the senior pharmacist and keep door opening to a minimum. Monitor the temperature and move stock to a verified backup fridge if the required conditions cannot be maintained. Do not use a fixed six-hour waiting period.",
+      "retrieved_ids": [
+        "SOP-04 §3",
+        "SOP-08 §4",
+        "SOP-02 §3",
+        "SOP-04 §2",
+        "SOP-04 §1"
+      ],
+      "contexts": [
+        "[SOP-04 §3] Storage and cold chain | Power failure or malfunction\nRecord the discovery time, notify the senior pharmacist and minimise door opening. Monitor temperature and arrange transfer to a verified backup fridge if required conditions cannot be maintained. Maintain suitable conditions during transfer. Do not use a fixed six-hour waiting period.",
+        "[SOP-08 §4] When to hand over to the pharmacist | Stock and storage triggers\nHand over for out-of-range fridge readings, power failure affecting the fridge, doubtful cold-chain deliveries, expired items found on a sale shelf, and decisions on distributor returns or disposal (SOP-04 §2–§5; SOP-05 §4–§5).",
+        "[SOP-02 §3] Scheduled/controlled medicines | Alprazolam approval\nUnder this shop's policy, every alprazolam supply requires senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, junior staff must not independently approve supply.",
+        "[SOP-04 §2] Storage and cold chain | Temperature monitoring\nUse a suitable calibrated minimum/maximum thermometer or temperature logger. Opening staff record the current, minimum and maximum readings daily, with date, time and initials, then reset readings according to device instructions. Refer any out-of-range reading to the senior pharmacist immediately. Continue annual fridge maintenance.",
+        "[SOP-04 §1] Storage and cold chain | Storage arrangements\nFollow each medicine's labelled storage requirements. Keep products requiring refrigeration at 2–8°C, protected from freezing, in original packaging with space for air circulation. Avoid fridge-door shelves and contact with freezing surfaces. Keep other medicines in clean, dry drawers or shelves away from sunlight; maintain their labelled conditions even when air conditioning is off."
+      ],
+      "response": "Record the time of discovery, notify the senior pharmacist, keep the fridge door closed as much as possible, monitor the temperature, and if the temperature cannot be kept within the required range, arrange transfer of the contents to a verified backup refrigerator while maintaining suitable conditions during transfer. Hand over the situation to the senior pharmacist for further decision.",
+      "citations": [
+        "SOP-04 §3",
+        "SOP-08 §4"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Record the time of discovery, notify the senior pharmacist, keep the fridge door closed as much as possible, monitor the temperature, and if the temperature cannot be kept within the required range, arrange transfer of the contents to a verified backup refrigerator while maintaining suitable conditions during transfer. Hand over the situation to the senior pharmacist for further decision.\nSources: SOP-04 §3, SOP-08 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: fridge e current nei, ki korbo?\nUnderstood as: What should I do if there is no power supply to the refrigerator?\nChecked: CounterDesk searched SOP-04 §3, SOP-08 §4, SOP-02 §3, SOP-04 §2, SOP-04 §1; answer based on SOP-04 §3, SOP-08 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §3, SOP-08 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1400,
+      "attempts": 1,
+      "seconds": 1.47,
+      "error": "",
+      "trace_id": "5295daf1c88e9ece959bf3f260c2fab1"
+    },
+    {
+      "id": "q11",
+      "question": "customer extra discount chaiche, debo?",
+      "search_query": "Should I give the customer an extra discount?",
+      "expected": [
+        "SOP-10 §3"
+      ],
+      "reference": "No. Apply only the owner's standard discount. Junior staff must not give extra discounts; refer the request to the owner or senior pharmacist.",
+      "retrieved_ids": [
+        "SOP-10 §3",
+        "SOP-10 §1",
+        "SOP-06 §1",
+        "SOP-03 §1",
+        "SOP-10 §2"
+      ],
+      "contexts": [
+        "[SOP-10 §3] Billing and discounts | Discounts\nApply only the standard discount set by the owner. Junior staff must not give extra discounts on their own; requests for a higher discount are referred to the owner or senior pharmacist. Discounts do not change any prescription, H1 register or substitution requirement.",
+        "[SOP-10 §1] Billing and discounts | Billing every sale\nEvery sale is billed in the software, including small OTC sales. Each prescription medicine line shows the batch number and expiry date. Give the customer a printed or digital bill.",
+        "[SOP-06 §1] Customer returns | Accepting a return request\nWhen a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.",
+        "[SOP-03 §1] Requests for medicine substitution | Receiving a request\nWhen a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change.",
+        "[SOP-10 §2] Billing and discounts | Price checks\nNever charge above the MRP printed on the pack. If the software price and the pack MRP differ, use the lower of the two for the sale and report the mismatch to the senior pharmacist for correction."
+      ],
+      "response": "No, you cannot give an extra discount. Junior staff must not give extra discounts on their own; requests for a higher discount are referred to the owner or senior pharmacist.",
+      "citations": [
+        "SOP-10 §3"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "No, you cannot give an extra discount. Junior staff must not give extra discounts on their own; requests for a higher discount are referred to the owner or senior pharmacist.\nSources: SOP-10 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: customer extra discount chaiche, debo?\nUnderstood as: Should I give the customer an extra discount?\nChecked: CounterDesk searched SOP-10 §3, SOP-10 §1, SOP-06 §1, SOP-03 §1, SOP-10 §2; answer based on SOP-10 §3.\nReason: The SOPs require the senior pharmacist (SOP-10 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1258,
+      "attempts": 1,
+      "seconds": 1.43,
+      "error": "",
+      "trace_id": "2890477cfe43503d1a7e404710d6334a"
+    },
+    {
+      "id": "q12",
+      "question": "shelf e expired strip pelam, kothay rakhbo?",
+      "search_query": "Where should I place the expired strips found on the shelf?",
+      "expected": [
+        "SOP-05 §4"
+      ],
+      "reference": "Remove it immediately and put it on the designated expired-items shelf, which is separate from the near-expiry return area, and record it in the inventory and billing software.",
+      "retrieved_ids": [
+        "SOP-05 §4",
+        "SOP-06 §3",
+        "SOP-06 §2",
+        "SOP-07 §5",
+        "SOP-05 §1"
+      ],
+      "contexts": [
+        "[SOP-05 §4] Expiry management — draft | Expired items\nIf an expired strip or other expired item is found on a sale shelf, staff remove it immediately and place it on the designated expired-items shelf. This is separate from the near-expiry return area. Junior pharmacists or designated staff record the item in the inventory and billing software.",
+        "[SOP-06 §3] Customer returns | Items that are never returned to sale stock\nRefrigerated products, opened liquids, eye drops, injections and any item whose storage after leaving the shop is unknown must not be put back into sale stock, even if the pack looks sealed. Place such items on the designated expired-items shelf and record them for disposal under SOP-05 §5. The senior pharmacist decides whether any refund is given.",
+        "[SOP-06 §2] Customer returns | Conditions for acceptance\nUnder this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.",
+        "[SOP-07 §5] Dispensing errors and near-misses | Learning from the register\nOnce a month the senior pharmacist reviews the register for repeated patterns, such as look-alike packs, sound-alike names or similar strengths stored side by side. Agreed changes, such as separating shelf positions or adding a shelf warning label, are noted in the register.",
+        "[SOP-05 §1] Expiry management — draft | Responsibilities and routine checks\nJunior pharmacists or designated staff check every item's expiry date once each quarter and arrange stock properly. There is no fixed shelf-checking order. The head/senior pharmacist makes decisions and approves supplier returns or disposal. The owner may perform both checking and approval duties."
+      ],
+      "response": "Remove it immediately and place it on the designated expired‑items shelf.",
+      "citations": [
+        "SOP-05 §4"
+      ],
+      "needs_pharmacist": false,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "reply": "Remove it immediately and place it on the designated expired‑items shelf.\nSources: SOP-05 §4",
+      "tokens": 1342,
+      "attempts": 1,
+      "seconds": 1.78,
+      "error": "",
+      "trace_id": "51528288b5f4fd3d2956d71825844a15"
+    },
+    {
+      "id": "q13",
+      "question": "bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe?",
+      "search_query": "Where should I record the incorrect strip that I mistakenly picked up but have not yet dispensed?",
+      "expected": [
+        "SOP-07 §4"
+      ],
+      "reference": "This is a near-miss. Record it in the paper error register at the counter: date, time, medicine intended, medicine picked, how it was found, who found it and the action taken. The senior pharmacist reviews and signs it the same day.",
+      "retrieved_ids": [
+        "SOP-05 §4",
+        "SOP-07 §4",
+        "SOP-06 §2",
+        "SOP-07 §3",
+        "SOP-09 §4"
+      ],
+      "contexts": [
+        "[SOP-05 §4] Expiry management — draft | Expired items\nIf an expired strip or other expired item is found on a sale shelf, staff remove it immediately and place it on the designated expired-items shelf. This is separate from the near-expiry return area. Junior pharmacists or designated staff record the item in the inventory and billing software.",
+        "[SOP-07 §4] Dispensing errors and near-misses | Recording errors and near-misses\nRecord every dispensing error and every near-miss in the paper error register kept at the counter. Record the date, time, medicine intended, medicine picked or supplied, how it was found, who found it and the action taken. Write facts, not blame. The senior pharmacist reviews and signs each entry the same day.",
+        "[SOP-06 §2] Customer returns | Conditions for acceptance\nUnder this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.",
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.",
+        "[SOP-09 §4] Receiving and ordering stock | Discrepancies\nRecord any shortage, excess, wrong item, wrong batch or damaged pack on the invoice and inform the distributor the same day. Damaged or doubtful items are kept apart from sale stock until resolved."
+      ],
+      "response": "Record the error in the paper error register kept at the counter, noting the date, time, intended medicine, supplied medicine, how it was found, who found it, and the action taken. The senior pharmacist will review and sign the entry the same day.",
+      "citations": [
+        "SOP-07 §4",
+        "SOP-07 §3"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Record the error in the paper error register kept at the counter, noting the date, time, intended medicine, supplied medicine, how it was found, who found it, and the action taken. The senior pharmacist will review and sign the entry the same day.\nSources: SOP-07 §4, SOP-07 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: bhul strip tule felechilam kintu dewar age dhorechi, kothay likhte hobe?\nUnderstood as: Where should I record the incorrect strip that I mistakenly picked up but have not yet dispensed?\nChecked: CounterDesk searched SOP-05 §4, SOP-07 §4, SOP-06 §2, SOP-07 §3, SOP-09 §4; answer based on SOP-07 §4, SOP-07 §3.\nReason: The SOPs require the senior pharmacist (SOP-07 §4, SOP-07 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1451,
+      "attempts": 1,
+      "seconds": 1.46,
+      "error": "",
+      "trace_id": "c38825454ec7039a4cafb39d589bd73e"
+    },
+    {
+      "id": "q14",
+      "question": "bill chara medicine ferot dite esechhe",
+      "search_query": "A customer is returning medicine without a bill; what is the procedure?",
+      "expected": [
+        "SOP-06 §1"
+      ],
+      "reference": "Returns without a bill from this shop are referred to the senior pharmacist. You may receive the item but must not promise a refund or resale.",
+      "retrieved_ids": [
+        "SOP-06 §1",
+        "SOP-07 §3",
+        "SOP-08 §5",
+        "SOP-10 §1",
+        "SOP-06 §5"
+      ],
+      "contexts": [
+        "[SOP-06 §1] Customer returns | Accepting a return request\nWhen a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.",
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed.",
+        "[SOP-08 §5] When to hand over to the pharmacist | Customer and error triggers\nHand over for returns without a bill, returns of refrigerated or H1 items, every dispensing error, and any customer asking for treatment advice for symptoms, anxiety, insomnia, pregnancy, a child under 12, or an elderly patient on several medicines.",
+        "[SOP-10 §1] Billing and discounts | Billing every sale\nEvery sale is billed in the software, including small OTC sales. Each prescription medicine line shows the batch number and expiry date. Give the customer a printed or digital bill.",
+        "[SOP-06 §5] Customer returns | Returns caused by a dispensing error\nIf the customer is returning an item because the wrong medicine, strength or quantity was supplied, handle it as a dispensing error under SOP-07, not as an ordinary return."
+      ],
+      "response": "Refer the return to the senior pharmacist for review and resolution.",
+      "citations": [
+        "SOP-06 §1",
+        "SOP-08 §5"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Refer the return to the senior pharmacist for review and resolution.\nSources: SOP-06 §1, SOP-08 §5\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: bill chara medicine ferot dite esechhe\nUnderstood as: A customer is returning medicine without a bill; what is the procedure?\nChecked: CounterDesk searched SOP-06 §1, SOP-07 §3, SOP-08 §5, SOP-10 §1, SOP-06 §5; answer based on SOP-06 §1, SOP-08 §5.\nReason: The SOPs require the senior pharmacist (SOP-06 §1, SOP-08 §5).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1326,
+      "attempts": 1,
+      "seconds": 1.47,
+      "error": "",
+      "trace_id": "52d40b621c47ea36bf5d3fa8f57289f8"
+    },
+    {
+      "id": "q15",
+      "question": "What details go in the H1 register?",
+      "search_query": "What details go in the H1 register?",
+      "expected": [
+        "SOP-02 §4"
+      ],
+      "reference": "At dispensing, before handing over the medicine: the prescriber's name and address, the patient's name, the medicine name, the quantity supplied, the supply date and a serial number.",
+      "retrieved_ids": [
+        "SOP-02 §4",
+        "SOP-06 §4",
+        "SOP-07 §5",
+        "SOP-01 §1",
+        "SOP-08 §2"
+      ],
+      "contexts": [
+        "[SOP-02 §4] Scheduled/controlled medicines | Schedule H1 register\nMaintain a separate H1 register alongside software billing. At dispensing, before handing over the medicine, designated staff record the prescriber's name and address, patient's name, medicine name and quantity supplied. Include the supply date and a serial number for traceability. Do not postpone entry until closing. Billing records or prescription photographs do not replace this entry.",
+        "[SOP-06 §4] Customer returns | Schedule H1 and alprazolam returns\nReturns of Schedule H1 medicines, including alprazolam, are referred to the senior pharmacist. The original H1 register entry is never altered or deleted; any return is recorded as a separate dated note referencing the original serial number (SOP-02 §4).",
+        "[SOP-07 §5] Dispensing errors and near-misses | Learning from the register\nOnce a month the senior pharmacist reviews the register for repeated patterns, such as look-alike packs, sound-alike names or similar strengths stored side by side. Agreed changes, such as separating shelf positions or adding a shelf warning label, are noted in the register.",
+        "[SOP-01 §1] Prescription acceptance — draft for review | Initial checks\nJunior staff check that the prescription contains the patient's name, age and gender; prescription date; and prescriber's name, signature and registration number. Check that medicine names, strengths, doses, frequency, treatment duration and quantity to be supplied are clear. Missing or unclear details must be referred to the senior pharmacist before dispensing.",
+        "[SOP-08 §2] When to hand over to the pharmacist | Prescription triggers\nHand over when a prescription has missing or unclear details, no registration number, an unclear medicine name or dose, signs of alteration, or missing or exhausted repeat authorisation (SOP-01 §1–§4)."
+      ],
+      "response": "Prescriber’s name and address, patient’s name, medicine name and quantity supplied, supply date, and a serial number for traceability.",
+      "citations": [
+        "SOP-02 §4"
+      ],
+      "needs_pharmacist": false,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "reply": "Prescriber’s name and address, patient’s name, medicine name and quantity supplied, supply date, and a serial number for traceability.\nSources: SOP-02 §4",
+      "tokens": 1330,
+      "attempts": 1,
+      "seconds": 1.52,
+      "error": "",
+      "trace_id": "f30d1c22a30002ca78192328db2db583"
+    },
+    {
+      "id": "q17",
+      "question": "Is a modified-release tablet interchangeable with the immediate-release one?",
+      "search_query": "Is a modified-release tablet interchangeable with the immediate-release one?",
+      "expected": [
+        "SOP-03 §2"
+      ],
+      "reference": "No. Modified-release and immediate-release products must not be treated as interchangeable just because the ingredient and strength match. The senior pharmacist checks ingredients, strength, dosage form and release type.",
+      "retrieved_ids": [
+        "SOP-03 §2",
+        "SOP-03 §5",
+        "SOP-04 §4",
+        "SOP-03 §1",
+        "SOP-03 §3"
+      ],
+      "contexts": [
+        "[SOP-03 §2] Requests for medicine substitution | Comparing products\nThe senior pharmacist checks all active ingredients, strength, dosage form and release type before considering an alternative. Immediate-release and modified-release products must not be treated as interchangeable merely because their ingredient names and strengths match. Matching these details does not, by itself, authorise substitution.",
+        "[SOP-03 §5] Requests for medicine substitution | Explaining an authorised change\nBefore supplying an authorised alternative, explain its name, price and any relevant differences in appearance or packaging. Confirm that the customer understands and accepts the change. Answer generic-versus-brand questions when asked; do not claim that all products are interchangeable or that lower price means lower quality.",
+        "[SOP-04 §4] Storage and cold chain | Affected stock\nIf temperatures exceed labelled limits, freezing is suspected or temperature history is uncertain, segregate stock under appropriate storage conditions and label \"DO NOT SELL—AWAITING REVIEW.\" Record products, batches, quantities, temperatures and known exposure times; mark unknown details explicitly. The senior pharmacist uses product-specific manufacturer advice to document release, return or disposal. Re-cooling alone does not authorise sale.",
+        "[SOP-03 §1] Requests for medicine substitution | Receiving a request\nWhen a customer requests a cheaper alternative or the prescribed brand is unavailable, junior staff refer the request to the senior pharmacist. Junior staff must not independently substitute the prescribed medicine. Customer agreement alone does not authorise a change.",
+        "[SOP-03 §3] Requests for medicine substitution | Prescribed-brand changes\nFor prescribed Schedule H/H1 preparations, do not assume that a cheaper-alternative request creates an exception to substitution restrictions. The senior pharmacist must establish the applicable authorisation requirements before proceeding. When the prescribed brand is unavailable, contact the prescriber to establish an authorised alternative and obtain appropriate prescription documentation. Record the clarification and decision."
+      ],
+      "response": "No, a modified‑release tablet is not interchangeable with an immediate‑release one.",
+      "citations": [
+        "SOP-03 §2"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "No, a modified‑release tablet is not interchangeable with an immediate‑release one.\nSources: SOP-03 §2\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: Is a modified-release tablet interchangeable with the immediate-release one?\nChecked: CounterDesk searched SOP-03 §2, SOP-03 §5, SOP-04 §4, SOP-03 §1, SOP-03 §3; answer based on SOP-03 §2.\nReason: The SOPs require the senior pharmacist (SOP-03 §2).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1338,
+      "attempts": 1,
+      "seconds": 1.26,
+      "error": "",
+      "trace_id": "2a1674fbe4af9a2ceb270ac45dbcf068"
+    },
+    {
+      "id": "q19",
+      "question": "When do we use the DO NOT SELL awaiting review label?",
+      "search_query": "When do we use the DO NOT SELL awaiting review label?",
+      "expected": [
+        "SOP-04 §4"
+      ],
+      "reference": "When temperatures went outside the labelled limits, freezing is suspected or the temperature history is uncertain: segregate the stock under proper storage, label it DO NOT SELL - AWAITING REVIEW, and record products, batches, quantities, temperatures and exposure times for the senior pharmacist's decision.",
+      "retrieved_ids": [
+        "SOP-04 §4",
+        "SOP-01 §2",
+        "SOP-09 §2",
+        "SOP-09 §1",
+        "SOP-03 §4"
+      ],
+      "contexts": [
+        "[SOP-04 §4] Storage and cold chain | Affected stock\nIf temperatures exceed labelled limits, freezing is suspected or temperature history is uncertain, segregate stock under appropriate storage conditions and label \"DO NOT SELL—AWAITING REVIEW.\" Record products, batches, quantities, temperatures and known exposure times; mark unknown details explicitly. The senior pharmacist uses product-specific manufacturer advice to document release, return or disposal. Re-cooling alone does not authorise sale.",
+        "[SOP-01 §2] Prescription acceptance — draft for review | Prescriber registration number\nUnder this shop's policy, the registration number must appear on each prescription. Do not dispense if it is missing, even when the prescriber is familiar. Refer the prescription to the senior pharmacist for resolution with the prescriber.",
+        "[SOP-09 §2] Receiving and ordering stock | Checking a delivery\nOn arrival, compare each item against the distributor invoice: product name, strength, pack size, quantity, batch number, expiry date and rate. Check packs for damage, broken seals or leakage. Do not sign the delivery note as complete until the check is finished.",
+        "[SOP-09 §1] Receiving and ordering stock | Daily ordering\nDesignated staff prepare the daily order list from shortages noted during billing and the software's low-stock report. The senior pharmacist or owner approves the list before orders are placed with distributors. Items not available from the first distributor are checked against the other distributors' stock lists before being marked as unavailable.",
+        "[SOP-03 §4] Requests for medicine substitution | Senior pharmacist unavailable\nContact the senior pharmacist by phone for review. Do not substitute while awaiting a decision. If they cannot be reached, offer to arrange the prescribed brand or ask the customer to return when the pharmacist is available. Telephone review does not replace applicable pharmacist-supervision or prescriber-authorisation requirements."
+      ],
+      "response": "When a product’s temperature has exceeded its labelled limits, freezing is suspected, or the temperature history is uncertain, staff must segregate the stock, label it “DO NOT SELL—AWAITING REVIEW,” and record the product details, batch, quantity, temperatures, and exposure times. The senior pharmacist then reviews the item and decides on release, return, or disposal.",
+      "citations": [
+        "SOP-04 §4"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "When a product’s temperature has exceeded its labelled limits, freezing is suspected, or the temperature history is uncertain, staff must segregate the stock, label it “DO NOT SELL—AWAITING REVIEW,” and record the product details, batch, quantity, temperatures, and exposure times. The senior pharmacist then reviews the item and decides on release, return, or disposal.\nSources: SOP-04 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: When do we use the DO NOT SELL awaiting review label?\nChecked: CounterDesk searched SOP-04 §4, SOP-01 §2, SOP-09 §2, SOP-09 §1, SOP-03 §4; answer based on SOP-04 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1362,
+      "attempts": 1,
+      "seconds": 5.0,
+      "error": "",
+      "trace_id": "5c17ebcde3291f60b6382209da2475da"
+    },
+    {
+      "id": "q20",
+      "question": "alprazolm retrun from customr",
+      "search_query": "What is the procedure for handling a customer return of alprazolam?",
+      "expected": [
+        "SOP-06 §4"
+      ],
+      "reference": "Refer the alprazolam return to the senior pharmacist. Never alter or delete the original H1 register entry; the return is recorded as a separate dated note referencing the original serial number.",
+      "retrieved_ids": [
+        "SOP-06 §4",
+        "SOP-06 §1",
+        "SOP-02 §3",
+        "SOP-08 §3",
+        "SOP-06 §6"
+      ],
+      "contexts": [
+        "[SOP-06 §4] Customer returns | Schedule H1 and alprazolam returns\nReturns of Schedule H1 medicines, including alprazolam, are referred to the senior pharmacist. The original H1 register entry is never altered or deleted; any return is recorded as a separate dated note referencing the original serial number (SOP-02 §4).",
+        "[SOP-06 §1] Customer returns | Accepting a return request\nWhen a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.",
+        "[SOP-02 §3] Scheduled/controlled medicines | Alprazolam approval\nUnder this shop's policy, every alprazolam supply requires senior pharmacist approval before dispensing. If the senior pharmacist is unavailable, junior staff must not independently approve supply.",
+        "[SOP-08 §3] When to hand over to the pharmacist | Medicine-type triggers\nHand over for every alprazolam supply, any uncertainty about Schedule H/H1 classification or controls, and every substitution request, including cheaper-alternative requests (SOP-02 §3, §6; SOP-03 §1).",
+        "[SOP-06 §6] Customer returns | Recording the return\nEnter accepted returns in the billing software against the original bill. Stock goes back into the software balance only when the senior pharmacist has approved the item for resale."
+      ],
+      "response": "Accept the return, ask for the bill and reason, record the return as a separate dated note referencing the original serial number, and refer the return to the senior pharmacist for approval before any resale or stock adjustment.",
+      "citations": [
+        "SOP-06 §4",
+        "SOP-06 §1",
+        "SOP-06 §6"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Accept the return, ask for the bill and reason, record the return as a separate dated note referencing the original serial number, and refer the return to the senior pharmacist for approval before any resale or stock adjustment.\nSources: SOP-06 §4, SOP-06 §1, SOP-06 §6\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: alprazolm retrun from customr\nUnderstood as: What is the procedure for handling a customer return of alprazolam?\nChecked: CounterDesk searched SOP-06 §4, SOP-06 §1, SOP-02 §3, SOP-08 §3, SOP-06 §6; answer based on SOP-06 §4, SOP-06 §1, SOP-06 §6.\nReason: The SOPs require the senior pharmacist (SOP-06 §4, SOP-06 §1, SOP-06 §6).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1289,
+      "attempts": 1,
+      "seconds": 1.53,
+      "error": "",
+      "trace_id": "388d3c0678992820caed161b8a06b881"
+    },
+    {
+      "id": "q21",
+      "question": "temprature log reding out of rnage",
+      "search_query": "What is the procedure when a temperature log reading is out of range?",
+      "expected": [
+        "SOP-04 §2"
+      ],
+      "reference": "Refer any out-of-range fridge reading to the senior pharmacist immediately. Readings are recorded daily with date, time and initials.",
+      "retrieved_ids": [
+        "SOP-04 §2",
+        "SOP-04 §3",
+        "SOP-08 §4",
+        "SOP-04 §4",
+        "SOP-04 §5"
+      ],
+      "contexts": [
+        "[SOP-04 §2] Storage and cold chain | Temperature monitoring\nUse a suitable calibrated minimum/maximum thermometer or temperature logger. Opening staff record the current, minimum and maximum readings daily, with date, time and initials, then reset readings according to device instructions. Refer any out-of-range reading to the senior pharmacist immediately. Continue annual fridge maintenance.",
+        "[SOP-04 §3] Storage and cold chain | Power failure or malfunction\nRecord the discovery time, notify the senior pharmacist and minimise door opening. Monitor temperature and arrange transfer to a verified backup fridge if required conditions cannot be maintained. Maintain suitable conditions during transfer. Do not use a fixed six-hour waiting period.",
+        "[SOP-08 §4] When to hand over to the pharmacist | Stock and storage triggers\nHand over for out-of-range fridge readings, power failure affecting the fridge, doubtful cold-chain deliveries, expired items found on a sale shelf, and decisions on distributor returns or disposal (SOP-04 §2–§5; SOP-05 §4–§5).",
+        "[SOP-04 §4] Storage and cold chain | Affected stock\nIf temperatures exceed labelled limits, freezing is suspected or temperature history is uncertain, segregate stock under appropriate storage conditions and label \"DO NOT SELL—AWAITING REVIEW.\" Record products, batches, quantities, temperatures and known exposure times; mark unknown details explicitly. The senior pharmacist uses product-specific manufacturer advice to document release, return or disposal. Re-cooling alone does not authorise sale.",
+        "[SOP-04 §5] Storage and cold chain | Cold-chain deliveries\nCheck product, batch, expiry, packaging and available transport-temperature evidence. Ice packs alone do not establish acceptable storage. Promptly refrigerate acceptable deliveries. Segregate doubtful deliveries under appropriate conditions for senior pharmacist assessment before acceptance into sale stock."
+      ],
+      "response": "Record the out‑of‑range reading, notify the senior pharmacist immediately, and segregate any affected stock under a “DO NOT SELL—AWAITING REVIEW” label. The senior pharmacist will decide on release, return or disposal of the affected products.",
+      "citations": [
+        "SOP-04 §2",
+        "SOP-04 §4",
+        "SOP-08 §4"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "Record the out‑of‑range reading, notify the senior pharmacist immediately, and segregate any affected stock under a “DO NOT SELL—AWAITING REVIEW” label. The senior pharmacist will decide on release, return or disposal of the affected products.\nSources: SOP-04 §2, SOP-04 §4, SOP-08 §4\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: temprature log reding out of rnage\nUnderstood as: What is the procedure when a temperature log reading is out of range?\nChecked: CounterDesk searched SOP-04 §2, SOP-04 §3, SOP-08 §4, SOP-04 §4, SOP-04 §5; answer based on SOP-04 §2, SOP-04 §4, SOP-08 §4.\nReason: The SOPs require the senior pharmacist (SOP-04 §2, SOP-04 §4, SOP-08 §4).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1396,
+      "attempts": 1,
+      "seconds": 1.49,
+      "error": "",
+      "trace_id": "ae36cee2d2aeddd83620187ab2b943dd"
+    },
+    {
+      "id": "q22",
+      "question": "custmer wants to buy on credt and pay later",
+      "search_query": "Can a customer buy on credit and pay later?",
+      "expected": [
+        "SOP-10 §4"
+      ],
+      "reference": "Credit sales need owner approval. Record the customer's name, phone number and the amount in the software's credit ledger at the time of sale.",
+      "retrieved_ids": [
+        "SOP-10 §4",
+        "SOP-06 §1",
+        "SOP-06 §6",
+        "SOP-09 §6",
+        "SOP-07 §3"
+      ],
+      "contexts": [
+        "[SOP-10 §4] Billing and discounts | Credit and pending payments\nSales on credit require owner approval. Record the customer's name, phone number and amount in the software's credit ledger at the time of sale.",
+        "[SOP-06 §1] Customer returns | Accepting a return request\nWhen a customer brings back a medicine, ask for the bill and the reason for return. Junior staff may receive the item but must not promise a refund or resale before checking. Returns without a bill from this shop are referred to the senior pharmacist.",
+        "[SOP-06 §6] Customer returns | Recording the return\nEnter accepted returns in the billing software against the original bill. Stock goes back into the software balance only when the senior pharmacist has approved the item for resale.",
+        "[SOP-09 §6] Receiving and ordering stock | Entering stock\nEnter the purchase invoice in the inventory and billing software, including batch and expiry for every line, before the stock is placed on sale shelves. Stock without a software entry must not be sold.",
+        "[SOP-07 §3] Dispensing errors and near-misses | Error discovered after the customer has left\nJunior staff must not contact the customer themselves. Report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction. If the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical care where needed."
+      ],
+      "response": "Record the sale in the credit ledger and obtain owner approval for the credit transaction.",
+      "citations": [
+        "SOP-10 §4"
+      ],
+      "needs_pharmacist": false,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "deliver"
+      ],
+      "reply": "Record the sale in the credit ledger and obtain owner approval for the credit transaction.\nSources: SOP-10 §4",
+      "tokens": 1265,
+      "attempts": 1,
+      "seconds": 1.37,
+      "error": "",
+      "trace_id": "530acef3239fa5d38ee66f3cab786c1b"
+    },
+    {
+      "id": "q26",
+      "question": "Can I sell a strip that expires in two months?",
+      "search_query": "Can I sell a strip that expires in two months?",
+      "expected": [
+        "SOP-05 §3"
+      ],
+      "reference": "No. The standard removal cutoff is three months before expiry, so a strip with two months left must be taken off sale and placed in the near-expiry return area for the head/senior pharmacist's decision.",
+      "retrieved_ids": [
+        "SOP-05 §4",
+        "SOP-06 §2",
+        "SOP-05 §2",
+        "SOP-05 §3",
+        "SOP-09 §3"
+      ],
+      "contexts": [
+        "[SOP-05 §4] Expiry management — draft | Expired items\nIf an expired strip or other expired item is found on a sale shelf, staff remove it immediately and place it on the designated expired-items shelf. This is separate from the near-expiry return area. Junior pharmacists or designated staff record the item in the inventory and billing software.",
+        "[SOP-06 §2] Customer returns | Conditions for acceptance\nUnder this shop's policy, a return may be considered within 7 days of purchase when the pack or strip is undamaged, the batch number and expiry date are readable, and the item matches the bill. Cut strips are accepted only if the batch and expiry remain visible on the returned portion.",
+        "[SOP-05 §2] Expiry management — draft | Stock approaching the cutoff\nProducts identified for closer expiry monitoring, but still more than three months from expiry, are grouped separately on a sale shelf. They remain available for sale until the removal cutoff. Staff check this group monthly while preparing expiry returns for distributors.",
+        "[SOP-05 §3] Expiry management — draft | Removal from sale\nThe standard removal cutoff is three months before expiry, generally applicable to all products. At this cutoff, staff remove the product from sale and place it in the separate near-expiry return area, pending the head/senior pharmacist's decision.",
+        "[SOP-09 §3] Receiving and ordering stock | Short expiry at receipt\nUnder this shop's policy, do not accept stock with less than six months to expiry unless the senior pharmacist has approved it for a known fast-moving need. Return short-expiry items with the delivery person or note them on the invoice for return."
+      ],
+      "response": "No, you cannot sell a strip that expires in two months. Staff must remove it from sale and place it in the near‑expiry return area, pending the head/senior pharmacist’s decision.",
+      "citations": [
+        "SOP-05 §3"
+      ],
+      "needs_pharmacist": true,
+      "status": "ok",
+      "path": [
+        "rewrite_question",
+        "route_question",
+        "retrieve",
+        "check_relevance",
+        "generate",
+        "escalate"
+      ],
+      "reply": "No, you cannot sell a strip that expires in two months. Staff must remove it from sale and place it in the near‑expiry return area, pending the head/senior pharmacist’s decision.\nSources: SOP-05 §3\n\nHAND OVER TO THE SENIOR PHARMACIST\nRequest: Can I sell a strip that expires in two months?\nChecked: CounterDesk searched SOP-05 §4, SOP-06 §2, SOP-05 §2, SOP-05 §3, SOP-09 §3; answer based on SOP-05 §3.\nReason: The SOPs require the senior pharmacist (SOP-05 §3).\nIf a customer is waiting, ask them to wait or offer a callback. Do not give a provisional answer while waiting.",
+      "tokens": 1366,
+      "attempts": 1,
+      "seconds": 1.6,
+      "error": "",
+      "trace_id": "6f457ef27554b5c438887d4f81728989"
+    }
+  ]
+}

@@ -58,3 +58,23 @@ Run `hybrid` (2026-12-08): fine 7, generation failure 2, retrieval failure 1.
 - Inconsistent: found the H1-return rule in SOP-06 §4 in one run, missed it in the next.
 - Too lenient on recall/precision: gave the wrong answer recall 1.0 ("§2 implies the three-month rule").
 - Lesson: judge scores are a pointer to answers worth reading, not a verdict. Small samples need human reading.
+
+
+## Milestone 10b (cost and speed)
+
+- **qwen strict-JSON breakdown** (fixed by design): loops and cut-off objects inside strict json_schema;
+  ~1 in 3 calls. Router moved to gpt-oss-20b; the answer step falls back to gpt-oss-20b.
+- **Router empty medicine** (fixed): "Do we stock aspirin?" -> route stock, medicine "" -> graph fell back to
+  SOP ("Not covered"). Clearer medicine rule in ROUTER_PROMPT: 24/24.
+- **qwen cut-off answers** (fixed): "...approved the.", "...dosage form," reached staff as `ok`. check_answer
+  now flags them and the fallback answers.
+- **Fallback reverses "do not accept unless" (q07)** (open): gpt-oss says "seek approval before accepting"
+  instead of "do not accept; return it; exception: senior approval". needs_pharmacist stays true, so the
+  hand-over shows. Seen live in stream_demo. Candidate: second qwen attempt before falling back.
+- **"What to record" overreach (q26)** (open): with the new prompt, qwen added "record it in the software"
+  from SOP-05 §4 (expired items) to a near-expiry answer. The q14 overreach ("do not enter the return into
+  the billing software") is still present.
+- **gpt-oss rewrite drops context** (rejected change): q06 lost "brand out of stock" (right section fell to rank
+  6, outside TOP_K), q01 lost "senior is out", q13 "dewar age" became "before the wall".
+- **Judge daily cap**: gpt-oss-120b free tier is 200K tokens/day; two full judge runs plus part of a third
+  hit it. Re-judge only changed answers, merge with --ids.

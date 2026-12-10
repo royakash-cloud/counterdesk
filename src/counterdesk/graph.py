@@ -294,6 +294,43 @@ def get_graph(rewrite: bool = True):
     return g.compile(checkpointer=MemorySaver())
 
 
+STEP_LABELS = {  # Milestone 10b: what staff see while a turn runs
+    "rewrite_question": "Understanding the question",
+    "route_question": "Choosing SOPs or stock list",
+    "check_stock": "Checking the stock list",
+    "retrieve": "Searching the SOPs",
+    "check_relevance": "Checking the SOPs cover it",
+    "generate": "Writing and checking the answer",
+    "deliver": "Done", "escalate": "Done", "not_covered": "Done",
+}
+
+
+def ask_stream(question: str, thread_id: str | None = None, rewrite: bool = True):
+    """Milestone 10b: like ask(), but yields {"type": "step", ...} as each step finishes, then
+    {"type": "final", "state": ...}. Progress streams; answer text does not: the answer is sent only
+    after the JSON, citation and text checks pass, so unchecked model text never reaches staff."""
+    thread_id = thread_id or str(uuid.uuid4())
+    config = {"configurable": {"thread_id": thread_id}}
+    app = get_graph(rewrite)
+    with langfuse.start_as_current_observation(
+        as_type="agent", name="counterdesk-turn", input={"question": question},
+    ) as root, propagate_attributes(session_id=thread_id, trace_name="counterdesk-turn",
+                                    tags=["counterdesk", "stream"]):
+        for update in app.stream(new_turn(question), config, stream_mode="updates"):
+            for node in update:
+                yield {"type": "step", "node": node, "label": STEP_LABELS.get(node, node)}
+        state = dict(app.get_state(config).values)
+        root.update(
+            output={"reply": state["reply"], "status": state["status"], "route": state["route"],
+                    "path": state["path"]},
+            metadata={"tokens": state["tokens"], "attempts": state["attempts"], "rewrite": rewrite,
+                      "best_score": state["best_score"], "error": state["error"]},
+            level="WARNING" if state["status"] in ("model_error", "invalid_citation") else "DEFAULT",
+        )
+        state["trace_id"] = langfuse.get_current_trace_id()
+    yield {"type": "final", "state": state}
+
+
 def ask(question: str, thread_id: str | None = None, rewrite: bool = True) -> State:
     """Run one turn as one Langfuse trace. Same thread_id = same conversation (and Langfuse session).
     No thread_id = a fresh one-off conversation."""

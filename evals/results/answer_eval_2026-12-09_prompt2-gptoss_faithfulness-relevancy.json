@@ -1,0 +1,423 @@
+{
+  "answers_file": "evals\\results\\answers_2026-12-09_prompt2-gptoss.json",
+  "answers_label": "prompt2-gptoss",
+  "top_k": 5,
+  "judge": "openai/gpt-oss-120b",
+  "judge_settings": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "max_retries": 3
+  },
+  "metrics": [
+    "faithfulness",
+    "relevancy"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": null,
+      "n": 0,
+      "errors": 21
+    },
+    "relevancy": {
+      "mean": null,
+      "n": 0,
+      "errors": 21
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198554, Requested 2135. Please try again in 4m57.648s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198835, Requested 1344. Please try again in 1m17.328s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Dispensing alprazolam requires senior pharmacist approval.",
+                "It is not allowed to dispense alprazolam without senior pharmacist approval."
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 5.7
+    },
+    {
+      "id": "q02",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199058, Requested 2142. Please try again in 8m38.4s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199042, Requested 1379. Please try again in 3m1.872s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The staff reports the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended.",
+                "The senior pharmacist contacts the customer to stop use of the wrong medicine and to arrange correction.",
+                "The senior pharmacist assesses risk if the customer may have taken the wrong medicine."
+              ]
+            }
+          }
+        ],
+        "relevancy": []
+      },
+      "seconds": 44.3
+    },
+    {
+      "id": "q03",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199023, Requested 1260. Please try again in 2m2.256s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199861, Requested 887. Please try again in 5m23.135999999s. Need more tokens? Upgrade to Dev Tier today at https:"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication's storage conditions are compromised?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 2.1
+    },
+    {
+      "id": "q04",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199842, Requested 785. Please try again in 4m30.864s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199842, Requested 1394. Please try again in 8m53.952s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q05",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199823, Requested 1238. Please try again in 7m38.352s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199823, Requested 862. Please try again in 4m55.92s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q06",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199804, Requested 1153. Please try again in 6m53.424s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199804, Requested 923. Please try again in 5m14.064s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q07",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199785, Requested 1099. Please try again in 6m21.888s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199785, Requested 940. Please try again in 5m13.2s. Need more tokens? Upgrade to Dev Tier today at https://consol"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q08",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199766, Requested 812. Please try again in 4m9.696s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199766, Requested 928. Please try again in 4m59.808s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q09",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199747, Requested 1088. Please try again in 6m0.72s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199746, Requested 925. Please try again in 4m49.872s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.4
+    },
+    {
+      "id": "q10",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199727, Requested 1132. Please try again in 6m11.088s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199727, Requested 1251. Please try again in 7m2.496s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q11",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199708, Requested 820. Please try again in 3m48.096s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199708, Requested 1219. Please try again in 6m40.464s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q12",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199689, Requested 738. Please try again in 3m4.464s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199689, Requested 1199. Please try again in 6m23.616s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q13",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199670, Requested 855. Please try again in 3m46.8s. Need more tokens? Upgrade to Dev Tier today at https://consol",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199670, Requested 1237. Please try again in 6m31.824s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199651, Requested 1070. Please try again in 5m11.472s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199651, Requested 1188. Please try again in 6m2.448s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q15",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199631, Requested 1084. Please try again in 5m8.88s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199631, Requested 935. Please try again in 4m4.512s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199612, Requested 1066. Please try again in 4m52.895999999s. Need more tokens? Upgrade to Dev Tier today at https",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199612, Requested 924. Please try again in 3m51.552s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199593, Requested 795. Please try again in 2m47.616s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199593, Requested 912. Please try again in 3m38.16s. Need more tokens? Upgrade to Dev Tier today at https://conso"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199574, Requested 1115. Please try again in 4m57.648s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199574, Requested 880. Please try again in 3m16.128s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199555, Requested 840. Please try again in 2m50.64s. Need more tokens? Upgrade to Dev Tier today at https://conso",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199555, Requested 958. Please try again in 3m41.616s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199536, Requested 737. Please try again in 1m57.936s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199536, Requested 923. Please try again in 3m18.288s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199517, Requested 760. Please try again in 1m59.664s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199516, Requested 878. Please try again in 2m50.208s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    }
+  ]
+}

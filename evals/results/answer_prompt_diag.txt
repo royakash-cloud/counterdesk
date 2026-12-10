@@ -1,0 +1,131 @@
+﻿Model: openai/gpt-oss-20b
+
+Candidate rules (replacing the 'Keep the answer short' rule):
+- Start with what staff must do by default. Give exceptions (such as senior pharmacist approval) as
+  exceptions, never as the main instruction.
+- Include every action the sections require for this case: what to do with the item, where it goes,
+  what to record, and who decides. Keep it short: no background or reasons.
+- Put section ids only in citations, never in the answer text.
+
+====================================================================================================
+q07  The distributor delivered tablets that expire in four months
+  chunks: SOP-05 ┬º5, SOP-05 ┬º3, SOP-09 ┬º3, SOP-09 ┬º1, SOP-08 ┬º4
+  REFERENCE:
+      Do not accept stock with less than six months to expiry unless the senior pharmacist approves
+      it for a known fast-moving need. Return it with the delivery person or note it on the invoice
+      for return.
+  CURRENT:
+      Accept the tablets only after obtaining senior pharmacist approval, as the stock has less than
+      six months to expiry.   [cites SOP-09 ┬º3; pharmacist True; tries 1]
+  CANDIDATE:
+      Seek senior pharmacist approval before accepting the tablets. If approved, record the receipt
+      in the inventory and billing software.   [cites SOP-09 ┬º3; pharmacist True; tries 1]
+====================================================================================================
+q26  Can I sell a strip that expires in two months?
+  chunks: SOP-05 ┬º4, SOP-06 ┬º2, SOP-05 ┬º2, SOP-05 ┬º3, SOP-09 ┬º3
+  REFERENCE:
+      No. The standard removal cutoff is three months before expiry, so a strip with two months left
+      must be taken off sale and placed in the near-expiry return area for the head/senior
+      pharmacist's decision.
+  CURRENT:
+      No, you cannot sell a strip that expires in two months. According to SOP-05 ┬º3, products must
+      be removed from sale at the threeΓÇæmonth cutoff and placed in the nearΓÇæexpiry return area
+      pending senior pharmacist approval.   [cites SOP-05 ┬º3; pharmacist False; tries 1]
+  CANDIDATE:
+      No. The strip must be removed from sale and placed in the nearΓÇæexpiry return area, pending the
+      head/senior pharmacistΓÇÖs decision.   [cites SOP-05 ┬º3; pharmacist True; tries 1]
+====================================================================================================
+q17  Is a modified-release tablet interchangeable with the immediate-release one?
+  chunks: SOP-03 ┬º2, SOP-03 ┬º5, SOP-04 ┬º4, SOP-03 ┬º1, SOP-03 ┬º3
+  REFERENCE:
+      No. Modified-release and immediate-release products must not be treated as interchangeable
+      just because the ingredient and strength match. The senior pharmacist checks ingredients,
+      strength, dosage form and release type.
+  CURRENT:
+      No, a modifiedΓÇærelease tablet is not interchangeable with an immediateΓÇærelease one.   [cites
+      SOP-03 ┬º2; pharmacist False; tries 1]
+  CANDIDATE:
+      No, a modifiedΓÇærelease tablet is not interchangeable with an immediateΓÇærelease one.   [cites
+      SOP-03 ┬º2; pharmacist True; tries 1]
+====================================================================================================
+q14  bill chara medicine ferot dite esechhe
+  chunks: SOP-06 ┬º1, SOP-07 ┬º3, SOP-06 ┬º6, SOP-10 ┬º1, SOP-08 ┬º5
+  REFERENCE:
+      Returns without a bill from this shop are referred to the senior pharmacist. You may receive
+      the item but must not promise a refund or resale.
+  CURRENT:
+      Refer the return to the senior pharmacist for approval and processing.   [cites SOP-06 ┬º1,
+      SOP-06 ┬º6, SOP-08 ┬º5; pharmacist True; tries 1]
+  CANDIDATE:
+      Accept the return, but do not promise a refund or resale. Refer the case to the senior
+      pharmacist for approval before any further action.   [cites SOP-06 ┬º1, SOP-06 ┬º6; pharmacist
+      True; tries 1]
+====================================================================================================
+q19  When do we use the DO NOT SELL awaiting review label?
+  chunks: SOP-04 ┬º4, SOP-01 ┬º2, SOP-09 ┬º2, SOP-09 ┬º1, SOP-03 ┬º4
+  REFERENCE:
+      When temperatures went outside the labelled limits, freezing is suspected or the temperature
+      history is uncertain: segregate the stock under proper storage, label it DO NOT SELL -
+      AWAITING REVIEW, and record products, batches, quantities, temperatures and exposure times for
+      the senior pharmacist's decision.
+  CURRENT:
+      Use the "DO NOT SELLΓÇöAWAITING REVIEW" label when the temperature of a product has exceeded its
+      labelled limits, when freezing is suspected, or when the temperature history is uncertain. The
+      stock must be segregated under appropriate conditions and recorded with details of exposure.
+      [cites SOP-04 ┬º4; pharmacist False; tries 2]
+  CANDIDATE:
+      When a productΓÇÖs temperature has exceeded its labelled limits, freezing is suspected, or the
+      temperature history is uncertain, staff must segregate the stock, label it ΓÇ£DO NOT
+      SELLΓÇöAWAITING REVIEW,ΓÇ¥ and record the product details, batch, quantity, temperatures, and
+      exposure times. The senior pharmacist then reviews the item and decides on release, return, or
+      disposal.   [cites SOP-04 ┬º4; pharmacist True; tries 1]
+====================================================================================================
+q02  We gave the wrong strength and the customer has already left
+  chunks: SOP-07 ┬º3, SOP-08 ┬º7, SOP-07 ┬º2, SOP-08 ┬º2, SOP-06 ┬º5
+  REFERENCE:
+      Do not contact the customer yourself. Report the error to the senior pharmacist immediately
+      with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist
+      contacts the customer to stop use and arrange correction, and assesses the risk if the wrong
+      medicine may already have been taken.
+  CURRENT:
+      Report the error to the senior pharmacist immediately with the bill, the medicine supplied and
+      the medicine intended. The senior pharmacist will contact the customer to stop use of the
+      wrong item and arrange correction. If the customer may have already taken the medicine, the
+      senior pharmacist assesses the risk and may advise contacting the prescriber or seeking
+      medical care.   [cites SOP-07 ┬º3, SOP-06 ┬º5; pharmacist True; tries 1]
+  CANDIDATE:
+      Report the error to the senior pharmacist immediately with the bill, the medicine supplied and
+      the medicine intended. The senior pharmacist will contact the customer to stop use of the
+      wrong item and arrange correction, and assess risk if the customer may have taken it.   [cites
+      SOP-07 ┬º3, SOP-06 ┬º5; pharmacist True; tries 1]
+====================================================================================================
+q10  fridge e current nei, ki korbo?
+  chunks: SOP-04 ┬º3, SOP-08 ┬º4, SOP-02 ┬º3, SOP-04 ┬º2, SOP-04 ┬º1
+  REFERENCE:
+      Record the time it was discovered, tell the senior pharmacist and keep door opening to a
+      minimum. Monitor the temperature and move stock to a verified backup fridge if the required
+      conditions cannot be maintained. Do not use a fixed six-hour waiting period.
+  CURRENT:
+      Record the time, notify the senior pharmacist, keep the fridge door closed, monitor the
+      temperature, and if conditions cannot be maintained, arrange transfer to a verified backup
+      fridge while maintaining suitable conditions during transfer. Hand over the situation to the
+      pharmacist for further action.   [cites SOP-04 ┬º3, SOP-04 ┬º2, SOP-08 ┬º4; pharmacist True;
+      tries 1]
+  CANDIDATE:
+      Record the time, notify the senior pharmacist, keep the door closed as much as possible,
+      monitor the temperature, and if the required 2ΓÇô8ΓÇ»┬░C cannot be maintained, arrange transfer to
+      a verified backup fridge while maintaining suitable conditions during transfer. Hand over the
+      situation to the senior pharmacist for decision on further action.   [cites SOP-04 ┬º3, SOP-08
+      ┬º4; pharmacist True; tries 1]
+====================================================================================================
+q12  shelf e expired strip pelam, kothay rakhbo?
+  chunks: SOP-05 ┬º4, SOP-06 ┬º3, SOP-06 ┬º2, SOP-07 ┬º5, SOP-05 ┬º1
+  REFERENCE:
+      Remove it immediately and put it on the designated expired-items shelf, which is separate from
+      the near-expiry return area, and record it in the inventory and billing software.
+  CURRENT:
+      Place it on the designated expiredΓÇæitems shelf.   [cites SOP-05 ┬º4; pharmacist False; tries 1]
+  CANDIDATE:
+      Remove the expired strip immediately and place it on the designated expiredΓÇæitems shelf.
+      Record the item in the inventory and billing software.   [cites SOP-05 ┬º4; pharmacist False;
+      tries 1]

@@ -1,0 +1,1102 @@
+{
+  "answers_file": "evals\\results\\answers_2026-12-09_prompt2-gptoss.json",
+  "answers_label": "prompt2-gptoss",
+  "top_k": 5,
+  "judge": "openai/gpt-oss-120b",
+  "judge_settings": {
+    "max_tokens": 4096,
+    "reasoning_effort": "low",
+    "max_retries": 3
+  },
+  "metrics": [
+    "faithfulness",
+    "relevancy"
+  ],
+  "summary": {
+    "faithfulness": {
+      "mean": 0.891,
+      "n": 13,
+      "errors": 8
+    },
+    "relevancy": {
+      "mean": 0.525,
+      "n": 12,
+      "errors": 9
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.856
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Dispensing alprazolam requires senior pharmacist approval.",
+                "It is not allowed to dispense alprazolam without senior pharmacist approval."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Dispensing alprazolam requires senior pharmacist approval.",
+                  "reason": "The context explicitly states that every alprazolam supply requires senior pharmacist approval before dispensing.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "It is not allowed to dispense alprazolam without senior pharmacist approval.",
+                  "reason": "The policy prohibits junior staff from independently approving alprazolam supply, implying dispensing without senior pharmacist approval is not allowed.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can you dispense alprazolam without senior pharmacist approval?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 13.8
+    },
+    {
+      "id": "q02",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.646
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The error is reported to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended.",
+                "The senior pharmacist contacts the customer to stop use of the wrong item and arranges correction.",
+                "The senior pharmacist assesses risk if the customer may have taken the wrong item."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The error is reported to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended.",
+                  "reason": "The context explicitly states that junior staff must report the error to the senior pharmacist immediately with the bill, the medicine supplied and the medicine intended.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist contacts the customer to stop use of the wrong item and arranges correction.",
+                  "reason": "The context specifies that only the senior pharmacist contacts the customer, using the phone number on the bill or prescription record, to stop use of the wrong item and arrange correction.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist assesses risk if the customer may have taken the wrong item.",
+                  "reason": "The context notes that if the customer may already have taken the wrong medicine, the senior pharmacist assesses the risk and advises further action.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when an error with medication supply occurs?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when an error with the supplied medicine occurs?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a medication error occurs?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 11.0
+    },
+    {
+      "id": "q03",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.278
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The discovery time is recorded.",
+                "The senior pharmacist is notified.",
+                "Door opening is minimized.",
+                "The temperature is monitored.",
+                "Transfer to a verified backup fridge is arranged if conditions cannot be maintained.",
+                "Suitable conditions are maintained during transfer.",
+                "The situation is handed over to the pharmacist for further action."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The discovery time is recorded.",
+                  "reason": "The context explicitly says \"Record the discovery time\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist is notified.",
+                  "reason": "The context instructs to \"notify the senior pharmacist\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Door opening is minimized.",
+                  "reason": "The context directs to \"minimise door opening\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The temperature is monitored.",
+                  "reason": "The context states to \"Monitor temperature\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Transfer to a verified backup fridge is arranged if conditions cannot be maintained.",
+                  "reason": "The context says to \"arrange transfer to a verified backup fridge if required conditions cannot be maintained\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Suitable conditions are maintained during transfer.",
+                  "reason": "The context includes \"Maintain suitable conditions during transfer\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The situation is handed over to the pharmacist for further action.",
+                  "reason": "The context lists hand‑over situations to the pharmacist, indicating that such cases are handed over for further action.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication's storage conditions are compromised?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication's storage conditions are compromised?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when a medication's storage conditions are compromised?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 10.9
+    },
+    {
+      "id": "q04",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.492
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The staff asks for the bill and the reason for return.",
+                "The staff verifies that the strip is undamaged, that the batch number and expiry date are readable, and that the strip matches the bill.",
+                "The staff records the accepted return in the billing software against the original bill.",
+                "The stock is returned to the software balance only after the senior pharmacist approves the item for resale."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The staff asks for the bill and the reason for return.",
+                  "reason": "SOP-06 §1 explicitly states that when a customer returns a medicine, the staff must ask for the bill and the reason for return.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff verifies that the strip is undamaged, that the batch number and expiry date are readable, and that the strip matches the bill.",
+                  "reason": "SOP-06 §2 lists these exact conditions (undamaged, readable batch and expiry, matches the bill) for a return to be accepted.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The staff records the accepted return in the billing software against the original bill.",
+                  "reason": "SOP-06 §6 states that accepted returns must be entered in the billing software against the original bill.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The stock is returned to the software balance only after the senior pharmacist approves the item for resale.",
+                  "reason": "SOP-06 §6 specifies that stock goes back into the software balance only when the senior pharmacist has approved the item for resale.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken when processing a returned item?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be followed to process a returned item and update the stock?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be followed to process a returned item and update the stock?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 12.5
+    },
+    {
+      "id": "q05",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.38
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The lower price (the printed MRP) should be used for the sale.",
+                "The mismatch should be reported to the senior pharmacist for correction."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The lower price (the printed MRP) should be used for the sale.",
+                  "reason": "The context states that if the software price and the pack MRP differ, the lower of the two should be used for the sale.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The mismatch should be reported to the senior pharmacist for correction.",
+                  "reason": "The context instructs that any price mismatch between software price and pack MRP must be reported to the senior pharmacist for correction.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when there is a price mismatch?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 18.6
+    },
+    {
+      "id": "q06",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.63
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The request should be referred to the senior pharmacist for approval before substituting the prescribed brand."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The request should be referred to the senior pharmacist for approval before substituting the prescribed brand.",
+                  "reason": "The context explicitly states that junior staff must refer substitution requests to the senior pharmacist and must not independently substitute the prescribed medicine.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done before substituting the prescribed brand?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done before substituting the prescribed brand?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done before substituting the prescribed brand?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 20.1
+    },
+    {
+      "id": "q07",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.333,
+        "relevancy": 0.619
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "Senior pharmacist approval must be obtained before accepting the tablets.",
+                "If senior pharmacist approval is obtained, the receipt of the tablets must be recorded in the inventory and billing software.",
+                "If senior pharmacist approval is not obtained, the tablets must be returned to the distributor."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "Senior pharmacist approval must be obtained before accepting the tablets.",
+                  "reason": "The context only requires senior pharmacist approval for stock with less than six months to expiry, not for all tablet acceptance.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "If senior pharmacist approval is obtained, the receipt of the tablets must be recorded in the inventory and billing software.",
+                  "reason": "The context describes recording distributor returns in the software, but does not link senior pharmacist approval to recording receipt of tablets.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "If senior pharmacist approval is not obtained, the tablets must be returned to the distributor.",
+                  "reason": "For stock with less than six months to expiry, the policy states that if senior pharmacist approval is not obtained, the items must be returned to the distributor.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done before accepting the tablets?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What steps should be taken before accepting the tablets?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done before accepting the tablets?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 25.4
+    },
+    {
+      "id": "q08",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.522
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "No medicine should be suggested.",
+                "The senior pharmacist should be called immediately.",
+                "The senior pharmacist should advise the customer to seek urgent medical care."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "No medicine should be suggested.",
+                  "reason": "The context states that staff must not suggest any medicine when a customer describes red-flag symptoms.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist should be called immediately.",
+                  "reason": "The context instructs to call the senior pharmacist at once for red-flag symptoms.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist should advise the customer to seek urgent medical care.",
+                  "reason": "The context says the senior pharmacist should advise the customer to seek urgent medical care in such cases.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a customer needs urgent medical care?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a customer needs urgent medical care?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done when a customer needs urgent medical care?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 12.9
+    },
+    {
+      "id": "q09",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.5,
+        "relevancy": 0.52
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The medication should not be dispensed.",
+                "The prescription should be referred to the senior pharmacist for resolution with the prescriber."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The medication should not be dispensed.",
+                  "reason": "The context only mandates not dispensing when specific problems exist (e.g., missing registration number or unclear details); it does not state that medication should never be dispensed in all cases.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "The prescription should be referred to the senior pharmacist for resolution with the prescriber.",
+                  "reason": "The SOPs explicitly require referring prescriptions with missing or unclear details (including missing registration number) to the senior pharmacist for resolution with the prescriber.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken regarding the prescription?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken regarding the prescription?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What action should be taken regarding the prescription?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 12.8
+    },
+    {
+      "id": "q10",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.422
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The time of discovery is recorded.",
+                "The senior pharmacist is notified.",
+                "The fridge door is kept closed as much as possible.",
+                "The temperature is monitored.",
+                "If the temperature cannot be kept within the required range, the contents are transferred to a verified backup refrigerator while maintaining suitable conditions during transfer.",
+                "The situation is handed over to the senior pharmacist for further decision."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The time of discovery is recorded.",
+                  "reason": "The context explicitly says \"Record the discovery time\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist is notified.",
+                  "reason": "The context instructs to \"notify the senior pharmacist\" after a power failure or malfunction.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The fridge door is kept closed as much as possible.",
+                  "reason": "The context advises to \"minimise door opening,\" which implies keeping the fridge door closed as much as possible.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The temperature is monitored.",
+                  "reason": "The context states \"Monitor temperature\" as part of the procedure.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "If the temperature cannot be kept within the required range, the contents are transferred to a verified backup refrigerator while maintaining suitable conditions during transfer.",
+                  "reason": "The context directs to \"arrange transfer to a verified backup fridge if required conditions cannot be maintained\" and to \"maintain suitable conditions during transfer\".",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The situation is handed over to the senior pharmacist for further decision.",
+                  "reason": "The hand‑over SOP lists situations (e.g., out‑of‑range readings, power failure) that must be handed over to the senior pharmacist for decision.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done if a refrigerator's temperature cannot be kept within the required range?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done if a refrigerator's temperature cannot be kept within the required range?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done if a refrigerator's temperature cannot be kept within the required range?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 26.4
+    },
+    {
+      "id": "q11",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 0.75,
+        "relevancy": 0.59
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The customer cannot receive an extra discount.",
+                "Junior staff must not give extra discounts on their own.",
+                "Requests for a higher discount are referred to the owner.",
+                "Requests for a higher discount are referred to the senior pharmacist."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The customer cannot receive an extra discount.",
+                  "reason": "The context only restricts junior staff from giving extra discounts; it does not state that customers cannot receive extra discounts from senior staff or the owner.",
+                  "verdict": 0
+                },
+                {
+                  "statement": "Junior staff must not give extra discounts on their own.",
+                  "reason": "The context explicitly says junior staff must not give extra discounts on their own.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Requests for a higher discount are referred to the owner.",
+                  "reason": "The context states that requests for a higher discount are referred to the owner or senior pharmacist, so referral to the owner is included.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "Requests for a higher discount are referred to the senior pharmacist.",
+                  "reason": "The context states that requests for a higher discount are referred to the owner or senior pharmacist, so referral to the senior pharmacist is included.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can junior staff give an extra discount?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can junior staff give an extra discount?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "Can junior staff give an extra discount?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 14.0
+    },
+    {
+      "id": "q12",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": 0.347
+      },
+      "errors": {},
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The item should be removed immediately.",
+                "The item should be placed on the designated expired-items shelf."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The item should be removed immediately.",
+                  "reason": "The context states that if an expired item is found on a sale shelf, staff must remove it immediately.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The item should be placed on the designated expired-items shelf.",
+                  "reason": "The context specifies that expired items are placed on the designated expired-items shelf.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": [
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should you do with the item?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should you do with the item?",
+              "noncommittal": 0
+            }
+          },
+          {
+            "step": "AnswerRelevanceOutput",
+            "output": {
+              "question": "What should be done with the item?",
+              "noncommittal": 0
+            }
+          }
+        ]
+      },
+      "seconds": 16.2
+    },
+    {
+      "id": "q13",
+      "status": "ok",
+      "scores": {
+        "faithfulness": 1.0,
+        "relevancy": null
+      },
+      "errors": {
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199385, Requested 1169. Please try again in 3m59.328s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [
+          {
+            "step": "StatementGeneratorOutput",
+            "output": {
+              "statements": [
+                "The error is recorded in the paper error register kept at the counter.",
+                "The record includes the date.",
+                "The record includes the time.",
+                "The record includes the intended medicine.",
+                "The record includes the supplied medicine.",
+                "The record includes how the error was found.",
+                "The record includes who found the error.",
+                "The record includes the action taken.",
+                "The senior pharmacist will review the entry the same day.",
+                "The senior pharmacist will sign the entry the same day."
+              ]
+            }
+          },
+          {
+            "step": "NLIStatementOutput",
+            "output": {
+              "statements": [
+                {
+                  "statement": "The error is recorded in the paper error register kept at the counter.",
+                  "reason": "The context states that every dispensing error and near‑miss must be recorded in the paper error register kept at the counter.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes the date.",
+                  "reason": "The SOP specifies that the record must include the date of the error.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes the time.",
+                  "reason": "The SOP specifies that the record must include the time of the error.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes the intended medicine.",
+                  "reason": "The SOP requires recording the medicine intended.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes the supplied medicine.",
+                  "reason": "The SOP requires recording the medicine picked or supplied.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes how the error was found.",
+                  "reason": "The SOP requires recording how the error was found.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes who found the error.",
+                  "reason": "The SOP requires recording who found the error.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The record includes the action taken.",
+                  "reason": "The SOP requires recording the action taken.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist will review the entry the same day.",
+                  "reason": "The SOP states that the senior pharmacist reviews each entry the same day.",
+                  "verdict": 1
+                },
+                {
+                  "statement": "The senior pharmacist will sign the entry the same day.",
+                  "reason": "The SOP states that the senior pharmacist signs each entry the same day.",
+                  "verdict": 1
+                }
+              ]
+            }
+          }
+        ],
+        "relevancy": []
+      },
+      "seconds": 8.0
+    },
+    {
+      "id": "q14",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199366, Requested 1011. Please try again in 2m42.864s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199366, Requested 1296. Please try again in 4m45.984s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.4
+    },
+    {
+      "id": "q15",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199347, Requested 1118. Please try again in 3m20.88s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199346, Requested 1145. Please try again in 3m32.112s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q17",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199327, Requested 1110. Please try again in 3m8.784s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199327, Requested 1301. Please try again in 4m31.296s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.4
+    },
+    {
+      "id": "q19",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199308, Requested 1241. Please try again in 3m57.168s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199308, Requested 1284. Please try again in 4m15.744s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q20",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199289, Requested 1132. Please try again in 3m1.872s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199289, Requested 1159. Please try again in 3m13.535999999s. Need more tokens? Upgrade to Dev Tier today at https"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    },
+    {
+      "id": "q21",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199269, Requested 1217. Please try again in 3m29.952s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199269, Requested 1261. Please try again in 3m48.96s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.4
+    },
+    {
+      "id": "q22",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199250, Requested 1109. Please try again in 2m35.088s. Need more tokens? Upgrade to Dev Tier today at https://con",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199250, Requested 1226. Please try again in 3m25.632s. Need more tokens? Upgrade to Dev Tier today at https://con"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.2
+    },
+    {
+      "id": "q26",
+      "status": "ok",
+      "scores": {
+        "faithfulness": null,
+        "relevancy": null
+      },
+      "errors": {
+        "faithfulness": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199231, Requested 1039. Please try again in 1m56.64s. Need more tokens? Upgrade to Dev Tier today at https://cons",
+        "relevancy": "InstructorRetryException: Error code: 429 - Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kze44dgzenqtstjym6jea9hh` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199231, Requested 1324. Please try again in 3m59.76s. Need more tokens? Upgrade to Dev Tier today at https://cons"
+      },
+      "judge": {
+        "faithfulness": [],
+        "relevancy": []
+      },
+      "seconds": 0.3
+    }
+  ]
+}

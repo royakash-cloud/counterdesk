@@ -130,3 +130,22 @@ Extended at the end of each milestone.
 **Interview line:** "I evaluated answers with RAGAS and a separate judge model, but read the verdicts by hand. That
 caught the judge's own errors and a real wrong answer from user feedback, which I traced to a vocabulary mismatch,
 fixed by moving from 3 to 5 chunks, and locked in with a pytest retrieval gate."
+
+
+## Milestone 10b: cost and speed
+
+Topics to practise:
+- Structured outputs: strict json_schema and constrained decoding; why it can still fail; measuring the
+  valid-JSON rate per model before trusting it.
+- Model routing and cascades: a small model for a fixed choice (route), a stronger model for the answer,
+  a fallback on failure; deciding by reading answers, not only judge averages.
+- Small models: good at classification, worse at free-text rewriting (lost key details).
+- Caching: exact vs semantic; cache keys; invalidation by content hash; what never to cache (live stock);
+  the similarity trap (0.995 for 0.5 mg vs 0.25 mg).
+- Streaming: progress events vs token streaming when outputs must be validated first.
+- Latency: median vs p90 and max; time outside the model (network, queueing, retries); cost per 1,000 queries.
+- LLM-as-judge limits: daily token caps, judge errors, same-family judge bias.
+
+Interview line: "I cut p90 latency from 9.9 s to 2.3 s and cost by about a third by diagnosing strict-JSON
+failures, moving routing to a smaller model and adding a checked cascade - and I rejected two cheaper changes
+because the golden set showed they hurt retrieval or answer quality."

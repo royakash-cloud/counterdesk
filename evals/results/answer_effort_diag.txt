@@ -1,0 +1,118 @@
+﻿Model: openai/gpt-oss-20b   efforts: low, medium
+
+====================================================================================================
+q07  The distributor delivered tablets that expire in four months
+  REFERENCE:
+      Do not accept stock with less than six months to expiry unless the senior pharmacist approves
+      it for a known fast-moving need. Return it with the delivery person or note it on the invoice
+      for return.
+  LOW  (0.57s, 148 output tokens):
+      Seek senior pharmacist approval before accepting the tablets. If approved, record the receipt
+      in the inventory and billing software. If not approved, return the items to the distributor.
+      [cites SOP-09 ┬º3; pharmacist True]
+  MEDIUM  (1.03s, 384 output tokens):
+      Do not accept the tablets. Return them to the distributor or note them on the invoice for
+      return. If you wish to keep them, obtain senior pharmacist approval first.   [cites SOP-09 ┬º3,
+      SOP-05 ┬º5; pharmacist True]
+====================================================================================================
+q26  Can I sell a strip that expires in two months?
+  REFERENCE:
+      No. The standard removal cutoff is three months before expiry, so a strip with two months left
+      must be taken off sale and placed in the near-expiry return area for the head/senior
+      pharmacist's decision.
+  LOW  (1.75s, 127 output tokens):
+      No. The strip must be removed from sale and placed in the nearΓÇæexpiry return area, pending the
+      head/senior pharmacistΓÇÖs decision.   [cites SOP-05 ┬º3; pharmacist True]
+  MEDIUM  (0.72s, 299 output tokens):
+      No, you must remove it from sale and place it in the nearΓÇæexpiry return area pending the
+      head/senior pharmacistΓÇÖs decision.   [cites SOP-05 ┬º3; pharmacist True]
+====================================================================================================
+q17  Is a modified-release tablet interchangeable with the immediate-release one?
+  REFERENCE:
+      No. Modified-release and immediate-release products must not be treated as interchangeable
+      just because the ingredient and strength match. The senior pharmacist checks ingredients,
+      strength, dosage form and release type.
+  LOW  (0.52s, 91 output tokens):
+      No, a modifiedΓÇærelease tablet is not interchangeable with an immediateΓÇærelease one.   [cites
+      SOP-03 ┬º2; pharmacist True]
+  MEDIUM  (0.67s, 258 output tokens):
+      No, they are not interchangeable. Refer to the senior pharmacist for any substitution.
+      [cites SOP-03 ┬º2; pharmacist True]
+====================================================================================================
+q14  bill chara medicine ferot dite esechhe
+  REFERENCE:
+      Returns without a bill from this shop are referred to the senior pharmacist. You may receive
+      the item but must not promise a refund or resale.
+  LOW  (0.86s, 62 output tokens):
+      Accept the return and refer it to the senior pharmacist for approval before any refund or
+      resale.   [cites SOP-06 ┬º1, SOP-06 ┬º6; pharmacist True]
+  MEDIUM  (1.02s, 246 output tokens):
+      Refer the return to the senior pharmacist for approval and further action.   [cites SOP-06 ┬º1,
+      SOP-08 ┬º5, SOP-06 ┬º6; pharmacist True]
+====================================================================================================
+q19  When do we use the DO NOT SELL awaiting review label?
+  REFERENCE:
+      When temperatures went outside the labelled limits, freezing is suspected or the temperature
+      history is uncertain: segregate the stock under proper storage, label it DO NOT SELL -
+      AWAITING REVIEW, and record products, batches, quantities, temperatures and exposure times for
+      the senior pharmacist's decision.
+  LOW  (0.75s, 118 output tokens):
+      When a productΓÇÖs temperature has exceeded its labelled limits, freezing is suspected, or the
+      temperature history is uncertain, staff must segregate the stock, label it ΓÇ£DO NOT
+      SELLΓÇöAWAITING REVIEW,ΓÇ¥ and record the product details, batch, quantity, temperatures, and
+      exposure times. The senior pharmacist then reviews the item and decides on release, return, or
+      disposal.   [cites SOP-04 ┬º4; pharmacist True]
+  MEDIUM  (10.14s, 257 output tokens):
+      Use the "DO NOT SELLΓÇöAWAITING REVIEW" label when the temperature of the stock has exceeded the
+      labelled limits, when freezing is suspected, or when the temperature history is uncertain.
+      Record the product, batch, quantity, temperature, and known exposure times, and segregate the
+      stock under appropriate conditions.   [cites SOP-04 ┬º4; pharmacist False]
+====================================================================================================
+q02  We gave the wrong strength and the customer has already left
+  REFERENCE:
+      Do not contact the customer yourself. Report the error to the senior pharmacist immediately
+      with the bill, the medicine supplied and the medicine intended. Only the senior pharmacist
+      contacts the customer to stop use and arrange correction, and assesses the risk if the wrong
+      medicine may already have been taken.
+  LOW  (6.87s, 171 output tokens):
+      Report the error to the senior pharmacist immediately with the bill, the medicine supplied and
+      the medicine intended. The senior pharmacist will contact the customer to stop use of the
+      wrong item and arrange correction. If the customer may have already taken the medicine, the
+      senior pharmacist assesses the risk and advises contacting the prescriber or seeking medical
+      care where needed.   [cites SOP-07 ┬º3, SOP-06 ┬º5; pharmacist True]
+  MEDIUM  (8.09s, 369 output tokens):
+      Report the error to the senior pharmacist immediately with the bill, the medicine supplied,
+      and the medicine intended. The senior pharmacist will contact the customer to stop use of the
+      wrong item and arrange correction. If the customer may have already taken the medicine, the
+      senior pharmacist assesses the risk and may contact the prescriber or advise medical care.
+      [cites SOP-07 ┬º3; pharmacist True]
+====================================================================================================
+q10  fridge e current nei, ki korbo?
+  REFERENCE:
+      Record the time it was discovered, tell the senior pharmacist and keep door opening to a
+      minimum. Monitor the temperature and move stock to a verified backup fridge if the required
+      conditions cannot be maintained. Do not use a fixed six-hour waiting period.
+  LOW  (8.11s, 128 output tokens):
+      Record the time of discovery, notify the senior pharmacist, minimise door opening, monitor the
+      temperature, and arrange transfer to a verified backup fridge if the conditions cannot be
+      maintained. Do not wait a fixed sixΓÇæhour period.   [cites SOP-04 ┬º3, SOP-08 ┬º4; pharmacist
+      True]
+  MEDIUM  (7.16s, 484 output tokens):
+      Record the time, notify the senior pharmacist, keep the door closed, monitor the temperature,
+      and if the 2ΓÇô8ΓÇ»┬░C range cannot be maintained, arrange transfer to a verified backup fridge
+      while keeping conditions suitable during transfer. Hand over the situation to the pharmacist
+      for further action.   [cites SOP-04 ┬º3, SOP-08 ┬º4, SOP-04 ┬º2; pharmacist True]
+====================================================================================================
+q12  shelf e expired strip pelam, kothay rakhbo?
+  REFERENCE:
+      Remove it immediately and put it on the designated expired-items shelf, which is separate from
+      the near-expiry return area, and record it in the inventory and billing software.
+  LOW  (9.90s, 84 output tokens):
+      Remove the expired strip immediately and place it on the designated expiredΓÇæitems shelf.
+      Record the item in the inventory and billing software.   [cites SOP-05 ┬º4; pharmacist False]
+  MEDIUM  (7.99s, 266 output tokens):
+      Remove it immediately and place it on the designated expiredΓÇæitems shelf, then record the item
+      in the inventory and billing software.   [cites SOP-05 ┬º4; pharmacist False]
+====================================================================================================
+low     average 3.67s, 116 output tokens per answer
+medium  average 4.60s, 320 output tokens per answer
