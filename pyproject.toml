@@ -1,7 +1,7 @@
 [project]
 name = "counterdesk"
 version = "0.1.0"
-description = "Add your description here"
+description = "Pharmacy SOP assistant: RAG with hybrid search, LangGraph, evals and guardrails (fictional data)"
 readme = "README.md"
 authors = [
     { name = "royakash-cloud", email = "royakashp14@gmail.com" }
