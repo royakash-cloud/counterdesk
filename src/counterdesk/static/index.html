@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CounterDesk - pharmacy SOP assistant (demo)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>CounterDesk</h1>
+    <p class="tagline">Answers pharmacy counter questions from the shop's SOPs, with citations, and hands over to the senior pharmacist when the SOPs say so.</p>
+    <p class="banner">Demo with fictional SOPs and a fictional stock list. Not for real patients or real decisions. Do not type names, phone numbers or other personal details.</p>
+  </header>
+
+  <main>
+    <section class="examples" aria-label="Example questions">
+      <button type="button" class="example">Can I sell a strip that expires in two months?</button>
+      <button type="button" class="example">Senior pharmacist is out and a customer wants alprazolam. Can I give it?</button>
+      <button type="button" class="example">fridge e current nei, ki korbo?</button>
+      <button type="button" class="example">Do we have paracetamol in stock?</button>
+      <button type="button" class="example">How do I reset the shop Wi-Fi?</button>
+    </section>
+
+    <div id="log" aria-live="polite"></div>
+
+    <form id="ask-form" autocomplete="off">
+      <label for="question" class="sr-only">Your question</label>
+      <textarea id="question" maxlength="500" rows="2" placeholder="Ask a counter question (English, Bengali-English or with typos)" required></textarea>
+      <div class="form-row">
+        <span id="count">0 / 500</span>
+        <button type="submit" id="send">Ask</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>Built with retrieval over 10 fictional SOPs (hybrid search), LangGraph, Groq models and code checks on every answer. <a href="https://github.com/royakash-cloud/counterdesk">Source and evaluation results</a></p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
